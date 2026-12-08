@@ -1,14 +1,9 @@
-define([
-	"callback/binding/UpdateBinding",
-	"callback/CallbackBinder"
-], function Update(
-	UpdateBinding,
-	CallbackBinder) {
+import UpdateBinding from "./binding/UpdateBinding.js";
+import CallbackBinder from "./CallbackBinder.js";
 
-	function Update(update) {
+function Update(update) {
 
-		return new CallbackBinder(new UpdateBinding(update));
-	}
+	return new CallbackBinder(new UpdateBinding(update));
+}
 
-	return Update;
-});
+export default Update;

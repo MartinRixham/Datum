@@ -5,7 +5,7 @@
     <title>Reverse Tests</title>
     <link rel="stylesheet" href="../../../node_modules/qunit/qunit/qunit.css">
     <script src="../../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../../node_modules/requirejs/require.js"></script>
+    <script src="../../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,14 +15,6 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../../src", context: i++ })(dependencies, factory);
-		}
-    </script>
     <div id="none">
       <div></div>
     </div>
@@ -31,7 +23,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"array/method/Reverse",
 			"element/DOMElement"
 		], function(
@@ -63,7 +55,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"array/method/Reverse",
 			"element/DOMElement"
 		], function(
@@ -95,7 +87,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"array/method/Reverse",
 			"element/DOMElement"
 		], function(
@@ -139,7 +131,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"array/method/Reverse",
 			"element/DOMElement"
 		], function(
@@ -188,7 +180,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"object/ViewModel",
 			"callback/Update",
 			"element/DOMElement"
@@ -229,7 +221,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"array/method/Reverse",
 			"element/DOMElement"
 		], function(

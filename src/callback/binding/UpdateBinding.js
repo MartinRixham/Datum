@@ -1,26 +1,23 @@
-define([], function() {
+function UpdateBinding(update) {
 
-	function UpdateBinding(update) {
+	this.update = update;
+}
 
-		this.update = update;
-	}
+UpdateBinding.prototype.setUpElement = function() {};
 
-	UpdateBinding.prototype.setUpElement = function() {};
+UpdateBinding.prototype.updateElement = function(parentModel, element) {
 
-	UpdateBinding.prototype.updateElement = function(parentModel, element) {
+	this.update.call(parentModel, element);
+};
 
-		this.update.call(parentModel, element);
+UpdateBinding.prototype.resetElement = function() {};
+
+UpdateBinding.prototype.test = function(parentModel) {
+
+	return {
+
+		update: this.update.bind(parentModel)
 	};
+};
 
-	UpdateBinding.prototype.resetElement = function() {};
-
-	UpdateBinding.prototype.test = function(parentModel) {
-
-		return {
-
-			update: this.update.bind(parentModel)
-		};
-	};
-
-	return UpdateBinding;
-});
+export default UpdateBinding;

@@ -1,68 +1,65 @@
-define([], function() {
+function ClassesBinding(callbacks) {
 
-	function ClassesBinding(callbacks) {
+	this.callbacks = callbacks;
+}
 
-		this.callbacks = callbacks;
+ClassesBinding.prototype.setUpElement = function() {};
+
+ClassesBinding.prototype.updateElement = function(parentModel, element) {
+
+	var classes = this.splitClasses(element);
+
+	for (var key in this.callbacks) {
+
+		var index = classes.indexOf(key);
+
+		if (this.callbacks[key].call(parentModel, element)) {
+
+			if (index < 0) {
+
+				classes.push(key);
+			}
+		}
+		else if (index + 1) {
+
+			classes.splice(index, 1);
+		}
 	}
 
-	ClassesBinding.prototype.setUpElement = function() {};
+	element.className = classes.join(" ");
+};
 
-	ClassesBinding.prototype.updateElement = function(parentModel, element) {
+ClassesBinding.prototype.splitClasses = function(element) {
 
-		var classes = this.splitClasses(element);
+	var classes;
 
-		for (var key in this.callbacks) {
+	if (element.className) {
 
-			var index = classes.indexOf(key);
+		classes = element.className.split(" ");
+	}
+	else {
 
-			if (this.callbacks[key].call(parentModel, element)) {
+		classes = [];
+	}
 
-				if (index < 0) {
+	return classes;
+};
 
-					classes.push(key);
-				}
-			}
-			else if (index + 1) {
+ClassesBinding.prototype.resetElement = function() {};
 
-				classes.splice(index, 1);
-			}
-		}
+ClassesBinding.prototype.test = function(parentModel) {
 
-		element.className = classes.join(" ");
+	var classes = {
+
+		classes: {}
 	};
 
-	ClassesBinding.prototype.splitClasses = function(element) {
+	for (var key in this.callbacks) {
 
-		var classes;
+		classes.classes[key] = this.callbacks[key].bind(parentModel);
+	}
 
-		if (element.className) {
+	return classes;
+};
 
-			classes = element.className.split(" ");
-		}
-		else {
-
-			classes = [];
-		}
-
-		return classes;
-	};
-
-	ClassesBinding.prototype.resetElement = function() {};
-
-	ClassesBinding.prototype.test = function(parentModel) {
-
-		var classes = {
-
-			classes: {}
-		};
-
-		for (var key in this.callbacks) {
-
-			classes.classes[key] = this.callbacks[key].bind(parentModel);
-		}
-
-		return classes;
-	};
-
-	return ClassesBinding;
-});
+export default ClassesBinding;

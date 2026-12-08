@@ -1,49 +1,46 @@
-define([], function() {
+function DOMWatcher(scope) {
 
-	function DOMWatcher(scope) {
+	var self = this;
 
-		var self = this;
+	this.observer = new MutationObserver(function() {
 
-		this.observer = new MutationObserver(function() {
+		return callback.apply(self, arguments);
+	});
 
-			return callback.apply(self, arguments);
-		});
+	this.observer.observe(scope, { childList: true, subtree: true });
+}
 
-		this.observer.observe(scope, { childList: true, subtree: true });
-	}
+function callback(mutations) {
 
-	function callback(mutations) {
+	for (var i = 0; i < mutations.length; i++) {
 
-		for (var i = 0; i < mutations.length; i++) {
+		var mutation = mutations[i];
+		var notTextMutation = mutation.target.children.length;
 
-			var mutation = mutations[i];
-			var notTextMutation = mutation.target.children.length;
+		if (notTextMutation) {
 
-			if (notTextMutation) {
+			var element = mutation.target;
 
-				var element = mutation.target;
-
-				this.rebindElement(element);
-			}
+			this.rebindElement(element);
 		}
 	}
+}
 
-	DOMWatcher.prototype.rebindElement = function(element) {
+DOMWatcher.prototype.rebindElement = function(element) {
 
-		if (element && element.__DATUM__REBIND) {
+	if (element && element.__DATUM__REBIND) {
 
-			element.__DATUM__REBIND();
-		}
-		else if (element) {
+		element.__DATUM__REBIND();
+	}
+	else if (element) {
 
-			this.rebindElement(element.parentElement);
-		}
-	};
+		this.rebindElement(element.parentElement);
+	}
+};
 
-	DOMWatcher.prototype.disconnect = function() {
+DOMWatcher.prototype.disconnect = function() {
 
-		this.observer.disconnect();
-	};
+	this.observer.disconnect();
+};
 
-	return DOMWatcher;
-});
+export default DOMWatcher;

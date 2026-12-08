@@ -1,14 +1,9 @@
-define([
-	"callback/binding/ValueBinding",
-	"callback/CallbackBinder"
-], function Value(
-	ValueBinding,
-	CallbackBinder) {
+import ValueBinding from "./binding/ValueBinding.js";
+import CallbackBinder from "./CallbackBinder.js";
 
-	function Value(value) {
+function Value(value) {
 
-		return new CallbackBinder(new ValueBinding(value));
-	}
+	return new CallbackBinder(new ValueBinding(value));
+}
 
-	return Value;
-});
+export default Value;

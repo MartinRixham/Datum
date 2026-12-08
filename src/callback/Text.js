@@ -1,14 +1,9 @@
-define([
-	"callback/binding/TextBinding",
-	"callback/CallbackBinder"
-], function Text(
-	TextBinding,
-	CallbackBinder) {
+import TextBinding from "./binding/TextBinding.js";
+import CallbackBinder from "./CallbackBinder.js";
 
-	function Text(text) {
+function Text(text) {
 
-		return new CallbackBinder(new TextBinding(text));
-	}
+	return new CallbackBinder(new TextBinding(text));
+}
 
-	return Text;
-});
+export default Text;

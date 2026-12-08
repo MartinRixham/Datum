@@ -1,29 +1,26 @@
-define([], function() {
+function DestroyBinding(destroy) {
 
-	function DestroyBinding(destroy) {
+	this.destroy = destroy;
+}
 
-		this.destroy = destroy;
-	}
+DestroyBinding.prototype.setUpElement = function(model) {
 
-	DestroyBinding.prototype.setUpElement = function(model) {
+	this.parentModel = model;
+};
 
-		this.parentModel = model;
+DestroyBinding.prototype.updateElement = function() {};
+
+DestroyBinding.prototype.resetElement = function(element) {
+
+	this.destroy.call(this.parentModel, element);
+};
+
+DestroyBinding.prototype.test = function(parentModel) {
+
+	return {
+
+		destroy: this.destroy.bind(parentModel)
 	};
+};
 
-	DestroyBinding.prototype.updateElement = function() {};
-
-	DestroyBinding.prototype.resetElement = function(element) {
-
-		this.destroy.call(this.parentModel, element);
-	};
-
-	DestroyBinding.prototype.test = function(parentModel) {
-
-		return {
-
-			destroy: this.destroy.bind(parentModel)
-		};
-	};
-
-	return DestroyBinding;
-});
+export default DestroyBinding;

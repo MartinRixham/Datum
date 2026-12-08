@@ -1,14 +1,9 @@
-define([
-	"callback/binding/InitBinding",
-	"callback/CallbackBinder"
-], function Init(
-	InitBinding,
-	CallbackBinder) {
+import InitBinding from "./binding/InitBinding.js";
+import CallbackBinder from "./CallbackBinder.js";
 
-	function Init(init) {
+function Init(init) {
 
-		return new CallbackBinder(new InitBinding(init));
-	}
+	return new CallbackBinder(new InitBinding(init));
+}
 
-	return Init;
-});
+export default Init;

@@ -1,44 +1,41 @@
-define([], function() {
+function ObjectElement(element) {
 
-	function ObjectElement(element) {
+	this.element = element;
 
-		this.element = element;
+	this.children = [].slice.call(element.childNodes);
+}
 
-		this.children = [].slice.call(element.childNodes);
+ObjectElement.prototype.removeChildren = function() {
+
+	var children = this.element.childNodes;
+
+	for (var i = children.length - 1; i >= 0; i--) {
+
+		this.element.removeChild(children[i]);
 	}
+};
 
-	ObjectElement.prototype.removeChildren = function() {
+ObjectElement.prototype.replaceChildren = function() {
 
-		var children = this.element.childNodes;
+	for (var i = 0; i < this.children.length; i++) {
 
-		for (var i = children.length - 1; i >= 0; i--) {
+		this.element.appendChild(this.children[i]);
+	}
+};
 
-			this.element.removeChild(children[i]);
-		}
-	};
+ObjectElement.prototype.removedFromDocument = function() {
 
-	ObjectElement.prototype.replaceChildren = function() {
+	return !document.contains(this.element);
+};
 
-		for (var i = 0; i < this.children.length; i++) {
+ObjectElement.prototype.equals = function(other) {
 
-			this.element.appendChild(this.children[i]);
-		}
-	};
+	return other.hasEqual(this.element);
+};
 
-	ObjectElement.prototype.removedFromDocument = function() {
+ObjectElement.prototype.hasEqual = function(otherElement) {
 
-		return !document.contains(this.element);
-	};
+	return this.element === otherElement;
+};
 
-	ObjectElement.prototype.equals = function(other) {
-
-		return other.hasEqual(this.element);
-	};
-
-	ObjectElement.prototype.hasEqual = function(otherElement) {
-
-		return this.element === otherElement;
-	};
-
-	return ObjectElement;
-});
+export default ObjectElement;

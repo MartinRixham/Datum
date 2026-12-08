@@ -5,7 +5,7 @@
     <title>Array Item Element Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../node_modules/requirejs/require.js"></script>
+    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,21 +15,13 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../src", context: i++ })(dependencies, factory);
-		}
-    </script>
     <div id="number"></div>
     <script>
 	QUnit.test("Number ids", function(assert) {
 
 		var done = assert.async();
 
-		require(["array/ArrayItemElement"], function(ArrayElement) {
+		load(["array/ArrayItemElement"], function(ArrayElement) {
 
 			var element = document.querySelector("#number");
 			var arrayElement = new ArrayElement(element);
@@ -47,7 +39,7 @@
 
 		var done = assert.async();
 
-		require(["array/ArrayItemElement"], function(ArrayElement) {
+		load(["array/ArrayItemElement"], function(ArrayElement) {
 
 			var element = document.querySelector("#name");
 			var arrayElement = new ArrayElement(element);
@@ -69,7 +61,7 @@
 
 		var done = assert.async();
 
-		require(["array/ArrayItemElement"], function(ArrayElement) {
+		load(["array/ArrayItemElement"], function(ArrayElement) {
 
 			var element = document.querySelector("#subnumber");
 			var arrayElement = new ArrayElement(element);
@@ -88,7 +80,7 @@
 
 		var done = assert.async();
 
-		require(["array/ArrayItemElement"], function(ArrayElement) {
+		load(["array/ArrayItemElement"], function(ArrayElement) {
 
 			var element = document.querySelector("#get");
 			var arrayElement = new ArrayElement(element);

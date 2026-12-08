@@ -5,7 +5,7 @@
     <title>View Model Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../node_modules/requirejs/require.js"></script>
+    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,21 +15,13 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../src", context: i++ })(dependencies, factory);
-		}
-    </script>
     <input type="text" id="value-input" data-bind="valueInput" />
     <script>
 	QUnit.test("Update data from input", function(assert) {
 
 		var done = assert.async();
 
-		require([
+		load([
 			"tracking/Datum",
 			"callback/Value",
 			"object/ViewModel",
@@ -71,7 +63,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Text",
 			"object/ViewModel",
 			"element/DOMElement"
@@ -117,7 +109,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Text",
 			"object/ViewModel",
 			"element/DOMElement"
@@ -152,7 +144,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Text",
 			"object/ViewModel",
 			"element/DOMElement"
@@ -193,7 +185,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Value",
 			"object/ViewModel",
 			"element/DOMElement"
@@ -239,7 +231,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Value",
 			"object/ViewModel",
 			"element/DOMElement"
@@ -283,7 +275,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Value",
 			"object/ViewModel",
 			"element/DOMElement"
@@ -330,7 +322,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Text",
 			"object/ViewModel",
 			"element/DOMElement"
@@ -376,7 +368,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Text",
 			"object/ViewModel",
 			"element/DOMElement"
@@ -414,7 +406,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"object/ViewModel",
 			"element/DOMElement"
 		], function(
@@ -449,7 +441,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Binding",
 			"object/ViewModel",
 			"element/DOMElement"
@@ -490,7 +482,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Update",
 			"object/ViewModel",
 			"element/DOMElement"
@@ -539,7 +531,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Text",
 			"object/ViewModel",
 			"element/DOMElement"
@@ -575,7 +567,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Text",
 			"object/ViewModel",
 			"element/DOMElement"

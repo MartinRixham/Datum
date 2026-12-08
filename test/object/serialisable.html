@@ -5,25 +5,17 @@
     <title>Serialisable Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../node_modules/requirejs/require.js"></script>
+    <script src="../load.js"></script>
   </head>
   <body>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
     <script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../src", context: i++ })(dependencies, factory);
-		}
-    </script>
-    <script>
 	QUnit.test("toJSON returns an object", function(assert) {
 
 		var done = assert.async();
 
-		require(["root/BindingRoot"], function(BindingRoot) {
+		load(["root/BindingRoot"], function(BindingRoot) {
 
 			function ToJSONObject() {}
 
@@ -42,7 +34,7 @@
 
 		var done = assert.async();
 
-		require(["object/Serialisable"], function(Serialisable) {
+		load(["object/Serialisable"], function(Serialisable) {
 
 			function ToJSONObject() {
 
@@ -64,7 +56,7 @@
 
 		var done = assert.async();
 
-		require(["object/Serialisable"], function(Serialisable) {
+		load(["object/Serialisable"], function(Serialisable) {
 
 			function ToJSONObject() {
 
@@ -86,7 +78,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Binding",
 			"object/Serialisable"
 		], function(
@@ -113,7 +105,7 @@
 
 		var done = assert.async();
 
-		require(["object/Serialisable"], function(Serialisable) {
+		load(["object/Serialisable"], function(Serialisable) {
 
 			function ToJSONObject() {
 
@@ -135,7 +127,7 @@
 
 		var done = assert.async();
 
-		require(["object/Serialisable"], function(Serialisable) {
+		load(["object/Serialisable"], function(Serialisable) {
 
 			var json = { thingy: "thingy" };
 

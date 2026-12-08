@@ -1,54 +1,51 @@
-define([], function() {
+function PermanentProperty(property, propertyType, scope) {
 
-	function PermanentProperty(property, propertyType, scope) {
+	this.scope = scope;
 
-		this.scope = scope;
+	this.property = property;
 
-		this.property = property;
+	this.propertyType = propertyType;
 
-		this.propertyType = propertyType;
+	this.propertyInjected = false;
 
-		this.propertyInjected = false;
+	if (typeof(property) === "object" && !this.isBinding(property)) {
 
-		if (typeof(property) === "object" && !this.isBinding(property)) {
+		this.objectBinding = propertyType.createObjectBinding(scope);
+	}
+}
 
-			this.objectBinding = propertyType.createObjectBinding(scope);
-		}
+PermanentProperty.prototype.applyBinding = function(element, model, key) {
+
+	if (typeof(this.property) !== "function" &&
+		!this.isBinding(this.property) &&
+		!this.propertyInjected) {
+
+		this.propertyType.injectProperty(this.property, model, key);
+		this.propertyInjected = true;
 	}
 
-	PermanentProperty.prototype.applyBinding = function(element, model, key) {
+	if (this.objectBinding) {
 
-		if (typeof(this.property) !== "function" &&
-			!this.isBinding(this.property) &&
-			!this.propertyInjected) {
+		this.objectBinding.applyBinding(element, model, key);
+	}
+};
 
-			this.propertyType.injectProperty(this.property, model, key);
-			this.propertyInjected = true;
-		}
+PermanentProperty.prototype.isBinding = function(object) {
 
-		if (this.objectBinding) {
+	return object && object.applyBinding && object.removeBinding;
+};
 
-			this.objectBinding.applyBinding(element, model, key);
-		}
-	};
+PermanentProperty.prototype.removeBinding = function() {
 
-	PermanentProperty.prototype.isBinding = function(object) {
+	if (this.objectBinding) {
 
-		return object && object.applyBinding && object.removeBinding;
-	};
+		this.objectBinding.removeBinding();
+	}
+};
 
-	PermanentProperty.prototype.removeBinding = function() {
+PermanentProperty.prototype.hasScope = function(element) {
 
-		if (this.objectBinding) {
+	return this.scope.equals(element);
+};
 
-			this.objectBinding.removeBinding();
-		}
-	};
-
-	PermanentProperty.prototype.hasScope = function(element) {
-
-		return this.scope.equals(element);
-	};
-
-	return PermanentProperty;
-});
+export default PermanentProperty;

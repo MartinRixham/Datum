@@ -1,57 +1,54 @@
-define([], function() {
+function TransientProperty(property, propertyType) {
 
-	function TransientProperty(property, propertyType) {
+	this.property = property;
 
-		this.property = property;
+	this.propertyType = propertyType;
 
-		this.propertyType = propertyType;
+	if (property && this.isBinding(property)) {
 
-		if (property && this.isBinding(property)) {
-
-			this.binding = property;
-		}
-		else if (property instanceof Array) {
-
-			this.binding = propertyType.createArrayBinding(property);
-		}
-		else if (property && typeof(property) === "object") {
-
-			this.binding = propertyType.createViewModel(property);
-		}
+		this.binding = property;
 	}
+	else if (property instanceof Array) {
 
-	TransientProperty.prototype.isBinding = function(object) {
+		this.binding = propertyType.createArrayBinding(property);
+	}
+	else if (property && typeof(property) === "object") {
 
-		return object && object.applyBinding && object.removeBinding;
-	};
+		this.binding = propertyType.createViewModel(property);
+	}
+}
 
-	TransientProperty.prototype.applyBinding = function(element, model, key) {
+TransientProperty.prototype.isBinding = function(object) {
 
-		if (this.binding) {
+	return object && object.applyBinding && object.removeBinding;
+};
 
-			this.binding.applyBinding(element, model, key);
-		}
-	};
+TransientProperty.prototype.applyBinding = function(element, model, key) {
 
-	TransientProperty.prototype.removeBinding = function() {
+	if (this.binding) {
 
-		if (this.binding) {
+		this.binding.applyBinding(element, model, key);
+	}
+};
 
-			this.binding.removeBinding();
-		}
-	};
+TransientProperty.prototype.removeBinding = function() {
 
-	TransientProperty.prototype.isOlderThan = function(other) {
+	if (this.binding) {
 
-		if (typeof this.property === "object" || typeof other === "object") {
+		this.binding.removeBinding();
+	}
+};
 
-			return other && this.property !== other;
-		}
-		else {
+TransientProperty.prototype.isOlderThan = function(other) {
 
-			return false;
-		}
-	};
+	if (typeof this.property === "object" || typeof other === "object") {
 
-	return TransientProperty;
-});
+		return other && this.property !== other;
+	}
+	else {
+
+		return false;
+	}
+};
+
+export default TransientProperty;

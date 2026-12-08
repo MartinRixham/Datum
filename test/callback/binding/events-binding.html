@@ -5,7 +5,7 @@
     <title>Events Binding Tests</title>
     <link rel="stylesheet" href="../../../node_modules/qunit/qunit/qunit.css">
     <script src="../../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../../node_modules/requirejs/require.js"></script>
+    <script src="../../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,21 +15,13 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../../src", context: i++ })(dependencies, factory);
-		}
-    </script>
 	<div id="init"></div>
     <script>
 	QUnit.test("Init click", function(assert) {
 
 		var done = assert.async();
 
-		require(["callback/binding/EventsBinding"], function(EventsBinding) {
+		load(["callback/binding/EventsBinding"], function(EventsBinding) {
 
 			var receivedEvent;
 			var receivedElement;
@@ -61,7 +53,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/EventsBinding"], function(EventsBinding) {
+		load(["callback/binding/EventsBinding"], function(EventsBinding) {
 
 			var clicked;
 
@@ -91,7 +83,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/CallbackBinder",
 			"callback/binding/EventsBinding"
 		], function(

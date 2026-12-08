@@ -1,42 +1,39 @@
-define([], function() {
+function NullDOMElement() {}
 
-	function NullDOMElement() {}
+NullDOMElement.prototype.isInScope = function() {
 
-	NullDOMElement.prototype.isInScope = function() {
+	return true;
+};
 
-		return true;
-	};
+NullDOMElement.prototype.removedFromDocument = function() {
 
-	NullDOMElement.prototype.removedFromDocument = function() {
+	return true;
+};
 
-		return true;
-	};
+NullDOMElement.prototype.getMatchingElements = function() {
 
-	NullDOMElement.prototype.getMatchingElements = function() {
+	return [];
+};
 
-		return [];
-	};
+NullDOMElement.prototype.createRebinder = function() {};
 
-	NullDOMElement.prototype.createRebinder = function() {};
+NullDOMElement.prototype.rebind = function() {};
 
-	NullDOMElement.prototype.rebind = function() {};
+NullDOMElement.prototype.callBindingCallback = function() {};
 
-	NullDOMElement.prototype.callBindingCallback = function() {};
+NullDOMElement.prototype.equals = function(other) {
 
-	NullDOMElement.prototype.equals = function(other) {
+	return other instanceof NullDOMElement;
+};
 
-		return other instanceof NullDOMElement;
-	};
+NullDOMElement.prototype.hasEqual = function() {
 
-	NullDOMElement.prototype.hasEqual = function() {
+	return false;
+};
 
-		return false;
-	};
+NullDOMElement.prototype.get = function() {
 
-	NullDOMElement.prototype.get = function() {
+	return null;
+};
 
-		return null;
-	};
-
-	return NullDOMElement;
-});
+export default NullDOMElement;

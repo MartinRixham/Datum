@@ -5,7 +5,7 @@
     <title>Value Binding Tests</title>
     <link rel="stylesheet" href="../../../node_modules/qunit/qunit/qunit.css">
     <script src="../../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../../node_modules/requirejs/require.js"></script>
+    <script src="../../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,21 +15,13 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../../src", context: i++ })(dependencies, factory);
-		}
-    </script>
     <input id="init" value="Hello world." />
     <script>
 	QUnit.test("Init value", function(assert) {
 
 		var done = assert.async();
 
-		require(["callback/binding/ValueBinding"], function(ValueBinding) {
+		load(["callback/binding/ValueBinding"], function(ValueBinding) {
 
 			var receivedValue;
 
@@ -55,7 +47,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/ValueBinding"], function(ValueBinding) {
+		load(["callback/binding/ValueBinding"], function(ValueBinding) {
 
 			var value =
 				new ValueBinding(function() {
@@ -78,7 +70,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/ValueBinding"], function(ValueBinding) {
+		load(["callback/binding/ValueBinding"], function(ValueBinding) {
 
 			var receivedValue;
 
@@ -106,7 +98,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/ValueBinding"], function(ValueBinding) {
+		load(["callback/binding/ValueBinding"], function(ValueBinding) {
 
 			var receivedModel;
 			var receivedElement;
@@ -135,7 +127,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/ValueBinding"], function(ValueBinding) {
+		load(["callback/binding/ValueBinding"], function(ValueBinding) {
 
 			var passedModel;
 			var passedValue;

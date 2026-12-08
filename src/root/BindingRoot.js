@@ -1,60 +1,54 @@
-define([
-	"object/ViewModel",
-	"root/DOMWatcher",
-	"element/DOMElement"
-], function BindingRoot(
-	ViewModel,
-	DOMWatcher,
-	DOMElement) {
+import ViewModel from "../object/ViewModel.js";
+import DOMWatcher from "./DOMWatcher.js";
+import DOMElement from "../element/DOMElement.js";
 
-	var flag = false;
+var flag = false;
 
-	function BindingRoot(model) {
+function BindingRoot(model) {
 
-		(function checkModelType() {
+	(function checkModelType() {
 
-			if (typeof model !== "object") {
+		if (typeof model !== "object") {
 
-				throw new Error("The binding root must be an object.");
-			}
-
-			if (model instanceof Array) {
-
-				throw new Error("The binding root cannot be an array.");
-			}
-		})();
-
-		(function assertUniqueness() {
-
-			if (flag) {
-
-				throw new Error(
-					"The binding root is unique and " +
-					"cannot be instantiated multiple times.");
-			}
-			else {
-
-				flag = true;
-			}
-		})();
-
-		var rootViewModel = new ViewModel(model);
-		rootViewModel.applyBinding(new DOMElement(document.body));
-
-		var domWatcher = new DOMWatcher(document.body);
-
-		function disconnect() {
-
-			rootViewModel.removeBinding();
-			domWatcher.disconnect();
-			flag = false;
+			throw new Error("The binding root must be an object.");
 		}
 
-		return {
+		if (model instanceof Array) {
 
-			disconnect: disconnect
-		};
+			throw new Error("The binding root cannot be an array.");
+		}
+	})();
+
+	(function assertUniqueness() {
+
+		if (flag) {
+
+			throw new Error(
+				"The binding root is unique and " +
+				"cannot be instantiated multiple times.");
+		}
+		else {
+
+			flag = true;
+		}
+	})();
+
+	var rootViewModel = new ViewModel(model);
+	rootViewModel.applyBinding(new DOMElement(document.body));
+
+	var domWatcher = new DOMWatcher(document.body);
+
+	function disconnect() {
+
+		rootViewModel.removeBinding();
+		domWatcher.disconnect();
+		flag = false;
 	}
 
-	return BindingRoot;
-});
+	return {
+
+		disconnect: disconnect
+	};
+}
+
+export default BindingRoot;

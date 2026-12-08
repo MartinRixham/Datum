@@ -5,7 +5,7 @@
     <title>Binding Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../node_modules/requirejs/require.js"></script>
+    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,21 +15,13 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../src", context: i++ })(dependencies, factory);
-		}
-    </script>
     <div id="test-div" data-bind="test"></div>
     <script>
 	QUnit.test("Bind text", function(assert) {
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Binding",
 			"element/DOMElement"
 		], function(
@@ -61,7 +53,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Binding",
 			"element/DOMElement"
 		], function(
@@ -93,7 +85,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"tracking/Datum",
 			"callback/Binding",
 			"element/DOMElement"
@@ -128,7 +120,7 @@
 
 		var done = assert.async();
 
-		require(["callback/Binding"], function(Binding) {
+		load(["callback/Binding"], function(Binding) {
 
 			var callCount = 0;
 			var model = {};

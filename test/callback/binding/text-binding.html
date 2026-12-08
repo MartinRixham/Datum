@@ -5,7 +5,7 @@
     <title>Text Binding Tests</title>
     <link rel="stylesheet" href="../../../node_modules/qunit/qunit/qunit.css">
     <script src="../../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../../node_modules/requirejs/require.js"></script>
+    <script src="../../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,21 +15,13 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-	<script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../../src", context: i++ })(dependencies, factory);
-		}
-	</script>
     <div id="update"></div>
     <script>
 	QUnit.test("Update text", function(assert) {
 
 		var done = assert.async();
 
-		require(["callback/binding/TextBinding"], function(TextBinding) {
+		load(["callback/binding/TextBinding"], function(TextBinding) {
 
 			var text =
 				new TextBinding(function() {
@@ -52,7 +44,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/TextBinding"], function(TextBinding) {
+		load(["callback/binding/TextBinding"], function(TextBinding) {
 
 			var receivedModel;
 			var receivedElement;
@@ -81,7 +73,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/TextBinding"], function(TextBinding) {
+		load(["callback/binding/TextBinding"], function(TextBinding) {
 
 			var text =
 				new TextBinding(function() {
@@ -105,7 +97,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/TextBinding"], function(TextBinding) {
+		load(["callback/binding/TextBinding"], function(TextBinding) {
 
 			var passedModel;
 			var passedElement;

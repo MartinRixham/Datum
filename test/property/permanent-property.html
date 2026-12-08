@@ -5,7 +5,7 @@
     <title>Permanent Property Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../node_modules/requirejs/require.js"></script>
+    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,14 +15,6 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../src", context: i++ })(dependencies, factory);
-		}
-    </script>
     <script>
 	function FakePropertyType() {
 
@@ -54,7 +46,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"property/PermanentProperty",
 			"element/DOMElement"
 		], function(
@@ -79,7 +71,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"property/PermanentProperty",
 			"element/DOMElement"
 		], function(
@@ -104,7 +96,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Text",
 			"property/PermanentProperty",
 			"element/DOMElement"
@@ -132,7 +124,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"property/PermanentProperty",
 			"element/DOMElement"
 		], function(
@@ -157,7 +149,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"property/PermanentProperty",
 			"element/DOMElement"
 		], function(
@@ -182,7 +174,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"property/PermanentProperty",
 			"element/DOMElement"
 		], function(

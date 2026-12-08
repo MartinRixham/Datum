@@ -1,14 +1,9 @@
-define([
-	"callback/binding/VisibleBinding",
-	"callback/CallbackBinder"
-], function Visible(
-	VisibleBinding,
-	CallbackBinder) {
+import VisibleBinding from "./binding/VisibleBinding.js";
+import CallbackBinder from "./CallbackBinder.js";
 
-	function Visible(visible) {
+function Visible(visible) {
 
-		return new CallbackBinder(new VisibleBinding(visible));
-	}
+	return new CallbackBinder(new VisibleBinding(visible));
+}
 
-	return Visible;
-});
+export default Visible;

@@ -1,40 +1,37 @@
-define([], function() {
+function Reverse(model, elements, properties) {
 
-	function Reverse(model, elements, properties) {
+	this.model = model;
 
-		this.model = model;
+	this.originalReverse = model.reverse;
 
-		this.originalReverse = model.reverse;
+	var self = this;
 
-		var self = this;
+	model.reverse = function() {
 
-		model.reverse = function() {
+		self.originalReverse.apply(this, arguments);
 
-			self.originalReverse.apply(this, arguments);
+		reverse(elements, properties);
 
-			reverse(elements, properties);
-
-			model.indexOf();
-		};
-	}
-
-	function reverse(elements, properties) {
-
-		for (var i = 0; i < elements.length; i++) {
-
-			var element = elements[i];
-			var children = element.removeChildren();
-
-			element.appendChildren(children.reverse());
-		}
-
-		properties.reverse();
-	}
-
-	Reverse.prototype.unbind = function() {
-
-		this.model.reverse = this.originalReverse;
+		model.indexOf();
 	};
+}
 
-	return Reverse;
-});
+function reverse(elements, properties) {
+
+	for (var i = 0; i < elements.length; i++) {
+
+		var element = elements[i];
+		var children = element.removeChildren();
+
+		element.appendChildren(children.reverse());
+	}
+
+	properties.reverse();
+}
+
+Reverse.prototype.unbind = function() {
+
+	this.model.reverse = this.originalReverse;
+};
+
+export default Reverse;

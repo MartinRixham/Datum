@@ -1,14 +1,9 @@
-define([
-	"callback/binding/EventsBinding",
-	"callback/CallbackBinder"
-], function Click(
-	EventsBinding,
-	CallbackBinder) {
+import EventsBinding from "./binding/EventsBinding.js";
+import CallbackBinder from "./CallbackBinder.js";
 
-	function Click(click) {
+function Click(click) {
 
-		return new CallbackBinder(new EventsBinding({ click: click }));
-	}
+	return new CallbackBinder(new EventsBinding({ click: click }));
+}
 
-	return Click;
-});
+export default Click;

@@ -1,157 +1,144 @@
-define([
-	"element/Elements",
-	"property/TransientProperty",
-	"tracking/Datum",
-	"array/method/Push",
-	"array/method/Pop",
-	"array/method/Shift",
-	"array/method/Unshift",
-	"array/method/Reverse",
-	"array/method/Sort",
-	"array/method/Splice"
-], function(
-	Elements,
-	TransientProperty,
-	Datum,
-	Push,
-	Pop,
-	Shift,
-	Unshift,
-	Reverse,
-	Sort,
-	Splice) {
+import Elements from "../element/Elements.js";
+import TransientProperty from "../property/TransientProperty.js";
+import Datum from "../tracking/Datum.js";
+import Push from "./method/Push.js";
+import Pop from "./method/Pop.js";
+import Shift from "./method/Shift.js";
+import Unshift from "./method/Unshift.js";
+import Reverse from "./method/Reverse.js";
+import Sort from "./method/Sort.js";
+import Splice from "./method/Splice.js";
 
-	function ArrayBinding(model, propertyType) {
+function ArrayBinding(model, propertyType) {
 
-		this.properties = new Array(model.length);
+	this.properties = new Array(model.length);
 
-		this.model = model;
+	this.model = model;
 
-		this.propertyType = propertyType;
+	this.propertyType = propertyType;
 
-		this.boundElements = new Elements();
+	this.boundElements = new Elements();
 
-		this.methods = [];
+	this.methods = [];
 
-		(function createProperties(self) {
+	(function createProperties(self) {
 
-			for (var i = 0; i < model.length; i++) {
+		for (var i = 0; i < model.length; i++) {
 
-				self.properties[i] = new TransientProperty(model[i], propertyType);
+			self.properties[i] = new TransientProperty(model[i], propertyType);
+		}
+	})(this);
+
+	(function createSubscribableLength() {
+
+		if (typeof model.subscribableLength !== "undefined") {
+
+			return;
+		}
+
+		var length = new Datum(model.length);
+
+		Object.defineProperty(model, "subscribableLength", {
+
+			get: function() {
+
+				return length();
+			},
+			set: function(value) {
+
+				length(value);
 			}
-		})(this);
+		});
+	})();
 
-		(function createSubscribableLength() {
+	(function createIndexOf() {
 
-			if (typeof model.subscribableLength !== "undefined") {
+		var flag = new Datum();
+		var original = model.indexOf;
 
-				return;
+		model.indexOf = function() {
+
+			if (arguments.length) {
+
+				flag();
+			}
+			else {
+
+				flag(true);
 			}
 
-			var length = new Datum(model.length);
+			return original.apply(model, arguments);
+		};
+	})();
+}
 
-			Object.defineProperty(model, "subscribableLength", {
+ArrayBinding.prototype.applyBinding = function(element, parentModel, name) {
 
-				get: function() {
+	var removed = this.boundElements.removeOld();
+	this.resetElements(removed);
 
-					return length();
-				},
-				set: function(value) {
+	if (!this.methods.length) {
 
-					length(value);
-				}
-			});
-		})();
-
-		(function createIndexOf() {
-
-			var flag = new Datum();
-			var original = model.indexOf;
-
-			model.indexOf = function() {
-
-				if (arguments.length) {
-
-					flag();
-				}
-				else {
-
-					flag(true);
-				}
-
-				return original.apply(model, arguments);
-			};
-		})();
+		this.methods = this.createArrayMethods();
 	}
 
-	ArrayBinding.prototype.applyBinding = function(element, parentModel, name) {
+	if (element.get()) {
 
-		var removed = this.boundElements.removeOld();
-		this.resetElements(removed);
+		this.bindElements(element, parentModel, name);
+	}
+};
 
-		if (!this.methods.length) {
+ArrayBinding.prototype.createArrayMethods = function() {
 
-			this.methods = this.createArrayMethods();
-		}
+	var elements = this.boundElements.get();
 
-		if (element.get()) {
+	return [
+		new Push(this.model, elements, this.properties, this.propertyType),
+		new Pop(this.model, elements, this.properties),
+		new Shift(this.model, elements, this.properties),
+		new Unshift(this.model, elements, this.properties, this.propertyType),
+		new Reverse(this.model, elements, this.properties),
+		new Sort(this.model, elements, this.properties),
+		new Splice(this.model, elements, this.properties, this.propertyType)
+	];
+};
 
-			this.bindElements(element, parentModel, name);
-		}
-	};
+ArrayBinding.prototype.bindElements = function(element, parentModel, name) {
 
-	ArrayBinding.prototype.createArrayMethods = function() {
+	if (!this.boundElements.contains(element)) {
 
-		var elements = this.boundElements.get();
+		this.boundElements.add(element.toArrayElement(this.model.length));
+	}
 
-		return [
-			new Push(this.model, elements, this.properties, this.propertyType),
-			new Pop(this.model, elements, this.properties),
-			new Shift(this.model, elements, this.properties),
-			new Unshift(this.model, elements, this.properties, this.propertyType),
-			new Reverse(this.model, elements, this.properties),
-			new Sort(this.model, elements, this.properties),
-			new Splice(this.model, elements, this.properties, this.propertyType)
-		];
-	};
+	var arrayElement = this.boundElements.getElementEqualTo(element);
+	var value = parentModel[name];
 
-	ArrayBinding.prototype.bindElements = function(element, parentModel, name) {
+	for (var i = 0; i < this.properties.length; i++) {
 
-		if (!this.boundElements.contains(element)) {
+		this.properties[i].applyBinding(arrayElement.getChildAtIndex(i), value);
+	}
+};
 
-			this.boundElements.add(element.toArrayElement(this.model.length));
-		}
+ArrayBinding.prototype.removeBinding = function() {
 
-		var arrayElement = this.boundElements.getElementEqualTo(element);
-		var value = parentModel[name];
+	for (var i = 0; i < this.methods.length; i++) {
 
-		for (var i = 0; i < this.properties.length; i++) {
+		this.methods[i].unbind();
+	}
 
-			this.properties[i].applyBinding(arrayElement.getChildAtIndex(i), value);
-		}
-	};
+	this.methods = [];
 
-	ArrayBinding.prototype.removeBinding = function() {
+	var elements = this.boundElements.empty();
 
-		for (var i = 0; i < this.methods.length; i++) {
+	this.resetElements(elements);
+};
 
-			this.methods[i].unbind();
-		}
+ArrayBinding.prototype.resetElements = function(elements) {
 
-		this.methods = [];
+	for (var i = 0; i < elements.length; i++) {
 
-		var elements = this.boundElements.empty();
+		elements[i].reset();
+	}
+};
 
-		this.resetElements(elements);
-	};
-
-	ArrayBinding.prototype.resetElements = function(elements) {
-
-		for (var i = 0; i < elements.length; i++) {
-
-			elements[i].reset();
-		}
-	};
-
-	return ArrayBinding;
-});
+export default ArrayBinding;

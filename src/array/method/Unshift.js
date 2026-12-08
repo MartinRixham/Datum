@@ -1,46 +1,45 @@
-define(["property/TransientProperty"], function(TransientProperty) {
+import TransientProperty from "../../property/TransientProperty.js";
 
-	function Unshift(model, elements, properties, propertyType) {
+function Unshift(model, elements, properties, propertyType) {
 
-		this.model = model;
+	this.model = model;
 
-		this.originalUnshift = model.unshift;
+	this.originalUnshift = model.unshift;
 
-		var self = this;
+	var self = this;
 
-		model.unshift = function() {
+	model.unshift = function() {
 
-			self.originalUnshift.apply(this, arguments);
+		self.originalUnshift.apply(this, arguments);
 
-			for (var i = arguments.length - 1; i >= 0; i--) {
+		for (var i = arguments.length - 1; i >= 0; i--) {
 
-				var property = new TransientProperty(arguments[i], propertyType);
+			var property = new TransientProperty(arguments[i], propertyType);
 
-				unshift(model, elements, properties, property);
-			}
-
-			model.subscribableLength = model.length;
-			model.indexOf();
-		};
-	}
-
-	function unshift(model, elements, properties, property) {
-
-		properties.unshift(property);
-
-		for (var j = 0; j < elements.length; j++) {
-
-			var element = elements[j];
-			var child = element.prepend();
-
-			property.applyBinding(child, model);
+			unshift(model, elements, properties, property);
 		}
-	}
 
-	Unshift.prototype.unbind = function() {
-
-		this.model.unshift = this.originalUnshift;
+		model.subscribableLength = model.length;
+		model.indexOf();
 	};
+}
 
-	return Unshift;
-});
+function unshift(model, elements, properties, property) {
+
+	properties.unshift(property);
+
+	for (var j = 0; j < elements.length; j++) {
+
+		var element = elements[j];
+		var child = element.prepend();
+
+		property.applyBinding(child, model);
+	}
+}
+
+Unshift.prototype.unbind = function() {
+
+	this.model.unshift = this.originalUnshift;
+};
+
+export default Unshift;

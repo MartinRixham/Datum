@@ -1,14 +1,9 @@
-define([
-	"callback/binding/ClassesBinding",
-	"callback/CallbackBinder"
-], function Classes(
-	ClassesBinding,
-	CallbackBinder) {
+import ClassesBinding from "./binding/ClassesBinding.js";
+import CallbackBinder from "./CallbackBinder.js";
 
-	function Classes(callbacks) {
+function Classes(callbacks) {
 
-		return new CallbackBinder(new ClassesBinding(callbacks));
-	}
+	return new CallbackBinder(new ClassesBinding(callbacks));
+}
 
-	return Classes;
-});
+export default Classes;

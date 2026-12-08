@@ -5,7 +5,7 @@
     <title>Init Binding Tests</title>
     <link rel="stylesheet" href="../../../node_modules/qunit/qunit/qunit.css">
     <script src="../../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../../node_modules/requirejs/require.js"></script>
+    <script src="../../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,21 +15,13 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../../src", context: i++ })(dependencies, factory);
-		}
-    </script>
     <div id="init"></div>
     <script>
 	QUnit.test("Model and element passed on init", function(assert) {
 
 		var done = assert.async();
 
-		require(["callback/binding/InitBinding"], function(InitBinding) {
+		load(["callback/binding/InitBinding"], function(InitBinding) {
 
 			var receivedModel;
 			var receivedElement;
@@ -58,7 +50,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/InitBinding"], function(InitBinding) {
+		load(["callback/binding/InitBinding"], function(InitBinding) {
 
 			var receivedModel;
 			var receivedElement;
@@ -87,7 +79,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/InitBinding"], function(InitBinding) {
+		load(["callback/binding/InitBinding"], function(InitBinding) {
 
 			var receivedElement;
 
@@ -112,7 +104,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/InitBinding"], function(InitBinding) {
+		load(["callback/binding/InitBinding"], function(InitBinding) {
 
 			var passedModel;
 			var passedElement;

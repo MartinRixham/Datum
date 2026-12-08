@@ -5,7 +5,7 @@
  	<title>Callback Binder Tests</title>
  	<link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
  	<script src="../../node_modules/qunit/qunit/qunit.js"></script>
- 	<script src="../../node_modules/requirejs/require.js"></script>
+ 	<script src="../load.js"></script>
  	</head>
  	<body>
  	<style>
@@ -15,21 +15,13 @@
  	</style>
  	<div id="qunit"></div>
  	<div id="qunit-fixture"></div>
-	<script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../src", context: i++ })(dependencies, factory);
-		}
-	</script>
  	<div id="function" data-bind="function"></div>
  	<script>
 	QUnit.test("Bind text", function(assert) {
 
 		var done = assert.async();
 
-		require([
+		load([
 			"tracking/Datum",
 			"callback/binding/TextBinding",
 			"callback/CallbackBinder",
@@ -63,7 +55,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"tracking/Datum",
 			"callback/binding/TextBinding",
 			"callback/CallbackBinder",
@@ -97,7 +89,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"tracking/Datum",
 			"callback/binding/TextBinding",
 			"callback/CallbackBinder",
@@ -127,7 +119,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/binding/TextBinding",
 			"callback/CallbackBinder",
 			"element/DOMElement"
@@ -155,7 +147,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/binding/TextBinding",
 			"callback/CallbackBinder"
 		], function(
@@ -191,7 +183,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"tracking/Datum",
 			"callback/Text",
 			"callback/Click"
@@ -230,7 +222,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/binding/TextBinding",
 			"callback/CallbackBinder",
 			"element/DOMElement"
@@ -260,7 +252,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/binding/TextBinding",
 			"callback/CallbackBinder",
 			"element/NullDOMElement"
@@ -292,7 +284,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/binding/TextBinding",
 			"callback/CallbackBinder",
 			"element/DOMElement"
@@ -331,7 +323,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"tracking/Datum",
 			"callback/binding/InitBinding",
 			"callback/CallbackBinder",
@@ -367,7 +359,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"tracking/Datum",
 			"callback/binding/InitBinding",
 			"callback/CallbackBinder",
@@ -405,7 +397,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"tracking/Datum",
 			"callback/binding/ValueBinding",
 			"callback/CallbackBinder",
@@ -447,7 +439,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"tracking/Datum",
 			"callback/binding/ValueBinding",
 			"callback/CallbackBinder",
@@ -484,7 +476,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"tracking/Datum",
 			"callback/binding/TextBinding",
 			"callback/CallbackBinder",
@@ -522,7 +514,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"tracking/Datum",
 			"callback/binding/ValueBinding",
 			"callback/CallbackBinder",
@@ -566,7 +558,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/CallbackBinder",
 			"element/DOMElement"
 		], function(
@@ -620,7 +612,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Text",
 			"root/BindingRoot"
 		], function(

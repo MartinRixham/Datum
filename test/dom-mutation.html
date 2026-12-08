@@ -5,7 +5,7 @@
     <title>Dom Mutation Tests</title>
     <link rel="stylesheet" href="../node_modules/qunit/qunit/qunit.css">
     <script src="../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../node_modules/requirejs/require.js"></script>
+    <script src="./load.js"></script>
   </head>
   <body>
     <style>
@@ -16,19 +16,11 @@
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
     <script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../src", context: i++ })(dependencies, factory);
-		}
-    </script>
-    <script>
 	QUnit.test("Bind to inserted element", function(assert) {
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Binding",
 			"root/BindingRoot"
 		], function(
@@ -70,7 +62,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Binding",
 			"root/BindingRoot"
 		], function(
@@ -120,7 +112,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Binding",
 			"root/BindingRoot"
 		], function(
@@ -169,7 +161,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Binding",
 			"root/BindingRoot"
 		], function(
@@ -239,7 +231,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Binding",
 			"root/BindingRoot"
 		], function(
@@ -300,7 +292,7 @@
 
 		var done = assert.async();
 
-		require(["callback/Init", "root/BindingRoot"], function(Init, BindingRoot) {
+		load(["callback/Init", "root/BindingRoot"], function(Init, BindingRoot) {
 
 			function InitObject() {
 

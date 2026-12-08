@@ -1,146 +1,137 @@
-define([
-	"element/Elements",
-	"object/Serialisable",
-	"property/TransientProperty",
-	"property/PermanentProperty",
-	"property/PropertyType",
-	"element/NullDOMElement"
-], function(
-	Elements,
-	Serialisable,
-	TransientProperty,
-	PermanentProperty,
-	PropertyType,
-	NullDOMElement) {
+import Elements from "../element/Elements.js";
+import Serialisable from "./Serialisable.js";
+import TransientProperty from "../property/TransientProperty.js";
+import PermanentProperty from "../property/PermanentProperty.js";
+import PropertyType from "../property/PropertyType.js";
+import NullDOMElement from "../element/NullDOMElement.js";
 
-	function ViewModel(model) {
+function ViewModel(model) {
 
-		this.model = model;
+	this.model = model;
 
-		this.boundElements = new Elements();
+	this.boundElements = new Elements();
 
-		this.transientProperties = {};
+	this.transientProperties = {};
 
-		this.permanentProperties = {};
+	this.permanentProperties = {};
 
-		new Serialisable(model);
+	new Serialisable(model);
+}
+
+ViewModel.prototype.applyBinding = function(element) {
+
+	this.boundElements.removeOld();
+	this.unbindOldProperties();
+
+	if (!this.boundElements.contains(element)) {
+
+		this.boundElements.add(element);
+		this.createRebinder(element);
+		element.callBindingCallback(this.model);
 	}
 
-	ViewModel.prototype.applyBinding = function(element) {
+	this.createPermanentProperties(element);
+	this.createTransientProperties();
+	this.bindProperties(element);
+};
 
-		this.boundElements.removeOld();
-		this.unbindOldProperties();
+ViewModel.prototype.createRebinder = function(element) {
 
-		if (!this.boundElements.contains(element)) {
+	var self = this;
 
-			this.boundElements.add(element);
-			this.createRebinder(element);
-			element.callBindingCallback(this.model);
+	element.createRebinder(function() {
+
+		ViewModel.prototype.applyBinding.call(self, element);
+	});
+};
+
+ViewModel.prototype.unbindOldProperties = function() {
+
+	for (var key in this.transientProperties) {
+
+		if (!this.model[key]) {
+
+			this.transientProperties[key].removeBinding();
+			delete this.transientProperties[key];
 		}
+	}
+};
 
-		this.createPermanentProperties(element);
-		this.createTransientProperties();
-		this.bindProperties(element);
-	};
+ViewModel.prototype.createPermanentProperties = function(element) {
 
-	ViewModel.prototype.createRebinder = function(element) {
+	for (var key in this.model) {
 
-		var self = this;
+		if (!this.permanentProperties[key] ||
+			!this.permanentProperties[key].hasScope(element)) {
 
-		element.createRebinder(function() {
+			this.permanentProperties[key] =
+				new PermanentProperty(
+					this.model[key],
+					this.createPropertyType(),
+					element);
+		}
+	}
+};
 
-			ViewModel.prototype.applyBinding.call(self, element);
-		});
-	};
+ViewModel.prototype.createTransientProperties = function() {
 
-	ViewModel.prototype.unbindOldProperties = function() {
+	for (var key in this.model) {
 
-		for (var key in this.transientProperties) {
+		if (this.isNew(key)) {
 
-			if (!this.model[key]) {
+			if (this.transientProperties[key]) {
 
 				this.transientProperties[key].removeBinding();
-				delete this.transientProperties[key];
 			}
+
+			this.transientProperties[key] =
+				new TransientProperty(this.model[key], this.createPropertyType());
 		}
-	};
+	}
+};
 
-	ViewModel.prototype.createPermanentProperties = function(element) {
+ViewModel.prototype.isNew = function(key) {
 
-		for (var key in this.model) {
+	var property = this.transientProperties[key];
 
-			if (!this.permanentProperties[key] ||
-				!this.permanentProperties[key].hasScope(element)) {
+	return !property || property.isOlderThan(this.model[key]);
+};
 
-				this.permanentProperties[key] =
-					new PermanentProperty(
-						this.model[key],
-						this.createPropertyType(),
-						element);
-			}
+ViewModel.prototype.createPropertyType = function() {
+
+	return new PropertyType(function(model) { return new ViewModel(model); });
+};
+
+ViewModel.prototype.bindProperties = function(scope) {
+
+	for (var key in this.permanentProperties) {
+
+		var elements = this.getElements(scope, key);
+
+		for (var i = 0; i < elements.length; i++) {
+
+			var element = elements[i];
+
+			this.permanentProperties[key].applyBinding(element, this.model, key);
+			this.transientProperties[key].applyBinding(element, this.model, key);
 		}
-	};
+	}
+};
 
-	ViewModel.prototype.createTransientProperties = function() {
+ViewModel.prototype.getElements = function(scope, name) {
 
-		for (var key in this.model) {
+	var elements = scope.getMatchingElements(name);
 
-			if (this.isNew(key)) {
+	return elements.length ? elements : [new NullDOMElement()];
+};
 
-				if (this.transientProperties[key]) {
+ViewModel.prototype.removeBinding = function() {
 
-					this.transientProperties[key].removeBinding();
-				}
+	for (var key in this.permanentProperties) {
 
-				this.transientProperties[key] =
-					new TransientProperty(this.model[key], this.createPropertyType());
-			}
-		}
-	};
+		this.permanentProperties[key].removeBinding();
+		this.transientProperties[key].removeBinding();
+	}
+};
 
-	ViewModel.prototype.isNew = function(key) {
-
-		var property = this.transientProperties[key];
-
-		return !property || property.isOlderThan(this.model[key]);
-	};
-
-	ViewModel.prototype.createPropertyType = function() {
-
-		return new PropertyType(function(model) { return new ViewModel(model); });
-	};
-
-	ViewModel.prototype.bindProperties = function(scope) {
-
-		for (var key in this.permanentProperties) {
-
-			var elements = this.getElements(scope, key);
-
-			for (var i = 0; i < elements.length; i++) {
-
-				var element = elements[i];
-
-				this.permanentProperties[key].applyBinding(element, this.model, key);
-				this.transientProperties[key].applyBinding(element, this.model, key);
-			}
-		}
-	};
-
-	ViewModel.prototype.getElements = function(scope, name) {
-
-		var elements = scope.getMatchingElements(name);
-
-		return elements.length ? elements : [new NullDOMElement()];
-	};
-
-	ViewModel.prototype.removeBinding = function() {
-
-		for (var key in this.permanentProperties) {
-
-			this.permanentProperties[key].removeBinding();
-			this.transientProperties[key].removeBinding();
-		}
-	};
-
-	return ViewModel;
-});
+export default ViewModel;

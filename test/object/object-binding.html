@@ -5,7 +5,7 @@
     <title>Object Binding Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../node_modules/requirejs/require.js"></script>
+    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,14 +15,6 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-	<script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../src", context: i++ })(dependencies, factory);
-		}
-	</script>
     <div id="one" data-bind="two">
       <div></div>
     </div>
@@ -34,7 +26,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"object/ObjectBinding",
 			"element/DOMElement"
 		], function(
@@ -71,7 +63,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"object/ObjectBinding",
 			"element/DOMElement"
 		], function(
@@ -109,7 +101,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"object/ObjectBinding",
 			"element/DOMElement"
 		], function(
@@ -140,7 +132,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"object/ObjectBinding",
 			"element/DOMElement"
 		], function(
@@ -175,7 +167,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"object/ObjectBinding",
 			"element/DOMElement"
 		], function(
@@ -210,7 +202,7 @@
 
 		var done = assert.async();
 
-		require(["callback/Text", "root/BindingRoot"], function(Text, BindingRoot) {
+		load(["callback/Text", "root/BindingRoot"], function(Text, BindingRoot) {
 
 			function Replace() {
 
@@ -243,7 +235,7 @@
 
 		var done = assert.async();
 
-		require(["callback/Visible", "root/BindingRoot"], function(Visible, BindingRoot) {
+		load(["callback/Visible", "root/BindingRoot"], function(Visible, BindingRoot) {
 
 			function Neighbour() {
 
@@ -275,7 +267,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"object/ObjectBinding",
 			"element/DOMElement"
 		], function(

@@ -1,14 +1,9 @@
-define([
-	"callback/binding/DestroyBinding",
-	"callback/CallbackBinder"
-], function Destroy(
-	DestroyBinding,
-	CallbackBinder) {
+import DestroyBinding from "./binding/DestroyBinding.js";
+import CallbackBinder from "./CallbackBinder.js";
 
-	function Destroy(destroy) {
+function Destroy(destroy) {
 
-		return new CallbackBinder(new DestroyBinding(destroy));
-	}
+	return new CallbackBinder(new DestroyBinding(destroy));
+}
 
-	return Destroy;
-});
+export default Destroy;

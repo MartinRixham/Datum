@@ -1,193 +1,192 @@
-define(["array/ArrayItemElement"], function(ArrayItemElement) {
+import ArrayItemElement from "./ArrayItemElement.js";
 
-	function ArrayElement(domElement, initialLength) {
+function ArrayElement(domElement, initialLength) {
 
-		(function createRebinder() {
+	(function createRebinder() {
 
-			domElement.createRebinder(function() {});
-		})();
+		domElement.createRebinder(function() {});
+	})();
 
-		this.domElement = domElement;
+	this.domElement = domElement;
 
-		this.element = domElement.get();
+	this.element = domElement.get();
 
-		// There is a performance advantage
-		// to keeping the children in an array
-		// instead of retrieving children from
-		// the element's children property
-		// which is not an array
-		this.children = new Array(initialLength);
+	// There is a performance advantage
+	// to keeping the children in an array
+	// instead of retrieving children from
+	// the element's children property
+	// which is not an array
+	this.children = new Array(initialLength);
 
-		(function createChildElements(self) {
+	(function createChildElements(self) {
 
-			var childCount = self.element.children.length;
+		var childCount = self.element.children.length;
 
-			if (childCount == 1) {
+		if (childCount == 1) {
 
-				var childElement = self.element.children[0];
+			var childElement = self.element.children[0];
 
-				self.element.removeChild(childElement);
+			self.element.removeChild(childElement);
 
-				self.child = new ArrayItemElement(childElement);
+			self.child = new ArrayItemElement(childElement);
 
-				for (var i = 0; i < initialLength; i++) {
+			for (var i = 0; i < initialLength; i++) {
 
-					var child = self.child.clone();
+				var child = self.child.clone();
 
-					self.children[i] = child;
+				self.children[i] = child;
 
-					self.element.appendChild(child);
-				}
+				self.element.appendChild(child);
 			}
-			else if (childCount == initialLength) {
+		}
+		else if (childCount == initialLength) {
 
-				self.child = new ArrayItemElement(self.element.children[0]);
+			self.child = new ArrayItemElement(self.element.children[0]);
 
-				for (var j = 0; j < initialLength; j++) {
+			for (var j = 0; j < initialLength; j++) {
 
-					self.children[j] = self.child.clone();
-					self.element.children[j].__DATUM__REBIND = function() {};
-				}
+				self.children[j] = self.child.clone();
+				self.element.children[j].__DATUM__REBIND = function() {};
 			}
-			else {
+		}
+		else {
 
-				var message =
-					"Cannot bind array of length " + initialLength +
-					" to " + childCount + " elements.";
-				throw new Error(message);
-			}
-		})(this);
+			var message =
+				"Cannot bind array of length " + initialLength +
+				" to " + childCount + " elements.";
+			throw new Error(message);
+		}
+	})(this);
+}
+
+ArrayElement.prototype.append = function() {
+
+	var child = this.child.clone();
+
+	this.children.push(child);
+
+	this.element.appendChild(child);
+
+	return this.domElement.createElement(child);
+};
+
+ArrayElement.prototype.prepend = function() {
+
+	var child = this.child.clone();
+
+	this.children.unshift(child);
+
+	this.element.insertBefore(child, this.element.firstChild);
+
+	return this.domElement.createElement(child);
+};
+
+ArrayElement.prototype.insertAtIndex = function(index) {
+
+	var child = this.child.clone();
+
+	this.element.insertBefore(child, this.children[index]);
+
+	this.children.splice(index, 0, child);
+
+	return this.domElement.createElement(child);
+};
+
+ArrayElement.prototype.removeFirst = function() {
+
+	if (this.element.firstElementChild) {
+
+		this.children.shift();
+
+		this.element.removeChild(this.element.firstElementChild);
+	}
+};
+
+ArrayElement.prototype.removeLast = function() {
+
+	if (this.element.lastElementChild) {
+
+		this.children.pop();
+
+		this.element.removeChild(this.element.lastElementChild);
+	}
+};
+
+ArrayElement.prototype.removeAtIndex = function(index) {
+
+	var removed = this.children.splice(index, 1);
+
+	this.element.removeChild(removed[0]);
+};
+
+ArrayElement.prototype.removeChildren = function() {
+
+	var children = this.children;
+
+	this.children = [];
+
+	while (this.element.lastChild) {
+
+		this.element.removeChild(this.element.lastChild);
 	}
 
-	ArrayElement.prototype.append = function() {
+	return children;
+};
 
-		var child = this.child.clone();
+ArrayElement.prototype.appendChildren = function(children) {
 
-		this.children.push(child);
+	for (var i = 0; i < children.length; i++) {
 
-		this.element.appendChild(child);
-
-		return this.domElement.createElement(child);
-	};
-
-	ArrayElement.prototype.prepend = function() {
-
-		var child = this.child.clone();
-
-		this.children.unshift(child);
-
-		this.element.insertBefore(child, this.element.firstChild);
-
-		return this.domElement.createElement(child);
-	};
-
-	ArrayElement.prototype.insertAtIndex = function(index) {
-
-		var child = this.child.clone();
-
-		this.element.insertBefore(child, this.children[index]);
-
-		this.children.splice(index, 0, child);
-
-		return this.domElement.createElement(child);
-	};
-
-	ArrayElement.prototype.removeFirst = function() {
-
-		if (this.element.firstElementChild) {
-
-			this.children.shift();
-
-			this.element.removeChild(this.element.firstElementChild);
-		}
-	};
-
-	ArrayElement.prototype.removeLast = function() {
-
-		if (this.element.lastElementChild) {
-
-			this.children.pop();
-
-			this.element.removeChild(this.element.lastElementChild);
-		}
-	};
-
-	ArrayElement.prototype.removeAtIndex = function(index) {
-
-		var removed = this.children.splice(index, 1);
-
-		this.element.removeChild(removed[0]);
-	};
-
-	ArrayElement.prototype.removeChildren = function() {
-
-		var children = this.children;
-
-		this.children = [];
-
-		while (this.element.lastChild) {
-
-			this.element.removeChild(this.element.lastChild);
-		}
-
-		return children;
-	};
-
-	ArrayElement.prototype.appendChildren = function(children) {
-
-		for (var i = 0; i < children.length; i++) {
-
-			var child = children[i];
-
-			this.children.push(child);
-
-			this.element.appendChild(child);
-		}
-	};
-
-	ArrayElement.prototype.appendChild = function(child) {
+		var child = children[i];
 
 		this.children.push(child);
 
 		this.element.appendChild(child);
-	};
+	}
+};
 
-	ArrayElement.prototype.reset = function() {
+ArrayElement.prototype.appendChild = function(child) {
 
-		this.children = [];
+	this.children.push(child);
 
-		while (this.element.lastChild) {
+	this.element.appendChild(child);
+};
 
-			this.element.removeChild(this.element.lastChild);
-		}
+ArrayElement.prototype.reset = function() {
 
-		this.element.appendChild(this.child.get());
-	};
+	this.children = [];
 
-	ArrayElement.prototype.getChildAtIndex = function(i) {
+	while (this.element.lastChild) {
 
-		return this.domElement.createElement(this.children[i]);
-	};
+		this.element.removeChild(this.element.lastChild);
+	}
 
-	ArrayElement.prototype.removedFromDocument = function() {
+	this.element.appendChild(this.child.get());
+};
 
-		return this.domElement.removedFromDocument();
-	};
+ArrayElement.prototype.getChildAtIndex = function(i) {
 
-	ArrayElement.prototype.equals = function(other) {
+	return this.domElement.createElement(this.children[i]);
+};
 
-		return other.hasEqual(this.element);
-	};
+ArrayElement.prototype.removedFromDocument = function() {
 
-	ArrayElement.prototype.hasEqual = function(otherElement) {
+	return this.domElement.removedFromDocument();
+};
 
-		return this.element === otherElement;
-	};
+ArrayElement.prototype.equals = function(other) {
 
-	ArrayElement.prototype.get = function() {
+	return other.hasEqual(this.element);
+};
 
-		return this.domElement;
-	};
+ArrayElement.prototype.hasEqual = function(otherElement) {
 
-	return ArrayElement;
-});
+	return this.element === otherElement;
+};
+
+ArrayElement.prototype.get = function() {
+
+	return this.domElement;
+};
+
+export default ArrayElement;

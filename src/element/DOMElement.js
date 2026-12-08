@@ -1,117 +1,112 @@
-define([
-	"object/ObjectElement",
-	"array/ArrayElement"
-], function(
-	ObjectElement,
-	ArrayElement) {
+import ObjectElement from "../object/ObjectElement.js";
+import ArrayElement from "../array/ArrayElement.js";
 
-	function DOMElement(element) {
+function DOMElement(element) {
 
-		this.element = element;
+	this.element = element;
+}
+
+DOMElement.prototype.isInScope = function(scope) {
+
+	return isInScope(this.element, scope);
+};
+
+function isInScope(element, scope) {
+
+	var currentElement = element.parentElement;
+
+	if (!currentElement) {
+
+		return false;
+	}
+	else if (currentElement === scope) {
+
+		return true;
+	}
+	else if (currentElement.__DATUM__REBIND) {
+
+		return false;
+	}
+	else {
+
+		return isInScope(currentElement, scope);
+	}
+}
+
+DOMElement.prototype.removedFromDocument = function() {
+
+	return !document.body.contains(this.element);
+};
+
+DOMElement.prototype.getMatchingElements = function(key) {
+
+	var elements = this.element.querySelectorAll("[data-bind=" + key + "]");
+	var elementsArray = [];
+
+	for (var i = 0; i < elements.length; i++) {
+
+		var newElement = new DOMElement(elements[i]);
+
+		if (newElement.isInScope(this.element)) {
+
+			elementsArray.push(newElement);
+		}
 	}
 
-	DOMElement.prototype.isInScope = function(scope) {
+	if (this.element.dataset.bind === key) {
 
-		return isInScope(this.element, scope);
-	};
-
-	function isInScope(element, scope) {
-
-		var currentElement = element.parentElement;
-
-		if (!currentElement) {
-
-			return false;
-		}
-		else if (currentElement === scope) {
-
-			return true;
-		}
-		else if (currentElement.__DATUM__REBIND) {
-
-			return false;
-		}
-		else {
-
-			return isInScope(currentElement, scope);
-		}
+		elementsArray.push(new DOMElement(this.element));
 	}
 
-	DOMElement.prototype.removedFromDocument = function() {
+	return elementsArray;
+};
 
-		return !document.body.contains(this.element);
-	};
+DOMElement.prototype.createRebinder = function(rebinder) {
 
-	DOMElement.prototype.getMatchingElements = function(key) {
+	this.element.__DATUM__REBIND = rebinder;
+};
 
-		var elements = this.element.querySelectorAll("[data-bind=" + key + "]");
-		var elementsArray = [];
+DOMElement.prototype.rebind = function() {
 
-		for (var i = 0; i < elements.length; i++) {
+	this.element.__DATUM__REBIND();
+};
 
-			var newElement = new DOMElement(elements[i]);
+DOMElement.prototype.callBindingCallback = function(model) {
 
-			if (newElement.isInScope(this.element)) {
+	if (model.onBind) {
 
-				elementsArray.push(newElement);
-			}
-		}
+		model.onBind(this.element);
+	}
+};
 
-		if (this.element.dataset.bind === key) {
+DOMElement.prototype.equals = function(other) {
 
-			elementsArray.push(new DOMElement(this.element));
-		}
+	return other.hasEqual(this.element);
+};
 
-		return elementsArray;
-	};
+DOMElement.prototype.hasEqual = function(otherElement) {
 
-	DOMElement.prototype.createRebinder = function(rebinder) {
+	return this.element === otherElement;
+};
 
-		this.element.__DATUM__REBIND = rebinder;
-	};
+DOMElement.prototype.toObjectElement = function() {
 
-	DOMElement.prototype.rebind = function() {
+	return new ObjectElement(this.element);
+};
 
-		this.element.__DATUM__REBIND();
-	};
+DOMElement.prototype.toArrayElement = function(initialLength) {
 
-	DOMElement.prototype.callBindingCallback = function(model) {
+	return new ArrayElement(this, initialLength);
+};
 
-		if (model.onBind) {
+DOMElement.prototype.get = function() {
 
-			model.onBind(this.element);
-		}
-	};
+	return this.element;
+};
 
-	DOMElement.prototype.equals = function(other) {
+DOMElement.prototype.createElement = function(element) {
 
-		return other.hasEqual(this.element);
-	};
+	return new DOMElement(element);
+};
 
-	DOMElement.prototype.hasEqual = function(otherElement) {
-
-		return this.element === otherElement;
-	};
-
-	DOMElement.prototype.toObjectElement = function() {
-
-		return new ObjectElement(this.element);
-	};
-
-	DOMElement.prototype.toArrayElement = function(initialLength) {
-
-		return new ArrayElement(this, initialLength);
-	};
-
-	DOMElement.prototype.get = function() {
-
-		return this.element;
-	};
-
-	DOMElement.prototype.createElement = function(element) {
-
-		return new DOMElement(element);
-	};
-
-	return DOMElement;
-});
+export default DOMElement;

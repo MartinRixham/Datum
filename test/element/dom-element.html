@@ -5,7 +5,7 @@
     <title>DOM Element Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../node_modules/requirejs/require.js"></script>
+    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,14 +15,6 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../src", context: i++ })(dependencies, factory);
-		}
-    </script>
     <div id="super">
       <div id="sub"></div>
     </div>
@@ -31,7 +23,7 @@
 
 		var done = assert.async();
 
-		require(["element/DOMElement"], function(DOMElement) {
+		load(["element/DOMElement"], function(DOMElement) {
 
 			var sup = document.querySelector("#super");
 			var sub = document.querySelector("#sub");
@@ -53,7 +45,7 @@
 
 		var done = assert.async();
 
-		require(["element/DOMElement"], function(DOMElement) {
+		load(["element/DOMElement"], function(DOMElement) {
 
 			var nonSuper = document.querySelector("#non-super");
 			var nonSub = document.querySelector("#non-sub");
@@ -78,7 +70,7 @@
 
 		var done = assert.async();
 
-		require(["element/DOMElement"], function(DOMElement) {
+		load(["element/DOMElement"], function(DOMElement) {
 
 			var failSuper = document.querySelector("#fail-super");
 			var failSub = document.querySelector("#fail-sub");
@@ -101,7 +93,7 @@
 
 		var done = assert.async();
 
-		require(["element/DOMElement"], function(DOMElement) {
+		load(["element/DOMElement"], function(DOMElement) {
 
 			var self = document.querySelector("#self");
 			var element = new DOMElement(self);

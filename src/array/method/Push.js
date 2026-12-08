@@ -1,46 +1,45 @@
-define(["property/TransientProperty"], function(TransientProperty) {
+import TransientProperty from "../../property/TransientProperty.js";
 
-	function Push(model, elements, properties, propertyType) {
+function Push(model, elements, properties, propertyType) {
 
-		this.model = model;
+	this.model = model;
 
-		this.originalPush = model.push;
+	this.originalPush = model.push;
 
-		var self = this;
+	var self = this;
 
-		model.push = function() {
+	model.push = function() {
 
-			self.originalPush.apply(this, arguments);
+		self.originalPush.apply(this, arguments);
 
-			for (var i = 0; i < arguments.length; i++) {
+		for (var i = 0; i < arguments.length; i++) {
 
-				var property = new TransientProperty(arguments[i], propertyType);
+			var property = new TransientProperty(arguments[i], propertyType);
 
-				push(model, properties, elements, property);
-			}
-
-			model.subscribableLength = model.length;
-			model.indexOf();
-		};
-	}
-
-	function push(model, properties, elements, property) {
-
-		properties.push(property);
-
-		for (var j = 0; j < elements.length; j++) {
-
-			var element = elements[j];
-			var child = element.append();
-
-			property.applyBinding(child, model);
+			push(model, properties, elements, property);
 		}
-	}
 
-	Push.prototype.unbind = function() {
-
-		this.model.push = this.originalPush;
+		model.subscribableLength = model.length;
+		model.indexOf();
 	};
+}
 
-	return Push;
-});
+function push(model, properties, elements, property) {
+
+	properties.push(property);
+
+	for (var j = 0; j < elements.length; j++) {
+
+		var element = elements[j];
+		var child = element.append();
+
+		property.applyBinding(child, model);
+	}
+}
+
+Push.prototype.unbind = function() {
+
+	this.model.push = this.originalPush;
+};
+
+export default Push;

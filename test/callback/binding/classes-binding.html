@@ -5,7 +5,7 @@
     <title>Classes Binding Tests</title>
     <link rel="stylesheet" href="../../../node_modules/qunit/qunit/qunit.css">
     <script src="../../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../../node_modules/requirejs/require.js"></script>
+    <script src="../../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,21 +15,13 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../../src", context: i++ })(dependencies, factory);
-		}
-    </script>
 	<div id="update"></div>
 	<script>
 	QUnit.test("Model and element passed on update", function(assert) {
 
 		var done = assert.async();
 
-		require(["callback/binding/ClassesBinding"], function(ClassesBinding) {
+		load(["callback/binding/ClassesBinding"], function(ClassesBinding) {
 
 			var receivedModel;
 			var receivedElement;
@@ -61,7 +53,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/ClassesBinding"], function(ClassesBinding) {
+		load(["callback/binding/ClassesBinding"], function(ClassesBinding) {
 
 			var css =
 				new ClassesBinding({
@@ -88,7 +80,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/ClassesBinding"], function(ClassesBinding) {
+		load(["callback/binding/ClassesBinding"], function(ClassesBinding) {
 
 			var css =
 				new ClassesBinding({
@@ -115,7 +107,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/ClassesBinding"], function(ClassesBinding) {
+		load(["callback/binding/ClassesBinding"], function(ClassesBinding) {
 
 			var css =
 				new ClassesBinding({
@@ -142,7 +134,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/ClassesBinding"], function(ClassesBinding) {
+		load(["callback/binding/ClassesBinding"], function(ClassesBinding) {
 
 			var css =
 				new ClassesBinding({
@@ -169,7 +161,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/ClassesBinding"], function(ClassesBinding) {
+		load(["callback/binding/ClassesBinding"], function(ClassesBinding) {
 
 			var css =
 				new ClassesBinding({
@@ -196,7 +188,7 @@
 
 		var done = assert.async();
 
-		require(["callback/binding/ClassesBinding"], function(ClassesBinding) {
+		load(["callback/binding/ClassesBinding"], function(ClassesBinding) {
 
 			var css =
 				new ClassesBinding({
@@ -223,7 +215,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/CallbackBinder",
 			"callback/binding/ClassesBinding"
 		], function(

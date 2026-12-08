@@ -1,70 +1,67 @@
-define([], function() {
+function Elements() {
 
-	function Elements() {
+	this.elements = [];
+}
 
-		this.elements = [];
+Elements.prototype.add = function(element) {
+
+	this.elements.push(element);
+};
+
+Elements.prototype.removeOld = function() {
+
+	var removed = [];
+
+	for (var i = this.elements.length - 1; i >= 0; i--) {
+
+		var element = this.elements[i];
+
+		if (element.removedFromDocument()) {
+
+			this.elements.splice(i, 1);
+			removed.push(element);
+		}
 	}
 
-	Elements.prototype.add = function(element) {
+	return removed;
+};
 
-		this.elements.push(element);
-	};
+Elements.prototype.getElementEqualTo = function(element) {
 
-	Elements.prototype.removeOld = function() {
+	for (var i = 0; i < this.elements.length; i++) {
 
-		var removed = [];
+		if (this.elements[i].equals(element)) {
 
-		for (var i = this.elements.length - 1; i >= 0; i--) {
-
-			var element = this.elements[i];
-
-			if (element.removedFromDocument()) {
-
-				this.elements.splice(i, 1);
-				removed.push(element);
-			}
+			return this.elements[i];
 		}
+	}
+};
 
-		return removed;
-	};
+Elements.prototype.contains = function(element) {
 
-	Elements.prototype.getElementEqualTo = function(element) {
+	for (var i = 0; i < this.elements.length; i++) {
 
-		for (var i = 0; i < this.elements.length; i++) {
+		if (this.elements[i].equals(element)) {
 
-			if (this.elements[i].equals(element)) {
-
-				return this.elements[i];
-			}
+			return true;
 		}
-	};
+	}
 
-	Elements.prototype.contains = function(element) {
+	return false;
+};
 
-		for (var i = 0; i < this.elements.length; i++) {
+Elements.prototype.empty = function() {
 
-			if (this.elements[i].equals(element)) {
+	var elements = this.elements;
 
-				return true;
-			}
-		}
+	this.elements = [];
 
-		return false;
-	};
+	return elements;
+};
 
-	Elements.prototype.empty = function() {
+Elements.prototype.get = function() {
 
-		var elements = this.elements;
+	return this.elements;
+};
 
-		this.elements = [];
-
-		return elements;
-	};
-
-	Elements.prototype.get = function() {
-
-		return this.elements;
-	};
-
-	return Elements;
-});
+export default Elements;

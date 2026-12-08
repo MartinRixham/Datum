@@ -5,7 +5,7 @@
     <title>Array Binding Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../node_modules/requirejs/require.js"></script>
+    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,14 +15,6 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-	<script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../src", context: i++ })(dependencies, factory);
-		}
-	</script>
     <script>
 		function FakePropertyType() {
 
@@ -51,7 +43,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"array/ArrayBinding",
 			"element/DOMElement"
 		], function(
@@ -78,7 +70,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"array/ArrayBinding",
 			"callback/Text",
 			"element/DOMElement"
@@ -107,7 +99,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"array/ArrayBinding",
 			"callback/Text",
 			"element/DOMElement"
@@ -145,7 +137,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"array/ArrayBinding",
 			"element/DOMElement"
 		], function(
@@ -184,7 +176,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"array/ArrayBinding",
 			"element/DOMElement"
 		], function(
@@ -211,7 +203,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"array/ArrayBinding",
 			"callback/Text",
 			"element/DOMElement"
@@ -243,7 +235,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Text",
 			"array/ArrayBinding",
 			"element/DOMElement"
@@ -295,7 +287,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"object/ViewModel",
 			"callback/Update",
 			"element/DOMElement"
@@ -352,7 +344,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"object/ViewModel",
 			"callback/Update",
 			"element/DOMElement"
@@ -408,7 +400,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"array/ArrayBinding",
 			"callback/Text",
 			"element/DOMElement"
@@ -450,7 +442,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"object/ViewModel",
 			"element/DOMElement"
 		], function(
@@ -482,7 +474,7 @@
 
 		var done = assert.async();
 
-		require(["root/BindingRoot"], function(BindingRoot) {
+		load(["root/BindingRoot"], function(BindingRoot) {
 
 			function ClearArray() {
 
@@ -512,7 +504,7 @@
 
 		var done = assert.async();
 
-		require(["root/BindingRoot", "callback/Text"], function(BindingRoot, Text) {
+		load(["root/BindingRoot", "callback/Text"], function(BindingRoot, Text) {
 
 			function UnshiftChild() {
 
@@ -559,7 +551,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"array/ArrayBinding",
 			"element/NullDOMElement"
 		], function(
@@ -590,7 +582,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"array/ArrayBinding",
 			"element/DOMElement"
 		], function(
@@ -622,7 +614,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"array/ArrayBinding",
 			"callback/Text",
 			"element/DOMElement"
@@ -662,7 +654,7 @@
 
 		var done = assert.async();
 
-		require(["root/BindingRoot"], function(BindingRoot) {
+		load(["root/BindingRoot"], function(BindingRoot) {
 
 			var firstPage =	{
 

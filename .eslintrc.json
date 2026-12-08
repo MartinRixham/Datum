@@ -4,12 +4,17 @@
   },
   "env": {
     "browser": true,
-    "amd": true,
     "qunit": true
   },
   "globals": {
-    "requirejs": "readonly"
+    "load": "readonly"
   },
+  "overrides": [
+    {
+      "files": ["src/**/*.js", "example/**/*.js"],
+      "parserOptions": { "ecmaVersion": 2015, "sourceType": "module" }
+    }
+  ],
   "plugins": ["html"],
   "extends": "eslint:recommended",
   "rules": {

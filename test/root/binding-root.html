@@ -5,7 +5,7 @@
     <title>Binding Root Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../node_modules/requirejs/require.js"></script>
+    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,21 +15,13 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../src", context: i++ })(dependencies, factory);
-		}
-    </script>
     <div id="test-div" data-bind="test"></div>
     <script>
 	QUnit.test("Bind text", function(assert) {
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Binding",
 			"root/BindingRoot"
 		], function(
@@ -63,7 +55,7 @@
 
 		var done = assert.async();
 
-		require([
+		load([
 			"callback/Binding",
 			"root/BindingRoot"
 		], function(
@@ -96,7 +88,7 @@
 
 		var done = assert.async();
 
-		require(["root/BindingRoot"], function(BindingRoot) {
+		load(["root/BindingRoot"], function(BindingRoot) {
 
 			var exception = null;
 
@@ -128,7 +120,7 @@
 
 		var done = assert.async();
 
-		require(["root/BindingRoot"], function(BindingRoot) {
+		load(["root/BindingRoot"], function(BindingRoot) {
 
 			var root = new BindingRoot({});
 
@@ -147,7 +139,7 @@
 
 		var done = assert.async();
 
-		require(["root/BindingRoot"], function(BindingRoot) {
+		load(["root/BindingRoot"], function(BindingRoot) {
 
 			var exception = null;
 
@@ -173,7 +165,7 @@
 
 		var done = assert.async();
 
-		require(["root/BindingRoot"], function(BindingRoot) {
+		load(["root/BindingRoot"], function(BindingRoot) {
 
 			var exception = null;
 
@@ -199,7 +191,7 @@
 
 		var done = assert.async();
 
-		require(["root/BindingRoot"], function(BindingRoot) {
+		load(["root/BindingRoot"], function(BindingRoot) {
 
 			var exception = null;
 
@@ -225,7 +217,7 @@
 
 		var done = assert.async();
 
-		require(["root/BindingRoot"], function(BindingRoot) {
+		load(["root/BindingRoot"], function(BindingRoot) {
 
 			var exception = null;
 
@@ -251,7 +243,7 @@
 
 		var done = assert.async();
 
-		require(["root/BindingRoot"], function(BindingRoot) {
+		load(["root/BindingRoot"], function(BindingRoot) {
 
 			var exception = null;
 

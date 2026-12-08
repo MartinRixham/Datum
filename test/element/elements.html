@@ -5,7 +5,7 @@
     <title>Elements Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../node_modules/requirejs/require.js"></script>
+    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,14 +15,6 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-		var i = 0;
-
-		function require(dependencies, factory) {
-
-			requirejs.config({ baseUrl: "../../src", context: i++ })(dependencies, factory);
-		}
-    </script>
     <script>
 		function FakeDOMElement(old) {
 
@@ -36,7 +28,7 @@
 
 		var done = assert.async();
 
-		require(["element/Elements"], function(Elements) {
+		load(["element/Elements"], function(Elements) {
 
 			var elementSet = new Elements();
 
@@ -51,7 +43,7 @@
 
 		var done = assert.async();
 
-		require(["element/Elements"], function(Elements) {
+		load(["element/Elements"], function(Elements) {
 
 			var elementSet = new Elements();
 			var element = new FakeDOMElement();
@@ -70,7 +62,7 @@
 
 		var done = assert.async();
 
-		require(["element/Elements"], function(Elements) {
+		load(["element/Elements"], function(Elements) {
 
 			var elementSet = new Elements();
 			var firstElement = new FakeDOMElement();
@@ -92,7 +84,7 @@
 
 		var done = assert.async();
 
-		require(["element/Elements"], function(Elements) {
+		load(["element/Elements"], function(Elements) {
 
 			var elementSet = new Elements();
 			var newElement = new FakeDOMElement();
@@ -118,7 +110,7 @@
 
 		var done = assert.async();
 
-		require(["element/Elements"], function(Elements) {
+		load(["element/Elements"], function(Elements) {
 
 			var elementSet = new Elements();
 			var unequalElement = { equals: function() { return false; } };
@@ -144,7 +136,7 @@
 
 		var done = assert.async();
 
-		require(["element/Elements"], function(Elements) {
+		load(["element/Elements"], function(Elements) {
 
 			var elementSet = new Elements();
 			var element = new FakeDOMElement();
