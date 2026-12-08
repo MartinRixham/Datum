@@ -5,7 +5,6 @@
     <title>Elements Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,140 +14,94 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-		function FakeDOMElement(old) {
+    <script type="module">
+	import Elements from "../../src/element/Elements.js";
 
-			this.equals = function(other) { return this == other; };
+	function FakeDOMElement(old) {
 
-			this.removedFromDocument = function() { return old; };
-		}
-    </script>
-    <script>
+		this.equals = function(other) { return this == other; };
+
+		this.removedFromDocument = function() { return old; };
+	}
+
 	QUnit.test("Element set with no elements", function(assert) {
 
-		var done = assert.async();
+		var elementSet = new Elements();
 
-		load(["element/Elements"], function(Elements) {
-
-			var elementSet = new Elements();
-
-			assert.strictEqual(elementSet.get().length, 0);
-
-			done();
-		});
+		assert.strictEqual(elementSet.get().length, 0);
 	});
-    </script>
-    <script>
+
 	QUnit.test("Element set with one element", function(assert) {
 
-		var done = assert.async();
+		var elementSet = new Elements();
+		var element = new FakeDOMElement();
 
-		load(["element/Elements"], function(Elements) {
+		elementSet.add(element);
 
-			var elementSet = new Elements();
-			var element = new FakeDOMElement();
-
-			elementSet.add(element);
-
-			assert.ok(elementSet.contains(element));
-			assert.strictEqual(elementSet.get().length, 1);
-
-			done();
-		});
+		assert.ok(elementSet.contains(element));
+		assert.strictEqual(elementSet.get().length, 1);
 	});
-    </script>
-    <script>
+
 	QUnit.test("Element set with two elements", function(assert) {
 
-		var done = assert.async();
+		var elementSet = new Elements();
+		var firstElement = new FakeDOMElement();
+		var secondElement = new FakeDOMElement();
 
-		load(["element/Elements"], function(Elements) {
+		elementSet.add(firstElement);
+		elementSet.add(secondElement);
 
-			var elementSet = new Elements();
-			var firstElement = new FakeDOMElement();
-			var secondElement = new FakeDOMElement();
-
-			elementSet.add(firstElement);
-			elementSet.add(secondElement);
-
-			assert.ok(elementSet.contains(firstElement));
-			assert.ok(elementSet.contains(secondElement));
-			assert.strictEqual(elementSet.get().length, 2);
-
-			done();
-		});
+		assert.ok(elementSet.contains(firstElement));
+		assert.ok(elementSet.contains(secondElement));
+		assert.strictEqual(elementSet.get().length, 2);
 	});
-    </script>
-    <script>
+
 	QUnit.test("Remove old element from set", function(assert) {
 
-		var done = assert.async();
+		var elementSet = new Elements();
+		var newElement = new FakeDOMElement();
+		var oldElement = new FakeDOMElement(true);
 
-		load(["element/Elements"], function(Elements) {
+		elementSet.add(newElement);
+		elementSet.add(oldElement);
 
-			var elementSet = new Elements();
-			var newElement = new FakeDOMElement();
-			var oldElement = new FakeDOMElement(true);
+		var removed = elementSet.removeOld();
 
-			elementSet.add(newElement);
-			elementSet.add(oldElement);
-
-			var removed = elementSet.removeOld();
-
-			assert.strictEqual(removed.length, 1);
-			assert.ok(removed[0].equals(oldElement));
-			assert.strictEqual(elementSet.get().length, 1);
-			assert.ok(elementSet.contains(newElement));
-			assert.ok(!elementSet.contains(oldElement));
-
-			done();
-		});
+		assert.strictEqual(removed.length, 1);
+		assert.ok(removed[0].equals(oldElement));
+		assert.strictEqual(elementSet.get().length, 1);
+		assert.ok(elementSet.contains(newElement));
+		assert.ok(!elementSet.contains(oldElement));
 	});
-    </script>
-    <script>
+
 	QUnit.test("Get matching element", function(assert) {
 
-		var done = assert.async();
+		var elementSet = new Elements();
+		var unequalElement = { equals: function() { return false; } };
+		var equalElement = { equals: function() { return true; } };
 
-		load(["element/Elements"], function(Elements) {
+		elementSet.add(unequalElement);
+		elementSet.add(equalElement);
 
-			var elementSet = new Elements();
-			var unequalElement = { equals: function() { return false; } };
-			var equalElement = { equals: function() { return true; } };
+		var element =
+			elementSet.getElementEqualTo({
 
-			elementSet.add(unequalElement);
-			elementSet.add(equalElement);
+				equals: function(other) { return other.equals(); }
+			});
 
-			var element =
-				elementSet.getElementEqualTo({
-
-					equals: function(other) { return other.equals(); }
-				});
-
-			assert.strictEqual(element, equalElement);
-
-			done();
-		});
+		assert.strictEqual(element, equalElement);
 	});
-    </script>
-    <script>
+
 	QUnit.test("Remove element from set", function(assert) {
 
-		var done = assert.async();
+		var elementSet = new Elements();
+		var element = new FakeDOMElement();
 
-		load(["element/Elements"], function(Elements) {
+		elementSet.add(element);
+		elementSet.empty();
 
-			var elementSet = new Elements();
-			var element = new FakeDOMElement();
-
-			elementSet.add(element);
-			elementSet.empty();
-
-			assert.ok(!elementSet.contains(element));
-			assert.strictEqual(elementSet.get().length, 0);
-
-			done();
-		});
+		assert.ok(!elementSet.contains(element));
+		assert.strictEqual(elementSet.get().length, 0);
 	});
     </script>
   </body>

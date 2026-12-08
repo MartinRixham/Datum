@@ -5,7 +5,6 @@
     <title>Push Tests</title>
     <link rel="stylesheet" href="../../../node_modules/qunit/qunit/qunit.css">
     <script src="../../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,163 +14,111 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-		function FakePropertyType() {
-
-			this.createViewModel = function() {
-
-				return {
-
-					applyBinding: function() {}
-				};
-			};
-
-			this.createArrayBinding = function() {
-
-				return {
-
-					applyBinding: function() {}
-				};
-			};
-		}
-	</script>
     <div id="push">
       <div id="child"></div>
     </div>
-    <script>
-	QUnit.test("Push element to array", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"array/method/Push",
-			"element/DOMElement"
-		], function(
-			Push,
-			DOMElement) {
-
-			var model = [{}];
-			var element = new DOMElement(document.querySelector("#push"));
-			var elements = [element.toArrayElement(1)];
-
-			new Push(model, elements, [], new FakePropertyType());
-
-			model.push({});
-
-			var children = element.get().children;
-
-			assert.strictEqual(model.length, 2);
-			assert.strictEqual(children.length, 2);
-			assert.strictEqual(children[1].id, "child_1");
-
-			done();
-		});
-	});
-    </script>
     <div id="two">
       <div></div>
     </div>
-    <script>
-	QUnit.test("Push two elements to array", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"array/method/Push",
-			"element/DOMElement",
-			"callback/Text"
-		], function(
-			Push,
-			DOMElement,
-			Text) {
-
-			var model = [{}];
-			var element = new DOMElement(document.querySelector("#two"));
-			var elements = [element.toArrayElement(1)];
-			var properties = [{}];
-
-			new Push(model, elements, properties, new FakePropertyType());
-
-			model.push(
-				new Text(function() { return "one"; }),
-				new Text(function() { return "two"; }));
-
-			var children = element.get().children;
-
-			assert.strictEqual(model.length, 3);
-			assert.strictEqual(children.length, 3);
-			assert.strictEqual(children[1].textContent, "one");
-			assert.strictEqual(children[2].textContent, "two");
-
-			done();
-		});
-	});
-    </script>
     <div id="bind">
       <div></div>
     </div>
-    <script>
-	QUnit.test("Bind pushed element", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"array/method/Push",
-			"element/DOMElement",
-			"callback/Text"
-		], function(
-			Push,
-			DOMElement,
-			Text) {
-
-			var model = [{}];
-			var element = new DOMElement(document.querySelector("#bind"));
-			var elements = [element.toArrayElement(1)];
-			var properties = [{}];
-
-			new Push(model, elements, properties, new FakePropertyType());
-
-			model.push(new Text(function() { return "Hello world."; }));
-
-			assert.strictEqual(properties.length, 2);
-			assert.strictEqual(element.get().children[1].innerHTML, "Hello world.");
-
-			done();
-		});
-	});
-   </script>
     <div id="unbind">
       <div></div>
     </div>
-    <script>
+    <script type="module">
+	import Push from "../../../src/array/method/Push.js";
+	import DOMElement from "../../../src/element/DOMElement.js";
+	import Text from "../../../src/callback/Text.js";
+
+	function FakePropertyType() {
+
+		this.createViewModel = function() {
+
+			return {
+
+				applyBinding: function() {}
+			};
+		};
+
+		this.createArrayBinding = function() {
+
+			return {
+
+				applyBinding: function() {}
+			};
+		};
+	}
+
+	QUnit.test("Push element to array", function(assert) {
+
+		var model = [{}];
+		var element = new DOMElement(document.querySelector("#push"));
+		var elements = [element.toArrayElement(1)];
+
+		new Push(model, elements, [], new FakePropertyType());
+
+		model.push({});
+
+		var children = element.get().children;
+
+		assert.strictEqual(model.length, 2);
+		assert.strictEqual(children.length, 2);
+		assert.strictEqual(children[1].id, "child_1");
+	});
+
+	QUnit.test("Push two elements to array", function(assert) {
+
+		var model = [{}];
+		var element = new DOMElement(document.querySelector("#two"));
+		var elements = [element.toArrayElement(1)];
+		var properties = [{}];
+
+		new Push(model, elements, properties, new FakePropertyType());
+
+		model.push(
+			new Text(function() { return "one"; }),
+			new Text(function() { return "two"; }));
+
+		var children = element.get().children;
+
+		assert.strictEqual(model.length, 3);
+		assert.strictEqual(children.length, 3);
+		assert.strictEqual(children[1].textContent, "one");
+		assert.strictEqual(children[2].textContent, "two");
+	});
+
+	QUnit.test("Bind pushed element", function(assert) {
+
+		var model = [{}];
+		var element = new DOMElement(document.querySelector("#bind"));
+		var elements = [element.toArrayElement(1)];
+		var properties = [{}];
+
+		new Push(model, elements, properties, new FakePropertyType());
+
+		model.push(new Text(function() { return "Hello world."; }));
+
+		assert.strictEqual(properties.length, 2);
+		assert.strictEqual(element.get().children[1].innerHTML, "Hello world.");
+	});
+
 	QUnit.test("Push element when unbound", function(assert) {
 
-		var done = assert.async();
+		var model = [{}];
+		var element = new DOMElement(document.querySelector("#unbind"));
+		var elements = [element.toArrayElement(1)];
 
-		load([
-			"array/method/Push",
-			"element/DOMElement"
-		], function(
-			Push,
-			DOMElement) {
+		var push = new Push(model, elements, [], new FakePropertyType());
 
-			var model = [{}];
-			var element = new DOMElement(document.querySelector("#unbind"));
-			var elements = [element.toArrayElement(1)];
+		push.unbind();
 
-			var push = new Push(model, elements, [], new FakePropertyType());
+		model.push({});
 
-			push.unbind();
+		var children = element.get().children;
 
-			model.push({});
-
-			var children = element.get().children;
-
-			assert.strictEqual(model.length, 2);
-			assert.strictEqual(children.length, 1);
-
-			done();
-		});
+		assert.strictEqual(model.length, 2);
+		assert.strictEqual(children.length, 1);
 	});
     </script>
   </body>

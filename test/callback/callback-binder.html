@@ -1,654 +1,398 @@
 <!DOCTYPE html>
 <html>
- 	<head>
- 	<meta charset="utf-8">
- 	<title>Callback Binder Tests</title>
- 	<link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
- 	<script src="../../node_modules/qunit/qunit/qunit.js"></script>
- 	<script src="../load.js"></script>
- 	</head>
- 	<body>
- 	<style>
+  <head>
+    <meta charset="utf-8">
+    <title>Callback Binder Tests</title>
+    <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
+    <script src="../../node_modules/qunit/qunit/qunit.js"></script>
+  </head>
+  <body>
+    <style>
 		#qunit ~ * {
 			display: none;
 		}
- 	</style>
- 	<div id="qunit"></div>
- 	<div id="qunit-fixture"></div>
- 	<div id="function" data-bind="function"></div>
- 	<script>
-	QUnit.test("Bind text", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"tracking/Datum",
-			"callback/binding/TextBinding",
-			"callback/CallbackBinder",
-			"element/DOMElement"
-		], function(
-			Datum,
-			TextBinding,
-			CallbackBinder,
-			DOMElement) {
-
-			var datum = new Datum();
-			var element = document.querySelector("#function");
-			var binding =
-				new CallbackBinder(new TextBinding(function() {
-
-					return datum();
-				}));
-
-			binding.applyBinding(new DOMElement(element), {});
-			datum("Hello world.");
-
-			assert.strictEqual(element.innerHTML, "Hello world.");
-
-			done();
-		});
-	});
- 	</script>
- 	<div id="top" data-bind="top"></div>
- 	<script>
-	QUnit.test("Bind text to top level element", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"tracking/Datum",
-			"callback/binding/TextBinding",
-			"callback/CallbackBinder",
-			"element/DOMElement"
-		], function(
-			Datum,
-			TextBinding,
-			CallbackBinder,
-			DOMElement) {
-
-			var datum = new Datum();
-			var element = document.querySelector("#top");
-			var binding =
-				new CallbackBinder(new TextBinding(function() {
-
-					return datum();
-				}));
-
-			binding.applyBinding(new DOMElement(element), {});
-			datum("Hello world.");
-
-			assert.strictEqual(element.innerHTML, "Hello world.");
-
-			done();
-		});
-	});
- 	</script>
- 	<div id="datum" data-bind="datum"></div>
- 	<script>
-	QUnit.test("Bind text with datum", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"tracking/Datum",
-			"callback/binding/TextBinding",
-			"callback/CallbackBinder",
-			"element/DOMElement"
-		], function(
-			Datum,
-			TextBinding,
-			CallbackBinder,
-			DOMElement) {
-
-			var datum = new Datum();
-			var binding = new CallbackBinder(new TextBinding(datum));
-			var element = document.querySelector("#datum");
-
-			binding.applyBinding(new DOMElement(element), {});
-			datum("Hello world.");
-
-			assert.strictEqual(element.innerHTML, "Hello world.");
-
-			done();
-		});
-	});
- 	</script>
- 	<div id="element"></div>
- 	<script>
-	QUnit.test("Access element from callback", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/binding/TextBinding",
-			"callback/CallbackBinder",
-			"element/DOMElement"
-		], function(
-			TextBinding,
-			CallbackBinder,
-			DOMElement) {
-
-			var element = document.querySelector("#element");
-			var binding =
-				new CallbackBinder(new TextBinding(function(element) {
-
-					return element.id;
-				}));
-
-			binding.applyBinding(new DOMElement(element), {});
-			assert.strictEqual(element.innerHTML, "element");
-
-			done();
-		});
-	});
- 	</script>
- 	<script>
-	QUnit.test("Callback called from test handle", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/binding/TextBinding",
-			"callback/CallbackBinder"
-		], function(
-			TextBinding,
-			CallbackBinder) {
-
-			var passedModel;
-			var passedElement;
-			var model = {};
-
-			model.binding =
-				new CallbackBinder(new TextBinding(function(element) {
-
-					passedModel = this;
-					passedElement = element;
-
-					return "Hello world.";
-				}));
-
-			var element = document.createElement("DIV");
-			var text = model.binding().text(element);
-
-			assert.strictEqual(passedModel, model);
-			assert.strictEqual(passedElement, element);
-			assert.strictEqual(text, "Hello world.");
-
-			done();
-		});
-	});
- 	</script>
-	<script>
-	QUnit.test("Test unbound bindings", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"tracking/Datum",
-			"callback/Text",
-			"callback/Click"
-		], function(
-			Datum,
-			Text,
-			Click) {
-
-			function ViewModel() {
-
-				var count = new Datum(0);
-
-				this.countLabel = new Text(count);
-
-				this.increment = new Click(function() {
-
-					count(count() + 1);
-				});
-			}
-
-			var model = new ViewModel();
-
-			model.increment().click();
-
-			var count = model.countLabel().text();
-
-			assert.strictEqual(count, 1);
-
-			done();
-		});
-	});
-	</script>
- 	<div id="unbind" data-bind="unbind"></div>
- 		<script>
-	QUnit.test("Unbind callback", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/binding/TextBinding",
-			"callback/CallbackBinder",
-			"element/DOMElement"
-		], function(
-			TextBinding,
-			CallbackBinder,
-			DOMElement) {
-
-			var element = document.querySelector("#unbind");
-			var binding =
-				new CallbackBinder(new TextBinding(function() {
-
-					return "Hello world.";
-				}));
-
-			binding.applyBinding(new DOMElement(element), "unbind");
-			binding.removeBinding();
-
-			assert.strictEqual(element.innerHTML, "");
-
-			done();
-		});
-	});
- 	</script>
- 	<script>
-	QUnit.test("Unbind null element", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/binding/TextBinding",
-			"callback/CallbackBinder",
-			"element/NullDOMElement"
-		], function(
-			TextBinding,
-			CallbackBinder,
-			NullDOMElement) {
-
-			var binding =
-				new CallbackBinder(new TextBinding(function() {
-
-					return "Hello world.";
-				}));
-
-			binding.applyBinding(new NullDOMElement(), "unbindNull");
-			binding.applyBinding(new NullDOMElement(), "unbindNull");
-			binding.removeBinding();
-
-			assert.expect(0);
-
-			done();
-		});
-	});
- 	</script>
- 	<div id="first-scope" data-bind="scope"></div>
- 	<div id="second-scope" data-bind="scope"></div>
- 	<script>
-	QUnit.test("Bind to new scope", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/binding/TextBinding",
-			"callback/CallbackBinder",
-			"element/DOMElement"
-		], function(
-			TextBinding,
-			CallbackBinder,
-			DOMElement) {
-
-			var binding =
-				new CallbackBinder(new TextBinding(function() {
-
-					return "Hello world.";
-				}));
-
-			var firstScope = new DOMElement(document.querySelector("#first-scope"));
-			binding.applyBinding(firstScope, {});
-
-			assert.strictEqual(
-				document.querySelector("#first-scope").innerHTML,
-				"Hello world.");
-
-			document.body.removeChild(firstScope.get());
-			var secondScope = new DOMElement(document.querySelector("#second-scope"));
-			binding.applyBinding(secondScope, {});
-
-			assert.strictEqual(firstScope.get().innerHTML, "");
-			assert.strictEqual(secondScope.get().innerHTML, "Hello world.");
-
-			done();
-		});
-	});
- 	</script>
- 	<div id="init" data-bind="init"></div>
- 	<script>
-	QUnit.test("Bind on init", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"tracking/Datum",
-			"callback/binding/InitBinding",
-			"callback/CallbackBinder",
-			"element/DOMElement"
-		], function(
-			Datum,
-			InitBinding,
-			CallbackBinder,
-			DOMElement) {
-
-			var datum = new Datum();
-			datum("Hello world.");
-
-			var element = document.querySelector("#init");
-			var binding =
-				new CallbackBinder(new InitBinding(function(element) {
-
-					element.textContent = datum();
-				}));
-
-			binding.applyBinding(new DOMElement(element), "init");
-
-			assert.strictEqual(element.innerHTML, "Hello world.");
-
-			done();
-		});
-	});
- 	</script>
- 	<div data-bind="noUpdate"></div>
- 	<div data-bind="noUpdate"></div>
- 	<script>
-	QUnit.test("Init not called on update", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"tracking/Datum",
-			"callback/binding/InitBinding",
-			"callback/CallbackBinder",
-			"element/DOMElement"
-		], function(
-			Datum,
-			InitBinding,
-			CallbackBinder,
-			DOMElement) {
-
-			var count = 0;
-			var datum = new Datum();
-
-			var binding =
-				new CallbackBinder(new InitBinding(function() {
-
-					count += 1;
-					return datum();
-				}));
-
-			binding.applyBinding(new DOMElement(document.body), "noUpdate");
-
-			count = 0;
-			datum("Hello world.");
-
-			assert.strictEqual(count, 0);
-
-			done();
-		});
-	});
- 	</script>
- 	<input type="text" id="value-input" data-bind="valueInput" />
- 	<script>
-	QUnit.test("Update data from input", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"tracking/Datum",
-			"callback/binding/ValueBinding",
-			"callback/CallbackBinder",
-			"element/DOMElement"
-		], function(
-			Datum,
-			ValueBinding,
-			CallbackBinder,
-			DOMElement) {
-
-			var datum = new Datum();
-			var element = document.querySelector("#value-input");
-
-			var binding =
-				new CallbackBinder(new ValueBinding(function(value) {
-
-					if (value) {
-
-						datum(value);
-					}
-
-					return datum();
-				}));
-
-			binding.applyBinding(new DOMElement(element), {});
-
-			element.value = "Hello world.";
-			element.dispatchEvent(new Event("change"));
-
-			assert.strictEqual(datum(), "Hello world.");
-
-			done();
-		});
-	});
- 	</script>
- 	<input type="text" id="input-value" data-bind="inputValue" />
- 	<script>
-	QUnit.test("Change value after binding", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"tracking/Datum",
-			"callback/binding/ValueBinding",
-			"callback/CallbackBinder",
-			"element/DOMElement"
-		], function(
-			Datum,
-			ValueBinding,
-			CallbackBinder,
-			DOMElement) {
-
-			var datum = new Datum();
-			var element = document.querySelector("#input-value");
-
-			var binding =
-				new CallbackBinder(new ValueBinding(function() {
-
-					return datum();
-				}));
-
-			binding.applyBinding(new DOMElement(element), {});
-
-			datum("Hello world.");
-
-			assert.strictEqual(element.value, "Hello world.");
-
-			done();
-		});
-	});
- 	</script>
+    </style>
+    <div id="qunit"></div>
+    <div id="qunit-fixture"></div>
+    <div id="function" data-bind="function"></div>
+    <div id="top" data-bind="top"></div>
+    <div id="datum" data-bind="datum"></div>
+    <div id="element"></div>
+    <div id="unbind" data-bind="unbind"></div>
+    <div id="first-scope" data-bind="scope"></div>
+    <div id="second-scope" data-bind="scope"></div>
+    <div id="init" data-bind="init"></div>
+    <div data-bind="noUpdate"></div>
+    <div data-bind="noUpdate"></div>
+    <input type="text" id="value-input" data-bind="valueInput" />
+    <input type="text" id="input-value" data-bind="inputValue" />
     <div id="one" data-bind="two"></div>
     <div id="two" data-bind="two"></div>
-    <script>
+    <input type="text" id="send" data-bind="sync" />
+    <input type="text" id="receive" data-bind="sync" />
+    <div id="name" data-bind="name">Hello world.</div>
+    <div data-bind="firstText"></div>
+    <div data-bind="secondText"></div>
+    <script type="module">
+	import Datum from "../../src/tracking/Datum.js";
+	import TextBinding from "../../src/callback/binding/TextBinding.js";
+	import CallbackBinder from "../../src/callback/CallbackBinder.js";
+	import DOMElement from "../../src/element/DOMElement.js";
+	import Text from "../../src/callback/Text.js";
+	import Click from "../../src/callback/Click.js";
+	import NullDOMElement from "../../src/element/NullDOMElement.js";
+	import InitBinding from "../../src/callback/binding/InitBinding.js";
+	import ValueBinding from "../../src/callback/binding/ValueBinding.js";
+	import BindingRoot from "../../src/root/BindingRoot.js";
+
+	QUnit.test("Bind text", function(assert) {
+
+		var datum = new Datum();
+		var element = document.querySelector("#function");
+		var binding =
+			new CallbackBinder(new TextBinding(function() {
+
+				return datum();
+			}));
+
+		binding.applyBinding(new DOMElement(element), {});
+		datum("Hello world.");
+
+		assert.strictEqual(element.innerHTML, "Hello world.");
+	});
+
+	QUnit.test("Bind text to top level element", function(assert) {
+
+		var datum = new Datum();
+		var element = document.querySelector("#top");
+		var binding =
+			new CallbackBinder(new TextBinding(function() {
+
+				return datum();
+			}));
+
+		binding.applyBinding(new DOMElement(element), {});
+		datum("Hello world.");
+
+		assert.strictEqual(element.innerHTML, "Hello world.");
+	});
+
+	QUnit.test("Bind text with datum", function(assert) {
+
+		var datum = new Datum();
+		var binding = new CallbackBinder(new TextBinding(datum));
+		var element = document.querySelector("#datum");
+
+		binding.applyBinding(new DOMElement(element), {});
+		datum("Hello world.");
+
+		assert.strictEqual(element.innerHTML, "Hello world.");
+	});
+
+	QUnit.test("Access element from callback", function(assert) {
+
+		var element = document.querySelector("#element");
+		var binding =
+			new CallbackBinder(new TextBinding(function(element) {
+
+				return element.id;
+			}));
+
+		binding.applyBinding(new DOMElement(element), {});
+		assert.strictEqual(element.innerHTML, "element");
+	});
+
+	QUnit.test("Callback called from test handle", function(assert) {
+
+		var passedModel;
+		var passedElement;
+		var model = {};
+
+		model.binding =
+			new CallbackBinder(new TextBinding(function(element) {
+
+				passedModel = this;
+				passedElement = element;
+
+				return "Hello world.";
+			}));
+
+		var element = document.createElement("DIV");
+		var text = model.binding().text(element);
+
+		assert.strictEqual(passedModel, model);
+		assert.strictEqual(passedElement, element);
+		assert.strictEqual(text, "Hello world.");
+	});
+
+	QUnit.test("Test unbound bindings", function(assert) {
+
+		function ViewModel() {
+
+			var count = new Datum(0);
+
+			this.countLabel = new Text(count);
+
+			this.increment = new Click(function() {
+
+				count(count() + 1);
+			});
+		}
+
+		var model = new ViewModel();
+
+		model.increment().click();
+
+		var count = model.countLabel().text();
+
+		assert.strictEqual(count, 1);
+	});
+
+	QUnit.test("Unbind callback", function(assert) {
+
+		var element = document.querySelector("#unbind");
+		var binding =
+			new CallbackBinder(new TextBinding(function() {
+
+				return "Hello world.";
+			}));
+
+		binding.applyBinding(new DOMElement(element), "unbind");
+		binding.removeBinding();
+
+		assert.strictEqual(element.innerHTML, "");
+	});
+
+	QUnit.test("Unbind null element", function(assert) {
+
+		var binding =
+			new CallbackBinder(new TextBinding(function() {
+
+				return "Hello world.";
+			}));
+
+		binding.applyBinding(new NullDOMElement(), "unbindNull");
+		binding.applyBinding(new NullDOMElement(), "unbindNull");
+		binding.removeBinding();
+
+		assert.expect(0);
+	});
+
+	QUnit.test("Bind to new scope", function(assert) {
+
+		var binding =
+			new CallbackBinder(new TextBinding(function() {
+
+				return "Hello world.";
+			}));
+
+		var firstScope = new DOMElement(document.querySelector("#first-scope"));
+		binding.applyBinding(firstScope, {});
+
+		assert.strictEqual(
+			document.querySelector("#first-scope").innerHTML,
+			"Hello world.");
+
+		document.body.removeChild(firstScope.get());
+		var secondScope = new DOMElement(document.querySelector("#second-scope"));
+		binding.applyBinding(secondScope, {});
+
+		assert.strictEqual(firstScope.get().innerHTML, "");
+		assert.strictEqual(secondScope.get().innerHTML, "Hello world.");
+	});
+
+	QUnit.test("Bind on init", function(assert) {
+
+		var datum = new Datum();
+		datum("Hello world.");
+
+		var element = document.querySelector("#init");
+		var binding =
+			new CallbackBinder(new InitBinding(function(element) {
+
+				element.textContent = datum();
+			}));
+
+		binding.applyBinding(new DOMElement(element), "init");
+
+		assert.strictEqual(element.innerHTML, "Hello world.");
+	});
+
+	QUnit.test("Init not called on update", function(assert) {
+
+		var count = 0;
+		var datum = new Datum();
+
+		var binding =
+			new CallbackBinder(new InitBinding(function() {
+
+				count += 1;
+				return datum();
+			}));
+
+		binding.applyBinding(new DOMElement(document.body), "noUpdate");
+
+		count = 0;
+		datum("Hello world.");
+
+		assert.strictEqual(count, 0);
+	});
+
+	QUnit.test("Update data from input", function(assert) {
+
+		var datum = new Datum();
+		var element = document.querySelector("#value-input");
+
+		var binding =
+			new CallbackBinder(new ValueBinding(function(value) {
+
+				if (value) {
+
+					datum(value);
+				}
+
+				return datum();
+			}));
+
+		binding.applyBinding(new DOMElement(element), {});
+
+		element.value = "Hello world.";
+		element.dispatchEvent(new Event("change"));
+
+		assert.strictEqual(datum(), "Hello world.");
+	});
+
+	QUnit.test("Change value after binding", function(assert) {
+
+		var datum = new Datum();
+		var element = document.querySelector("#input-value");
+
+		var binding =
+			new CallbackBinder(new ValueBinding(function() {
+
+				return datum();
+			}));
+
+		binding.applyBinding(new DOMElement(element), {});
+
+		datum("Hello world.");
+
+		assert.strictEqual(element.value, "Hello world.");
+	});
+
 	QUnit.test("Bind to two elements", function(assert) {
 
-		var done = assert.async();
+		var datum = new Datum();
+		var first = document.querySelector("#one");
+		var second = document.querySelector("#two");
+		var binding =
+			new CallbackBinder(new TextBinding(function() {
 
-		load([
-			"tracking/Datum",
-			"callback/binding/TextBinding",
-			"callback/CallbackBinder",
-			"element/DOMElement"
-		], function(
-			Datum,
-			TextBinding,
-			CallbackBinder,
-			DOMElement) {
+				return datum();
+			}));
 
-			var datum = new Datum();
-			var first = document.querySelector("#one");
-			var second = document.querySelector("#two");
-			var binding =
-				new CallbackBinder(new TextBinding(function() {
+		binding.applyBinding(new DOMElement(first), {});
+		binding.applyBinding(new DOMElement(second), {});
+		datum("Hello world.");
 
-					return datum();
-				}));
-
-			binding.applyBinding(new DOMElement(first), {});
-			binding.applyBinding(new DOMElement(second), {});
-			datum("Hello world.");
-
-			assert.strictEqual(first.innerHTML, "Hello world.");
-			assert.strictEqual(second.innerHTML, "Hello world.");
-
-			done();
-		});
+		assert.strictEqual(first.innerHTML, "Hello world.");
+		assert.strictEqual(second.innerHTML, "Hello world.");
 	});
-    </script>
-	<input type="text" id="send" data-bind="sync" />
- 	<input type="text" id="receive" data-bind="sync" />
- 	<script>
+
 	QUnit.test("Synchronise inputs", function(assert) {
 
-		var done = assert.async();
+		var datum = new Datum();
+		var sender = document.querySelector("#send");
+		var receiver = document.querySelector("#receive");
 
-		load([
-			"tracking/Datum",
-			"callback/binding/ValueBinding",
-			"callback/CallbackBinder",
-			"element/DOMElement"
-		], function(
-			Datum,
-			ValueBinding,
-			CallbackBinder,
-			DOMElement) {
+		var binding =
+			new CallbackBinder(new ValueBinding(function(value) {
 
-			var datum = new Datum();
-			var sender = document.querySelector("#send");
-			var receiver = document.querySelector("#receive");
+				if (value) {
 
-			var binding =
-				new CallbackBinder(new ValueBinding(function(value) {
+					datum(value);
+				}
 
-					if (value) {
+				return datum();
+			}));
 
-						datum(value);
-					}
+		binding.applyBinding(new DOMElement(sender), {});
+		binding.applyBinding(new DOMElement(receiver), {});
 
-					return datum();
-				}));
+		sender.value = "Hello world.";
+		sender.dispatchEvent(new Event("change"));
 
-			binding.applyBinding(new DOMElement(sender), {});
-			binding.applyBinding(new DOMElement(receiver), {});
-
-			sender.value = "Hello world.";
-			sender.dispatchEvent(new Event("change"));
-
-			assert.strictEqual(receiver.value, "Hello world.");
-
-			done();
-		});
+		assert.strictEqual(receiver.value, "Hello world.");
 	});
- 	</script>
-	<div id="name" data-bind="name">Hello world.</div>
- 	<script>
+
 	QUnit.test("Get parameters from callbacks", function(assert) {
 
-		var done = assert.async();
+		var model = { name: "thingy" };
+		var initialisedModel;
+		var initialisedElement;
+		var updatedModel;
+		var updatedElement;
+		var resetElement;
+		var element = document.querySelector("#name");
 
-		load([
-			"callback/CallbackBinder",
-			"element/DOMElement"
-		], function(
-			CallbackBinder,
-			DOMElement) {
+		var binding =
+			new CallbackBinder({
 
-			var model = { name: "thingy" };
-			var initialisedModel;
-			var initialisedElement;
-			var updatedModel;
-			var updatedElement;
-			var resetElement;
-			var element = document.querySelector("#name");
+				setUpElement: function(model, element) {
 
-			var binding =
-				new CallbackBinder({
+					initialisedModel = model;
+					initialisedElement = element;
+				},
+				updateElement: function(model, element) {
 
-					setUpElement: function(model, element) {
+					updatedModel = model;
+					updatedElement = element;
+				},
+				resetElement: function(element) {
 
-						initialisedModel = model;
-						initialisedElement = element;
-					},
-					updateElement: function(model, element) {
+					resetElement = element;
+				}
+			});
 
-						updatedModel = model;
-						updatedElement = element;
-					},
-					resetElement: function(element) {
+		binding.applyBinding(new DOMElement(element), model);
+		binding.removeBinding();
 
-						resetElement = element;
-					}
-				});
-
-			binding.applyBinding(new DOMElement(element), model);
-			binding.removeBinding();
-
-			assert.strictEqual(initialisedModel, model);
-			assert.strictEqual(initialisedElement.innerHTML, "Hello world.");
-			assert.strictEqual(updatedModel, model);
-			assert.strictEqual(updatedElement.innerHTML, "Hello world.");
-			assert.strictEqual(resetElement.innerHTML, "Hello world.");
-
-			done();
-		});
+		assert.strictEqual(initialisedModel, model);
+		assert.strictEqual(initialisedElement.innerHTML, "Hello world.");
+		assert.strictEqual(updatedModel, model);
+		assert.strictEqual(updatedElement.innerHTML, "Hello world.");
+		assert.strictEqual(resetElement.innerHTML, "Hello world.");
 	});
- 	</script>
- 	<div data-bind="firstText"></div>
- 	<div data-bind="secondText"></div>
- 	<script>
+
 	QUnit.test("Dependencies don't cause infinite recursion", function(assert) {
 
-		var done = assert.async();
+		function Texts() {
 
-		load([
-			"callback/Text",
-			"root/BindingRoot"
-		], function(
-			Text,
-			BindingRoot) {
+			this.text1 = "some text";
+			this.text2 = "some more text";
 
-			function Texts() {
+			this.firstText =
+				new Text(function() {
 
-				this.text1 = "some text";
-				this.text2 = "some more text";
+					this.text1 = this.text2;
 
-				this.firstText =
-					new Text(function() {
+					return this.text1;
+				});
 
-						this.text1 = this.text2;
+			this.secondText =
+				new Text(function() {
 
-						return this.text1;
-					});
+					this.text2 = this.text1;
 
-				this.secondText =
-					new Text(function() {
+					return this.text2;
+				});
+		}
 
-						this.text2 = this.text1;
+		var texts = new Texts();
+		new BindingRoot(texts);
 
-						return this.text2;
-					});
-			}
-
-			var texts = new Texts();
-			new BindingRoot(texts);
-
-			assert.ok(texts);
-
-			done();
-		});
+		assert.ok(texts);
 	});
- 	</script>
- 	</body>
+    </script>
+  </body>
 </html>

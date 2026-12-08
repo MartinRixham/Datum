@@ -5,7 +5,6 @@
     <title>View Model Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -16,581 +15,379 @@
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
     <input type="text" id="value-input" data-bind="valueInput" />
-    <script>
-	QUnit.test("Update data from input", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"tracking/Datum",
-			"callback/Value",
-			"object/ViewModel",
-			"element/DOMElement"
-		], function(
-			Datum,
-			Value,
-			ViewModel,
-			DOMElement) {
-
-			function InputObject() {
-
-				this.datum = new Datum();
-
-				this.valueInput = new Value(function(value) { this.datum(value); });
-			}
-
-			var input = new InputObject();
-			var element = document.querySelector("#value-input");
-			var viewModel = new ViewModel(input);
-
-			viewModel.applyBinding(new DOMElement(document.body));
-
-			element.value = "Hello world.";
-			element.dispatchEvent(new Event("change"));
-
-			assert.strictEqual(input.datum(), "Hello world.");
-
-			done();
-		});
-	});
-    </script>
     <div id="super-bind" data-bind="bind"></div>
     <div id="super" data-bind="super">
       <div id="sub" data-bind="sub"></div>
     </div>
-    <script>
-	QUnit.test("Bind subobject", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Text",
-			"object/ViewModel",
-			"element/DOMElement"
-		], function(
-			Text,
-			ViewModel,
-			DOMElement) {
-
-			function TextObject() {
-
-				this.bind =
-					new Text(function() {
-
-						return "Eh Up Planet";
-					});
-
-				this.super = {
-
-					sub: new Text(function() {
-
-						return "Hello world.";
-					})
-				};
-			}
-
-			var viewModel = new ViewModel(new TextObject());
-			viewModel.applyBinding(new DOMElement(document.body));
-
-			assert.strictEqual(
-				document.querySelector("#super-bind").innerHTML,
-				"Eh Up Planet");
-
-			assert.strictEqual(document.querySelector("#sub").innerHTML, "Hello world.");
-
-			done();
-		});
-	});
-    </script>
     <div data-bind="nonSuper"></div>
     <div id="non-sub" data-bind="nonSub"></div>
-    <script>
-	QUnit.test("Fail to bind subobject outside of scope", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Text",
-			"object/ViewModel",
-			"element/DOMElement"
-		], function(
-			Text,
-			ViewModel,
-			DOMElement) {
-
-			function TextObject() {
-
-				this.nonSuper = {
-
-					nonSub: new Text(function() {
-
-						return "Hello world.";
-					})
-				};
-			}
-
-			var viewModel = new ViewModel(new TextObject());
-			viewModel.applyBinding(new DOMElement(document.body));
-
-			assert.notEqual(document.querySelector("#non-sub").innerHTML, "Hello world.");
-
-			done();
-		});
-	});
-    </script>
     <div id="plain" data-bind="plain"></div>
-    <script>
-	QUnit.test("Update text from plain object", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Text",
-			"object/ViewModel",
-			"element/DOMElement"
-		], function(
-			Text,
-			ViewModel,
-			DOMElement) {
-
-			function PlainObject() {
-
-				this.datum = null;
-
-				var self = this;
-
-				this.plain =
-					new Text(function() {
-
-						return self.datum;
-					});
-			}
-
-			var plainObject = new PlainObject();
-
-			var viewModel = new ViewModel(plainObject);
-			viewModel.applyBinding(new DOMElement(document.body));
-
-			plainObject.datum = "Hello world.";
-
-			assert.strictEqual(document.querySelector("#plain").innerHTML, "Hello world.");
-
-			done();
-		});
-	});
-    </script>
     <input type="text" id="plainValue" data-bind="plainValue" />
-    <script>
-	QUnit.test("Update value from plain object", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Value",
-			"object/ViewModel",
-			"element/DOMElement"
-		], function(
-			Value,
-			ViewModel,
-			DOMElement) {
-
-			function PlainObject() {
-
-				this.datum = null;
-
-				var self = this;
-
-				this.plainValue =
-					new Value(function() {
-
-						return self.datum;
-					});
-			}
-
-			var plainObject = new PlainObject();
-
-			var viewModel = new ViewModel(plainObject);
-			viewModel.applyBinding(new DOMElement(document.body));
-
-			plainObject.datum = "Hello world.";
-
-			assert.strictEqual(document.querySelector("#plainValue").value, "Hello world.");
-
-			done();
-		});
-	});
-    </script>
     <div id="one" data-bind="two">
       <input type="text" data-bind="input" />
     </div>
     <div id="two" data-bind="two">
       <input type="text" data-bind="input" />
     </div>
-    <script>
-	QUnit.test("Bind view model to two elements", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Value",
-			"object/ViewModel",
-			"element/DOMElement"
-		], function(
-			Value,
-			ViewModel,
-			DOMElement) {
-
-			function TwoObject() {
-
-				this.datum = null;
-
-				var self = this;
-
-				this.two = {
-
-					input: new Value(function() {
-
-						return self.datum;
-					})
-				};
-			}
-
-			var two = new TwoObject();
-
-			var viewModel = new ViewModel(two);
-			viewModel.applyBinding(new DOMElement(document.body));
-
-			two.datum = "Hello world.";
-
-			assert.strictEqual(document.querySelector("#one input").value, "Hello world.");
-			assert.strictEqual(document.querySelector("#two input").value, "Hello world.");
-
-			done();
-		});
-	});
-    </script>
     <input type="text" id="plain-change" data-bind="plainChange" />
-    <script>
-	QUnit.test("Update plain data from input", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Value",
-			"object/ViewModel",
-			"element/DOMElement"
-		], function(
-			Value,
-			ViewModel,
-			DOMElement) {
-
-			function InputObject() {
-
-				this.datum = null;
-
-				this.plainChange =
-					new Value(function(value) {
-
-						if (value) {
-
-							this.datum = value;
-						}
-
-						return this.datum;
-					});
-			}
-
-			var input = new InputObject();
-
-			var viewModel = new ViewModel(input);
-			viewModel.applyBinding(new DOMElement(document.body));
-
-			var element = document.querySelector("#plain-change");
-
-			element.value = "Hello world.";
-			element.dispatchEvent(new Event("change"));
-
-			assert.strictEqual(input.datum, "Hello world.");
-
-			done();
-		});
-	});
-    </script>
     <div data-bind="rebind"></div>
-    <script>
-	QUnit.test("Dependencies are not recalled", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Text",
-			"object/ViewModel",
-			"element/DOMElement"
-		], function(
-			Text,
-			ViewModel,
-			DOMElement) {
-
-			var count = 0;
-
-			function Rebind() {
-
-				this.datum = null;
-
-				this.rebind =
-					new Text(function() {
-
-						count += 1;
-					});
-			}
-
-			var rebind = new Rebind();
-			var viewModel = new ViewModel(rebind);
-			var element = new DOMElement(document.body);
-
-			viewModel.applyBinding(element);
-
-			element.rebind();
-
-			assert.strictEqual(count, 1);
-
-			done();
-		});
-	});
-    </script>
     <div data-bind="scope">
       <div data-bind="subscope">
         <div id="scope" data-bind="text"></div>
       </div>
     </div>
-    <script>
-	QUnit.test("Bindings not applied in subscope", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Text",
-			"object/ViewModel",
-			"element/DOMElement"
-		], function(
-			Text,
-			ViewModel,
-			DOMElement) {
-
-			function ScopeObject() {
-
-				this.subscope = {};
-
-				this.text = new Text(function() {
-
-					return "Hello world.";
-				});
-			}
-
-			var scope = new ScopeObject();
-
-			var viewModel = new ViewModel(scope);
-			viewModel.applyBinding(new DOMElement(document.body));
-
-			var element = document.querySelector("#scope");
-
-			assert.notEqual(element.textContent, "Hello world.");
-
-			done();
-		});
-	});
-    </script>
     <div id="on-bind" data-bind="bindOn"></div>
-    <script>
-	QUnit.test("onBind is called when object is bound", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"object/ViewModel",
-			"element/DOMElement"
-		], function(
-			ViewModel,
-			DOMElement) {
-
-			var elementId;
-
-			function OnBindObject() {
-
-				this.bindOn = {
-
-					onBind: function(element) {
-
-						elementId = element.id;
-					}
-				};
-			}
-
-			var viewModel = new ViewModel(new OnBindObject());
-			viewModel.applyBinding(new DOMElement(document.body));
-
-			assert.strictEqual(elementId, "on-bind");
-
-			done();
-		});
-	});
-    </script>
     <div data-bind="bindOnce"></div>
-    <script>
-	QUnit.test("onBind is not recalled", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Binding",
-			"object/ViewModel",
-			"element/DOMElement"
-		], function(
-			Binding,
-			ViewModel,
-			DOMElement) {
-
-			var count = 0;
-
-			function OnBindOnceObject() {
-
-				this.bindOnce = {
-
-					onBind: function() {
-
-						count++;
-					}
-				};
-			}
-
-			var onBindOnce = new OnBindOnceObject();
-			var viewModel = new ViewModel(onBindOnce);
-			var body = new DOMElement(document.body);
-
-			viewModel.applyBinding(body);
-			viewModel.applyBinding(body);
-
-			assert.strictEqual(count, 1);
-
-			done();
-		});
-	});
-    </script>
     <div data-bind="update"></div>
-    <script>
-	QUnit.test("Properties of unbound objects are tracked.", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Update",
-			"object/ViewModel",
-			"element/DOMElement"
-		], function(
-			Update,
-			ViewModel,
-			DOMElement) {
-
-			var count = 0;
-
-			function Subproperty() {
-
-				this.subobject = {
-
-					property: "Hello world."
-				};
-
-				this.update = new Update(function() {
-
-					this.subobject.property;
-
-					count++;
-				});
-			}
-
-			var subproperty = new Subproperty();
-
-			var viewModel = new ViewModel(subproperty);
-			viewModel.applyBinding(new DOMElement(document.body));
-
-			subproperty.subobject.property = "Eh up planet.";
-
-			assert.strictEqual(count, 2);
-
-			done();
-		});
-	});
-	</script>
     <div data-bind="failBind">
       <div data-bind="failSuper">
         <div id="fail" data-bind="failSub"></div>
       </div>
     </div>
-    <script>
+    <script type="module">
+	import Datum from "../../src/tracking/Datum.js";
+	import Value from "../../src/callback/Value.js";
+	import ViewModel from "../../src/object/ViewModel.js";
+	import DOMElement from "../../src/element/DOMElement.js";
+	import Text from "../../src/callback/Text.js";
+	import Update from "../../src/callback/Update.js";
+
+	QUnit.test("Update data from input", function(assert) {
+
+		function InputObject() {
+
+			this.datum = new Datum();
+
+			this.valueInput = new Value(function(value) { this.datum(value); });
+		}
+
+		var input = new InputObject();
+		var element = document.querySelector("#value-input");
+		var viewModel = new ViewModel(input);
+
+		viewModel.applyBinding(new DOMElement(document.body));
+
+		element.value = "Hello world.";
+		element.dispatchEvent(new Event("change"));
+
+		assert.strictEqual(input.datum(), "Hello world.");
+	});
+
+	QUnit.test("Bind subobject", function(assert) {
+
+		function TextObject() {
+
+			this.bind =
+				new Text(function() {
+
+					return "Eh Up Planet";
+				});
+
+			this.super = {
+
+				sub: new Text(function() {
+
+					return "Hello world.";
+				})
+			};
+		}
+
+		var viewModel = new ViewModel(new TextObject());
+		viewModel.applyBinding(new DOMElement(document.body));
+
+		assert.strictEqual(
+			document.querySelector("#super-bind").innerHTML,
+			"Eh Up Planet");
+
+		assert.strictEqual(document.querySelector("#sub").innerHTML, "Hello world.");
+	});
+
+	QUnit.test("Fail to bind subobject outside of scope", function(assert) {
+
+		function TextObject() {
+
+			this.nonSuper = {
+
+				nonSub: new Text(function() {
+
+					return "Hello world.";
+				})
+			};
+		}
+
+		var viewModel = new ViewModel(new TextObject());
+		viewModel.applyBinding(new DOMElement(document.body));
+
+		assert.notEqual(document.querySelector("#non-sub").innerHTML, "Hello world.");
+	});
+
+	QUnit.test("Update text from plain object", function(assert) {
+
+		function PlainObject() {
+
+			this.datum = null;
+
+			var self = this;
+
+			this.plain =
+				new Text(function() {
+
+					return self.datum;
+				});
+		}
+
+		var plainObject = new PlainObject();
+
+		var viewModel = new ViewModel(plainObject);
+		viewModel.applyBinding(new DOMElement(document.body));
+
+		plainObject.datum = "Hello world.";
+
+		assert.strictEqual(document.querySelector("#plain").innerHTML, "Hello world.");
+	});
+
+	QUnit.test("Update value from plain object", function(assert) {
+
+		function PlainObject() {
+
+			this.datum = null;
+
+			var self = this;
+
+			this.plainValue =
+				new Value(function() {
+
+					return self.datum;
+				});
+		}
+
+		var plainObject = new PlainObject();
+
+		var viewModel = new ViewModel(plainObject);
+		viewModel.applyBinding(new DOMElement(document.body));
+
+		plainObject.datum = "Hello world.";
+
+		assert.strictEqual(document.querySelector("#plainValue").value, "Hello world.");
+	});
+
+	QUnit.test("Bind view model to two elements", function(assert) {
+
+		function TwoObject() {
+
+			this.datum = null;
+
+			var self = this;
+
+			this.two = {
+
+				input: new Value(function() {
+
+					return self.datum;
+				})
+			};
+		}
+
+		var two = new TwoObject();
+
+		var viewModel = new ViewModel(two);
+		viewModel.applyBinding(new DOMElement(document.body));
+
+		two.datum = "Hello world.";
+
+		assert.strictEqual(document.querySelector("#one input").value, "Hello world.");
+		assert.strictEqual(document.querySelector("#two input").value, "Hello world.");
+	});
+
+	QUnit.test("Update plain data from input", function(assert) {
+
+		function InputObject() {
+
+			this.datum = null;
+
+			this.plainChange =
+				new Value(function(value) {
+
+					if (value) {
+
+						this.datum = value;
+					}
+
+					return this.datum;
+				});
+		}
+
+		var input = new InputObject();
+
+		var viewModel = new ViewModel(input);
+		viewModel.applyBinding(new DOMElement(document.body));
+
+		var element = document.querySelector("#plain-change");
+
+		element.value = "Hello world.";
+		element.dispatchEvent(new Event("change"));
+
+		assert.strictEqual(input.datum, "Hello world.");
+	});
+
+	QUnit.test("Dependencies are not recalled", function(assert) {
+
+		var count = 0;
+
+		function Rebind() {
+
+			this.datum = null;
+
+			this.rebind =
+				new Text(function() {
+
+					count += 1;
+				});
+		}
+
+		var rebind = new Rebind();
+		var viewModel = new ViewModel(rebind);
+		var element = new DOMElement(document.body);
+
+		viewModel.applyBinding(element);
+
+		element.rebind();
+
+		assert.strictEqual(count, 1);
+	});
+
+	QUnit.test("Bindings not applied in subscope", function(assert) {
+
+		function ScopeObject() {
+
+			this.subscope = {};
+
+			this.text = new Text(function() {
+
+				return "Hello world.";
+			});
+		}
+
+		var scope = new ScopeObject();
+
+		var viewModel = new ViewModel(scope);
+		viewModel.applyBinding(new DOMElement(document.body));
+
+		var element = document.querySelector("#scope");
+
+		assert.notEqual(element.textContent, "Hello world.");
+	});
+
+	QUnit.test("onBind is called when object is bound", function(assert) {
+
+		var elementId;
+
+		function OnBindObject() {
+
+			this.bindOn = {
+
+				onBind: function(element) {
+
+					elementId = element.id;
+				}
+			};
+		}
+
+		var viewModel = new ViewModel(new OnBindObject());
+		viewModel.applyBinding(new DOMElement(document.body));
+
+		assert.strictEqual(elementId, "on-bind");
+	});
+
+	QUnit.test("onBind is not recalled", function(assert) {
+
+		var count = 0;
+
+		function OnBindOnceObject() {
+
+			this.bindOnce = {
+
+				onBind: function() {
+
+					count++;
+				}
+			};
+		}
+
+		var onBindOnce = new OnBindOnceObject();
+		var viewModel = new ViewModel(onBindOnce);
+		var body = new DOMElement(document.body);
+
+		viewModel.applyBinding(body);
+		viewModel.applyBinding(body);
+
+		assert.strictEqual(count, 1);
+	});
+
+	QUnit.test("Properties of unbound objects are tracked.", function(assert) {
+
+		var count = 0;
+
+		function Subproperty() {
+
+			this.subobject = {
+
+				property: "Hello world."
+			};
+
+			this.update = new Update(function() {
+
+				this.subobject.property;
+
+				count++;
+			});
+		}
+
+		var subproperty = new Subproperty();
+
+		var viewModel = new ViewModel(subproperty);
+		viewModel.applyBinding(new DOMElement(document.body));
+
+		subproperty.subobject.property = "Eh up planet.";
+
+		assert.strictEqual(count, 2);
+	});
+
 	QUnit.test("Fail to bind object out of scope", function(assert) {
 
-		var done = assert.async();
+		function FailObject() {
 
-		load([
-			"callback/Text",
-			"object/ViewModel",
-			"element/DOMElement"
-		], function(
-			Text,
-			ViewModel,
-			DOMElement) {
+			this.failBind = {};
 
-			function FailObject() {
+			this.failSuper = {
 
-				this.failBind = {};
+				failSub: new Text(function() {
 
-				this.failSuper = {
+					return "Hello world.";
+				})
+			};
+		}
 
-					failSub: new Text(function() {
+		var viewModel = new ViewModel(new FailObject());
+		viewModel.applyBinding(new DOMElement(document.body));
 
-						return "Hello world.";
-					})
-				};
-			}
-
-			var viewModel = new ViewModel(new FailObject());
-			viewModel.applyBinding(new DOMElement(document.body));
-
-			assert.strictEqual(document.querySelector("#fail").innerHTML, "");
-
-			done();
-		});
+		assert.strictEqual(document.querySelector("#fail").innerHTML, "");
 	});
-    </script>
-    <script>
+
 	QUnit.test("Binding attribute missing", function(assert) {
 
-		var done = assert.async();
+		function MissingObject() {
 
-		load([
-			"callback/Text",
-			"object/ViewModel",
-			"element/DOMElement"
-		], function(
-			Text,
-			ViewModel,
-			DOMElement) {
+			this.missing = {
 
-			function MissingObject() {
+				empty: {}
+			};
+		}
 
-				this.missing = {
+		var viewModel = new ViewModel(new MissingObject());
+		viewModel.applyBinding(new DOMElement(document.body));
 
-					empty: {}
-				};
-			}
-
-			var viewModel = new ViewModel(new MissingObject());
-			viewModel.applyBinding(new DOMElement(document.body));
-
-			assert.expect(0);
-
-			done();
-		});
+		assert.expect(0);
 	});
     </script>
   </body>

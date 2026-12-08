@@ -1,18 +1,10 @@
-// Runs every QUnit test page under test/ in headless Chrome.
+// Runs every QUnit test page under test/ in headless Chrome, served over HTTP
+// exactly as they are when opened in a browser with npm run test:browser.
 // Set PUPPETEER_EXECUTABLE_PATH to use a locally installed browser.
-var fs = require("fs");
-var path = require("path");
-var url = require("url");
 var puppeteer = require("puppeteer");
+var serve = require("./serve.js");
 
-var testRoot = path.resolve(__dirname, "../test");
 var timeout = 30000;
-
-var testFiles =
-	fs.readdirSync(testRoot, { recursive: true })
-		.filter(function(file) { return file.endsWith(".html"); })
-		.sort()
-		.map(function(file) { return path.join(testRoot, file); });
 
 // Hook QUnit as soon as the page defines it, before any tests start.
 function bridge() {
@@ -56,7 +48,7 @@ function bridge() {
 	});
 }
 
-async function runFile(browser, file) {
+async function runPage(browser, pageUrl) {
 
 	var page = await browser.newPage();
 	var failures = [];
@@ -84,7 +76,7 @@ async function runFile(browser, file) {
 	page.on("pageerror", function(error) { errors.push(error.message); });
 
 	await page.evaluateOnNewDocument(bridge);
-	await page.goto(url.pathToFileURL(file).href);
+	await page.goto(pageUrl);
 
 	try {
 
@@ -100,20 +92,23 @@ async function runFile(browser, file) {
 
 async function main() {
 
-	var browser = await puppeteer.launch({ args: ["--allow-file-access-from-files"] });
+	var server = await serve.serve(0);
+	var base = "http://localhost:" + server.address().port + "/test/";
+	var browser = await puppeteer.launch();
 	var total = 0;
 	var failed = 0;
 
 	try {
 
-		for (var i = 0; i < testFiles.length; i++) {
+		var pages = serve.testPages();
 
-			var file = testFiles[i];
-			var name = path.relative(process.cwd(), file);
+		for (var i = 0; i < pages.length; i++) {
+
+			var name = "test/" + pages[i];
 
 			try {
 
-				var run = await runFile(browser, file);
+				var run = await runPage(browser, base + pages[i]);
 
 				total += run.result.total;
 				failed += run.result.failed;
@@ -147,6 +142,7 @@ async function main() {
 	finally {
 
 		await browser.close();
+		server.close();
 	}
 
 	console.log("\n" + (total - failed) + "/" + total + " assertions passed.");

@@ -14,7 +14,8 @@
     "bundle": "node scripts/build.js",
     "docs": "marked --input README.md --output docs/readme.html",
     "build": "npm run lint && npm run bundle && npm run docs",
-    "test": "node scripts/test.js"
+    "test": "node scripts/test.js",
+    "test:browser": "node scripts/serve.js"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

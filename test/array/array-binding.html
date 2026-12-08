@@ -5,7 +5,6 @@
     <title>Array Binding Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,681 +14,479 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-		function FakePropertyType() {
-
-			this.createViewModel = function() {
-
-				return {
-
-					applyBinding: function() {}
-				};
-			};
-
-			this.createArrayBinding = function() {
-
-				return {
-
-					applyBinding: function() {}
-				};
-			};
-		}
-    </script>
     <div id="zero" data-bind="zero">
 	 <div></div>
     </div>
-    <script>
-	QUnit.test("Remove children when bound to empty array", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"array/ArrayBinding",
-			"element/DOMElement"
-		], function(
-			ArrayBinding,
-			DOMElement) {
-
-			var model = { zero: [] };
-			var binding = new ArrayBinding(model.zero, new FakePropertyType());
-			var element = new DOMElement(document.querySelector("#zero"));
-
-			binding.applyBinding(element, model, "zero");
-
-			assert.strictEqual(element.get().children.length, 0);
-
-			done();
-		});
-	});
-    </script>
     <div id="one" data-bind="one">
 	 <div></div>
     </div>
-    <script>
-	QUnit.test("One element when array length one", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"array/ArrayBinding",
-			"callback/Text",
-			"element/DOMElement"
-		], function(
-			ArrayBinding,
-			Text,
-			DOMElement) {
-
-			var model = { one: [new Text(function() { return "Hello world."; })] };
-			var binding = new ArrayBinding(model.one, new FakePropertyType());
-			var element = new DOMElement(document.querySelector("#one"));
-
-			binding.applyBinding(element, model, "one");
-
-			assert.strictEqual(element.get().children.length, 1);
-
-			done();
-		});
-	});
-    </script>
     <div id="two" data-bind="two">
 	 <div></div>
     </div>
-    <script>
-	QUnit.test("Two elements when array length two", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"array/ArrayBinding",
-			"callback/Text",
-			"element/DOMElement"
-		], function(
-			ArrayBinding,
-			Text,
-			DOMElement) {
-
-			var model =
-				{
-					two:
-						[
-							new Text(function() { return "Hello world."; }),
-							new Text(function() { return "Hello world."; })
-						]
-				};
-
-			var binding = new ArrayBinding(model.two, new FakePropertyType());
-			var element = new DOMElement(document.querySelector("#two"));
-
-			binding.applyBinding(element, model, "two");
-
-			assert.strictEqual(element.get().children.length, 2);
-
-			done();
-		});
-	});
-    </script>
     <div id="two-children" data-bind="children">
 	 <div></div>
 	 <div></div>
     </div>
-    <script>
-	QUnit.test("Exception when two child elements", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"array/ArrayBinding",
-			"element/DOMElement"
-		], function(
-			ArrayBinding,
-			DOMElement) {
-
-			var model = { children: [] };
-			var binding = new ArrayBinding(model.children, new FakePropertyType());
-			var element = new DOMElement(document.querySelector("#two-children"));
-
-			var exception;
-
-			try {
-
-				binding.applyBinding(element, model, "children");
-			}
-			catch (e) {
-
-				exception = e;
-			}
-
-			assert.strictEqual(
-				exception.message,
-				"Cannot bind array of length 0 to 2 elements.");
-
-			done();
-		});
-	});
-    </script>
     <div id="child-per-element" data-bind="sameLength">
 	 <div></div>
 	 <div></div>
     </div>
-    <script>
-	QUnit.test("Bind array length two to two elements", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"array/ArrayBinding",
-			"element/DOMElement"
-		], function(
-			ArrayBinding,
-			DOMElement) {
-
-			var model = { children: [{}, {}] };
-			var binding = new ArrayBinding(model.children, new FakePropertyType());
-			var element = new DOMElement(document.querySelector("#child-per-element"));
-
-			binding.applyBinding(element, model, "sameLength");
-
-			assert.strictEqual(element.get().children.length, 2);
-
-			done();
-		});
-	});
-    </script>
     <div id="bind" data-bind="bind">
 	 <div></div>
     </div>
-    <script>
-	QUnit.test("Bind array element", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"array/ArrayBinding",
-			"callback/Text",
-			"element/DOMElement"
-		], function(
-			ArrayBinding,
-			Text,
-			DOMElement) {
-
-			var model = { bind: [new Text(function() { return "Hello world."; })] };
-			var binding = new ArrayBinding(model.bind, new FakePropertyType());
-			var element = new DOMElement(document.querySelector("#bind"));
-
-			binding.applyBinding(element, "bind", model);
-
-			assert.strictEqual(element.get().children[0].innerHTML, "Hello world.");
-
-			done();
-		});
-	});
-    </script>
     <div id="first" data-bind="both">
 	 <span></span>
     </div>
     <div id="second" data-bind="both">
 	 <span></span>
     </div>
-    <script>
-	QUnit.test("Bind array to two elements", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Text",
-			"array/ArrayBinding",
-			"element/DOMElement"
-		], function(
-			Text,
-			ArrayBinding,
-			DOMElement) {
-
-			function TwoArray() {
-
-				this.both =
-					[
-						new Text(function() {
-
-							return "Hello world.";
-						}),
-						new Text(function() {
-
-							return "Hello world.";
-						})
-					];
-			}
-
-			var two = new TwoArray();
-			var firstArray = document.querySelector("#first");
-			var secondArray = document.querySelector("#second");
-			var binding = new ArrayBinding(two.both, new FakePropertyType());
-
-			binding.applyBinding(new DOMElement(firstArray), two, "both");
-			binding.applyBinding(new DOMElement(secondArray), two, "both");
-
-			assert.strictEqual(firstArray.children.length, 2);
-			assert.strictEqual(secondArray.children.length, 2);
-			assert.strictEqual(firstArray.children[0].innerText, "Hello world.");
-			assert.strictEqual(firstArray.children[1].innerText, "Hello world.");
-			assert.strictEqual(secondArray.children[0].innerText, "Hello world.");
-			assert.strictEqual(secondArray.children[1].innerText, "Hello world.");
-
-			done();
-		});
-	});
-    </script>
     <div id="subscribable" data-bind="subscribable">
 	 <div></div>
     </div>
     <div data-bind="update"></div>
-    <script>
-	QUnit.test("Depend on subscribable length", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"object/ViewModel",
-			"callback/Update",
-			"element/DOMElement"
-		], function(
-			ViewModel,
-			Update,
-			DOMElement) {
-
-			var subscribableLength = 0;
-			var model = {
-
-				subscribable: [],
-				update: new Update(function() {
-
-					subscribableLength = this.subscribable.subscribableLength;
-				})
-			};
-
-			var viewModel = new ViewModel(model);
-			viewModel.applyBinding(new DOMElement(document.body));
-
-			assert.strictEqual(subscribableLength, 0);
-
-			model.subscribable.push({});
-
-			assert.strictEqual(subscribableLength, 1);
-
-			model.subscribable.pop();
-
-			assert.strictEqual(subscribableLength, 0);
-
-			model.subscribable.unshift({});
-
-			assert.strictEqual(subscribableLength, 1);
-
-			model.subscribable.shift();
-
-			assert.strictEqual(subscribableLength, 0);
-
-			model.subscribable.splice(0, 0, {});
-
-			assert.strictEqual(subscribableLength, 1);
-
-			done();
-		});
-	});
-    </script>
     <div id="index" data-bind="index">
       <div></div>
     </div>
 	<div data-bind="updateIndex"></div>
-	<script>
-	QUnit.test("Depend on index of method", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"object/ViewModel",
-			"callback/Update",
-			"element/DOMElement"
-		], function(
-			ViewModel,
-			Update,
-			DOMElement) {
-
-			var index = 0;
-			var model = {
-
-				index: [],
-				updateIndex: new Update(function() {
-
-					index = this.index.indexOf(this.index[this.index.length - 1]);
-				})
-			};
-
-			var viewModel = new ViewModel(model);
-			viewModel.applyBinding(new DOMElement(document.body));
-
-			assert.strictEqual(index, -1);
-
-			model.index.push({});
-
-			assert.strictEqual(index, 0);
-
-			model.index.pop();
-
-			assert.strictEqual(index, -1);
-
-			model.index.unshift({});
-
-			assert.strictEqual(index, 0);
-
-			model.index.shift();
-
-			assert.strictEqual(index, -1);
-
-			model.index.splice(0, 0, {});
-
-			assert.strictEqual(index, 0);
-
-			done();
-		});
-	});
-    </script>
     <div id="reset" data-bind="reset">
 	  <div id="reset-child"></div>
     </div>
-    <script>
-	QUnit.test("Reset element", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"array/ArrayBinding",
-			"callback/Text",
-			"element/DOMElement"
-		], function(
-			ArrayBinding,
-			Text,
-			DOMElement) {
-
-			var model =
-				{
-					reset: [
-						new Text(function() { return "Hello world."; }),
-						new Text(function() { return "Hello world."; })
-					]
-				};
-
-			var binding = new ArrayBinding(model.reset, new FakePropertyType());
-			var element = new DOMElement(document.querySelector("#reset"));
-
-			binding.applyBinding(element, model, "reset");
-			binding.removeBinding();
-
-			var children = element.get().children;
-
-			assert.strictEqual(children.length, 1);
-			assert.strictEqual(children[0].id, "reset-child");
-
-			done();
-		});
-	});
-    </script>
     <div id="square" data-bind="square">
 	 <div>
 	   <div class="square"></div>
 	 </div>
     </div>
-    <script>
-	QUnit.test("Bind square array", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"object/ViewModel",
-			"element/DOMElement"
-		], function(
-			ViewModel,
-			DOMElement) {
-
-			function SquareArray() {
-
-				this.square = [[{}, {}], [{}, {}]];
-			}
-
-			var square = new SquareArray();
-			var viewModel = new ViewModel(square);
-			viewModel.applyBinding(new DOMElement(document.body));
-
-			var element = document.querySelector("#square");
-
-			assert.strictEqual(element.querySelectorAll(".square").length, 4);
-
-			done();
-		});
-	});
-    </script>
     <div id="clear" data-bind="clear">
 	 <div></div>
     </div>
-    <script>
-	QUnit.test("Clear elements from array", function(assert) {
-
-		var done = assert.async();
-
-		load(["root/BindingRoot"], function(BindingRoot) {
-
-			function ClearArray() {
-
-				this.clear = [{}, {}];
-			}
-
-			var model = new ClearArray();
-			var root = new BindingRoot(model);
-
-			model.clear = [];
-
-			var element = document.querySelector("#clear");
-
-			assert.strictEqual(element.children.length, 0);
-
-			done();
-
-			root.disconnect();
-		});
-	});
-    </script>
     <div id="unshift" data-bind="unshift">
 	 <div></div>
     </div>
-    <script>
-	QUnit.test("Unshift elements to beginning of array", function(assert) {
-
-		var done = assert.async();
-
-		load(["root/BindingRoot", "callback/Text"], function(BindingRoot, Text) {
-
-			function UnshiftChild() {
-
-				this.onBind = function(element) {
-
-					setTimeout(function() {
-
-						element.innerHTML = "<div data-bind=\"hello\"></div>";
-					});
-				};
-
-				this.hello = new Text(function() { return "Hello world."; });
-			}
-
-			function UnshiftArray() {
-
-				this.unshift = [];
-			}
-
-			var model = new UnshiftArray();
-			var root = new BindingRoot(model);
-
-			model.unshift.unshift(new UnshiftChild());
-			model.unshift.unshift(new UnshiftChild());
-
-			setTimeout(function() {
-
-				var element = document.querySelector("#unshift");
-				var firstText = element.children[0].firstElementChild.textContent;
-				var secondText = element.children[1].firstElementChild.textContent;
-
-				assert.strictEqual(firstText, "Hello world.");
-				assert.strictEqual(secondText, "Hello world.");
-
-				done();
-
-				root.disconnect();
-			});
-		});
-	});
-    </script>
-    <script>
-	QUnit.test("Unbind null element", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"array/ArrayBinding",
-			"element/NullDOMElement"
-		], function(
-			ArrayBinding,
-			NullDOMElement) {
-
-			var model = { prop: [] };
-			var binding = new ArrayBinding(model.prop, new FakePropertyType());
-
-			binding.applyBinding(new NullDOMElement(), "unbindNull", model);
-			binding.applyBinding(new NullDOMElement(), "unbindNull", model);
-			binding.removeBinding();
-
-			assert.expect(0);
-
-			done();
-		});
-	});
-    </script>
     <div id="first-scope" data-bind="scope">
 	 <div></div>
     </div>
     <div id="second-scope" data-bind="scope">
 	 <div></div>
     </div>
-    <script>
-	QUnit.test("Bind to new scope", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"array/ArrayBinding",
-			"element/DOMElement"
-		], function(
-			ArrayBinding,
-			DOMElement) {
-
-			var model = { scope: [] };
-			var binding = new ArrayBinding(model.scope, new FakePropertyType());
-			var firstScope = new DOMElement(document.querySelector("#first-scope"));
-			var secondScope = new DOMElement(document.querySelector("#second-scope"));
-
-			binding.applyBinding(firstScope, model, "scope");
-			document.body.removeChild(firstScope.get());
-			binding.applyBinding(secondScope, model, "scope");
-
-			var element = document.querySelector("#second-scope");
-
-			assert.strictEqual(element.children.length, 0);
-
-			done();
-		});
-	});
-    </script>
     <div id="again" data-bind="agian">
       <div></div>
     </div>
-    <script>
-	QUnit.test("Bind to same element again", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"array/ArrayBinding",
-			"callback/Text",
-			"element/DOMElement"
-		], function(
-			ArrayBinding,
-			Text,
-			DOMElement) {
-
-			var model =
-				{
-					two:
-						[
-							new Text(function() { return "Hello world."; }),
-							new Text(function() { return "Hello world."; })
-						]
-				};
-
-			var binding = new ArrayBinding(model.two, new FakePropertyType());
-			var element = new DOMElement(document.querySelector("#again"));
-
-			binding.applyBinding(element, model, "again");
-			binding.applyBinding(element, model, "again");
-
-			assert.strictEqual(element.get().children.length, 2);
-
-			done();
-		});
-	});
-    </script>
     <div id="rebuild" data-bind="currentPage">
       <div data-bind="pages">
         <div></div>
       </div>
     </div>
-    <script>
+    <script type="module">
+	import ArrayBinding from "../../src/array/ArrayBinding.js";
+	import DOMElement from "../../src/element/DOMElement.js";
+	import Text from "../../src/callback/Text.js";
+	import ViewModel from "../../src/object/ViewModel.js";
+	import Update from "../../src/callback/Update.js";
+	import BindingRoot from "../../src/root/BindingRoot.js";
+	import NullDOMElement from "../../src/element/NullDOMElement.js";
+
+	function FakePropertyType() {
+
+		this.createViewModel = function() {
+
+			return {
+
+				applyBinding: function() {}
+			};
+		};
+
+		this.createArrayBinding = function() {
+
+			return {
+
+				applyBinding: function() {}
+			};
+		};
+	}
+
+	QUnit.test("Remove children when bound to empty array", function(assert) {
+
+		var model = { zero: [] };
+		var binding = new ArrayBinding(model.zero, new FakePropertyType());
+		var element = new DOMElement(document.querySelector("#zero"));
+
+		binding.applyBinding(element, model, "zero");
+
+		assert.strictEqual(element.get().children.length, 0);
+	});
+
+	QUnit.test("One element when array length one", function(assert) {
+
+		var model = { one: [new Text(function() { return "Hello world."; })] };
+		var binding = new ArrayBinding(model.one, new FakePropertyType());
+		var element = new DOMElement(document.querySelector("#one"));
+
+		binding.applyBinding(element, model, "one");
+
+		assert.strictEqual(element.get().children.length, 1);
+	});
+
+	QUnit.test("Two elements when array length two", function(assert) {
+
+		var model =
+			{
+				two:
+					[
+						new Text(function() { return "Hello world."; }),
+						new Text(function() { return "Hello world."; })
+					]
+			};
+
+		var binding = new ArrayBinding(model.two, new FakePropertyType());
+		var element = new DOMElement(document.querySelector("#two"));
+
+		binding.applyBinding(element, model, "two");
+
+		assert.strictEqual(element.get().children.length, 2);
+	});
+
+	QUnit.test("Exception when two child elements", function(assert) {
+
+		var model = { children: [] };
+		var binding = new ArrayBinding(model.children, new FakePropertyType());
+		var element = new DOMElement(document.querySelector("#two-children"));
+
+		var exception;
+
+		try {
+
+			binding.applyBinding(element, model, "children");
+		}
+		catch (e) {
+
+			exception = e;
+		}
+
+		assert.strictEqual(
+			exception.message,
+			"Cannot bind array of length 0 to 2 elements.");
+	});
+
+	QUnit.test("Bind array length two to two elements", function(assert) {
+
+		var model = { children: [{}, {}] };
+		var binding = new ArrayBinding(model.children, new FakePropertyType());
+		var element = new DOMElement(document.querySelector("#child-per-element"));
+
+		binding.applyBinding(element, model, "sameLength");
+
+		assert.strictEqual(element.get().children.length, 2);
+	});
+
+	QUnit.test("Bind array element", function(assert) {
+
+		var model = { bind: [new Text(function() { return "Hello world."; })] };
+		var binding = new ArrayBinding(model.bind, new FakePropertyType());
+		var element = new DOMElement(document.querySelector("#bind"));
+
+		binding.applyBinding(element, "bind", model);
+
+		assert.strictEqual(element.get().children[0].innerHTML, "Hello world.");
+	});
+
+	QUnit.test("Bind array to two elements", function(assert) {
+
+		function TwoArray() {
+
+			this.both =
+				[
+					new Text(function() {
+
+						return "Hello world.";
+					}),
+					new Text(function() {
+
+						return "Hello world.";
+					})
+				];
+		}
+
+		var two = new TwoArray();
+		var firstArray = document.querySelector("#first");
+		var secondArray = document.querySelector("#second");
+		var binding = new ArrayBinding(two.both, new FakePropertyType());
+
+		binding.applyBinding(new DOMElement(firstArray), two, "both");
+		binding.applyBinding(new DOMElement(secondArray), two, "both");
+
+		assert.strictEqual(firstArray.children.length, 2);
+		assert.strictEqual(secondArray.children.length, 2);
+		assert.strictEqual(firstArray.children[0].innerText, "Hello world.");
+		assert.strictEqual(firstArray.children[1].innerText, "Hello world.");
+		assert.strictEqual(secondArray.children[0].innerText, "Hello world.");
+		assert.strictEqual(secondArray.children[1].innerText, "Hello world.");
+	});
+
+	QUnit.test("Depend on subscribable length", function(assert) {
+
+		var subscribableLength = 0;
+		var model = {
+
+			subscribable: [],
+			update: new Update(function() {
+
+				subscribableLength = this.subscribable.subscribableLength;
+			})
+		};
+
+		var viewModel = new ViewModel(model);
+		viewModel.applyBinding(new DOMElement(document.body));
+
+		assert.strictEqual(subscribableLength, 0);
+
+		model.subscribable.push({});
+
+		assert.strictEqual(subscribableLength, 1);
+
+		model.subscribable.pop();
+
+		assert.strictEqual(subscribableLength, 0);
+
+		model.subscribable.unshift({});
+
+		assert.strictEqual(subscribableLength, 1);
+
+		model.subscribable.shift();
+
+		assert.strictEqual(subscribableLength, 0);
+
+		model.subscribable.splice(0, 0, {});
+
+		assert.strictEqual(subscribableLength, 1);
+	});
+
+	QUnit.test("Depend on index of method", function(assert) {
+
+		var index = 0;
+		var model = {
+
+			index: [],
+			updateIndex: new Update(function() {
+
+				index = this.index.indexOf(this.index[this.index.length - 1]);
+			})
+		};
+
+		var viewModel = new ViewModel(model);
+		viewModel.applyBinding(new DOMElement(document.body));
+
+		assert.strictEqual(index, -1);
+
+		model.index.push({});
+
+		assert.strictEqual(index, 0);
+
+		model.index.pop();
+
+		assert.strictEqual(index, -1);
+
+		model.index.unshift({});
+
+		assert.strictEqual(index, 0);
+
+		model.index.shift();
+
+		assert.strictEqual(index, -1);
+
+		model.index.splice(0, 0, {});
+
+		assert.strictEqual(index, 0);
+	});
+
+	QUnit.test("Reset element", function(assert) {
+
+		var model =
+			{
+				reset: [
+					new Text(function() { return "Hello world."; }),
+					new Text(function() { return "Hello world."; })
+				]
+			};
+
+		var binding = new ArrayBinding(model.reset, new FakePropertyType());
+		var element = new DOMElement(document.querySelector("#reset"));
+
+		binding.applyBinding(element, model, "reset");
+		binding.removeBinding();
+
+		var children = element.get().children;
+
+		assert.strictEqual(children.length, 1);
+		assert.strictEqual(children[0].id, "reset-child");
+	});
+
+	QUnit.test("Bind square array", function(assert) {
+
+		function SquareArray() {
+
+			this.square = [[{}, {}], [{}, {}]];
+		}
+
+		var square = new SquareArray();
+		var viewModel = new ViewModel(square);
+		viewModel.applyBinding(new DOMElement(document.body));
+
+		var element = document.querySelector("#square");
+
+		assert.strictEqual(element.querySelectorAll(".square").length, 4);
+	});
+
+	QUnit.test("Clear elements from array", function(assert) {
+
+		var done = assert.async();
+
+		function ClearArray() {
+
+			this.clear = [{}, {}];
+		}
+
+		var model = new ClearArray();
+		var root = new BindingRoot(model);
+
+		model.clear = [];
+
+		var element = document.querySelector("#clear");
+
+		assert.strictEqual(element.children.length, 0);
+
+		done();
+
+		root.disconnect();
+	});
+
+	QUnit.test("Unshift elements to beginning of array", function(assert) {
+
+		var done = assert.async();
+
+		function UnshiftChild() {
+
+			this.onBind = function(element) {
+
+				setTimeout(function() {
+
+					element.innerHTML = "<div data-bind=\"hello\"></div>";
+				});
+			};
+
+			this.hello = new Text(function() { return "Hello world."; });
+		}
+
+		function UnshiftArray() {
+
+			this.unshift = [];
+		}
+
+		var model = new UnshiftArray();
+		var root = new BindingRoot(model);
+
+		model.unshift.unshift(new UnshiftChild());
+		model.unshift.unshift(new UnshiftChild());
+
+		setTimeout(function() {
+
+			var element = document.querySelector("#unshift");
+			var firstText = element.children[0].firstElementChild.textContent;
+			var secondText = element.children[1].firstElementChild.textContent;
+
+			assert.strictEqual(firstText, "Hello world.");
+			assert.strictEqual(secondText, "Hello world.");
+
+			done();
+
+			root.disconnect();
+		});
+	});
+
+	QUnit.test("Unbind null element", function(assert) {
+
+		var model = { prop: [] };
+		var binding = new ArrayBinding(model.prop, new FakePropertyType());
+
+		binding.applyBinding(new NullDOMElement(), "unbindNull", model);
+		binding.applyBinding(new NullDOMElement(), "unbindNull", model);
+		binding.removeBinding();
+
+		assert.expect(0);
+	});
+
+	QUnit.test("Bind to new scope", function(assert) {
+
+		var model = { scope: [] };
+		var binding = new ArrayBinding(model.scope, new FakePropertyType());
+		var firstScope = new DOMElement(document.querySelector("#first-scope"));
+		var secondScope = new DOMElement(document.querySelector("#second-scope"));
+
+		binding.applyBinding(firstScope, model, "scope");
+		document.body.removeChild(firstScope.get());
+		binding.applyBinding(secondScope, model, "scope");
+
+		var element = document.querySelector("#second-scope");
+
+		assert.strictEqual(element.children.length, 0);
+	});
+
+	QUnit.test("Bind to same element again", function(assert) {
+
+		var model =
+			{
+				two:
+					[
+						new Text(function() { return "Hello world."; }),
+						new Text(function() { return "Hello world."; })
+					]
+			};
+
+		var binding = new ArrayBinding(model.two, new FakePropertyType());
+		var element = new DOMElement(document.querySelector("#again"));
+
+		binding.applyBinding(element, model, "again");
+		binding.applyBinding(element, model, "again");
+
+		assert.strictEqual(element.get().children.length, 2);
+	});
+
 	QUnit.test("Bind to rebuilt array", function(assert) {
 
 		var done = assert.async();
 
-		load(["root/BindingRoot"], function(BindingRoot) {
+		var firstPage =	{
 
-			var firstPage =	{
+			pages: [],
+			onBind: function() {
 
-				pages: [],
-				onBind: function() {
-
-					this.pages.push({});
-				}
-			};
-
-			function RebuildObject() {
-
-				this.currentPage = firstPage;
+				this.pages.push({});
 			}
+		};
 
-			var model = new RebuildObject();
+		function RebuildObject() {
 
-			var root = new BindingRoot(model);
+			this.currentPage = firstPage;
+		}
+
+		var model = new RebuildObject();
+
+		var root = new BindingRoot(model);
+
+		setTimeout(function() {
+
+			model.currentPage = {};
 
 			setTimeout(function() {
 
-				model.currentPage = {};
+				model.currentPage = firstPage;
 
-				setTimeout(function() {
+				var element = document.querySelector("#rebuild");
 
-					model.currentPage = firstPage;
+				assert.strictEqual(element.firstElementChild.children.length, 2);
 
-					var element = document.querySelector("#rebuild");
+				done();
 
-					assert.strictEqual(element.firstElementChild.children.length, 2);
-
-					done();
-
-					root.disconnect();
-				});
+				root.disconnect();
 			});
 		});
 	});

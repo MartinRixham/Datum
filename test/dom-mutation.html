@@ -5,7 +5,6 @@
     <title>Dom Mutation Tests</title>
     <link rel="stylesheet" href="../node_modules/qunit/qunit/qunit.css">
     <script src="../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="./load.js"></script>
   </head>
   <body>
     <style>
@@ -15,312 +14,268 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
-	QUnit.test("Bind to inserted element", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Binding",
-			"root/BindingRoot"
-		], function(
-			Binding,
-			BindingRoot) {
-
-			function TextObject() {
-
-				this.test = new Binding({
-
-					text: function() {
-
-						return "Hello world.";
-					}
-				});
-			}
-
-			var root = new BindingRoot(new TextObject());
-
-			var div = document.createElement("div");
-			div.id = "test-div";
-			div.setAttribute("data-bind", "test");
-
-			document.querySelector("#qunit-fixture").appendChild(div);
-
-			setTimeout(function() {
-
-				assert.strictEqual(
-					document.querySelector("#test-div").innerHTML,
-					"Hello world.");
-				done();
-				root.disconnect();
-			});
-		});
-	});
-    </script>
-    <script>
-	QUnit.test("Bind datum to inserted element", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Binding",
-			"root/BindingRoot"
-		], function(
-			Binding,
-			BindingRoot) {
-
-			function TextObject() {
-
-				this.datum = null;
-
-				var self = this;
-
-				this.test = new Binding({
-
-					text: function() {
-
-						return self.datum;
-					}
-				});
-			}
-
-			var textObject = new TextObject();
-
-			var root = new BindingRoot(textObject);
-
-			var div = document.createElement("div");
-			div.id = "test-div";
-			div.setAttribute("data-bind", "test");
-
-			document.querySelector("#qunit-fixture").appendChild(div);
-
-			textObject.datum = "Hello world.";
-
-			setTimeout(function() {
-
-				assert.strictEqual(
-					document.querySelector("#test-div").innerHTML,
-					"Hello world.");
-				done();
-				root.disconnect();
-			});
-		});
-	});
-    </script>
-    <script>
-	QUnit.test("Bind to replaced element", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Binding",
-			"root/BindingRoot"
-		], function(
-			Binding,
-			BindingRoot) {
-
-			var firstDiv = document.createElement("div");
-			firstDiv.id = "first";
-			firstDiv.setAttribute("data-bind", "test");
-
-			document.querySelector("#qunit-fixture").appendChild(firstDiv);
-
-			function TextObject() {
-
-				this.test = new Binding({
-
-					text: function() {
-
-						return "Hello world.";
-					}
-				});
-			}
-
-			var root = new BindingRoot(new TextObject());
-
-			var div = document.createElement("div");
-			div.id = "test-div";
-			div.setAttribute("data-bind", "test");
-
-			document.querySelector("#qunit-fixture").removeChild(firstDiv);
-			document.querySelector("#qunit-fixture").appendChild(div);
-
-			setTimeout(function() {
-
-				assert.strictEqual(
-					document.querySelector("#test-div").innerHTML,
-					"Hello world.");
-				done();
-				root.disconnect();
-			});
-		});
-	});
-    </script>
-    <script>
-	QUnit.test("Bind value to replaced element", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Binding",
-			"root/BindingRoot"
-		], function(
-			Binding,
-			BindingRoot) {
-
-			var firstInput = document.createElement("input");
-			firstInput.id = "first";
-			firstInput.setAttribute("type", "text");
-			firstInput.setAttribute("data-bind", "test");
-
-			var fixture = document.querySelector("#qunit-fixture");
-			fixture.appendChild(firstInput);
-
-			function ValueObject() {
-
-				this.datum = null;
-
-				this.test = new Binding({
-
-					value: function(value) {
-
-						if (value) {
-
-							this.datum = value;
-						}
-
-						return this.datum;
-					}
-				});
-			}
-
-			var valueObject = new ValueObject();
-			var root = new BindingRoot(valueObject);
-
-			var secondInput = document.createElement("input");
-			secondInput.id = "test-div";
-			secondInput.setAttribute("type", "text");
-			secondInput.setAttribute("data-bind", "test");
-
-			fixture.removeChild(firstInput);
-			fixture.appendChild(secondInput);
-
-			setTimeout(function() {
-
-				var element = document.querySelector("#test-div");
-				element.value = "Hello world.";
-				element.dispatchEvent(new Event("change"));
-			});
-
-			setTimeout(function() {
-
-				assert.strictEqual(valueObject.datum, "Hello world.");
-
-				done();
-				root.disconnect();
-			});
-		});
-	});
-    </script>
     <div data-bind="first"></div>
     <div id="inner" data-bind="inner">
       <div id="second" data-bind="second"></div>
     </div>
-    <script>
+    <div id="init"></div>
+    <script type="module">
+	import Binding from "../src/callback/Binding.js";
+	import BindingRoot from "../src/root/BindingRoot.js";
+	import Init from "../src/callback/Init.js";
+
+	QUnit.test("Bind to inserted element", function(assert) {
+
+		var done = assert.async();
+
+		function TextObject() {
+
+			this.test = new Binding({
+
+				text: function() {
+
+					return "Hello world.";
+				}
+			});
+		}
+
+		var root = new BindingRoot(new TextObject());
+
+		var div = document.createElement("div");
+		div.id = "test-div";
+		div.setAttribute("data-bind", "test");
+
+		document.querySelector("#qunit-fixture").appendChild(div);
+
+		setTimeout(function() {
+
+			assert.strictEqual(
+				document.querySelector("#test-div").innerHTML,
+				"Hello world.");
+			done();
+			root.disconnect();
+		});
+	});
+
+	QUnit.test("Bind datum to inserted element", function(assert) {
+
+		var done = assert.async();
+
+		function TextObject() {
+
+			this.datum = null;
+
+			var self = this;
+
+			this.test = new Binding({
+
+				text: function() {
+
+					return self.datum;
+				}
+			});
+		}
+
+		var textObject = new TextObject();
+
+		var root = new BindingRoot(textObject);
+
+		var div = document.createElement("div");
+		div.id = "test-div";
+		div.setAttribute("data-bind", "test");
+
+		document.querySelector("#qunit-fixture").appendChild(div);
+
+		textObject.datum = "Hello world.";
+
+		setTimeout(function() {
+
+			assert.strictEqual(
+				document.querySelector("#test-div").innerHTML,
+				"Hello world.");
+			done();
+			root.disconnect();
+		});
+	});
+
+	QUnit.test("Bind to replaced element", function(assert) {
+
+		var done = assert.async();
+
+		var firstDiv = document.createElement("div");
+		firstDiv.id = "first";
+		firstDiv.setAttribute("data-bind", "test");
+
+		document.querySelector("#qunit-fixture").appendChild(firstDiv);
+
+		function TextObject() {
+
+			this.test = new Binding({
+
+				text: function() {
+
+					return "Hello world.";
+				}
+			});
+		}
+
+		var root = new BindingRoot(new TextObject());
+
+		var div = document.createElement("div");
+		div.id = "test-div";
+		div.setAttribute("data-bind", "test");
+
+		document.querySelector("#qunit-fixture").removeChild(firstDiv);
+		document.querySelector("#qunit-fixture").appendChild(div);
+
+		setTimeout(function() {
+
+			assert.strictEqual(
+				document.querySelector("#test-div").innerHTML,
+				"Hello world.");
+			done();
+			root.disconnect();
+		});
+	});
+
+	QUnit.test("Bind value to replaced element", function(assert) {
+
+		var done = assert.async();
+
+		var firstInput = document.createElement("input");
+		firstInput.id = "first";
+		firstInput.setAttribute("type", "text");
+		firstInput.setAttribute("data-bind", "test");
+
+		var fixture = document.querySelector("#qunit-fixture");
+		fixture.appendChild(firstInput);
+
+		function ValueObject() {
+
+			this.datum = null;
+
+			this.test = new Binding({
+
+				value: function(value) {
+
+					if (value) {
+
+						this.datum = value;
+					}
+
+					return this.datum;
+				}
+			});
+		}
+
+		var valueObject = new ValueObject();
+		var root = new BindingRoot(valueObject);
+
+		var secondInput = document.createElement("input");
+		secondInput.id = "test-div";
+		secondInput.setAttribute("type", "text");
+		secondInput.setAttribute("data-bind", "test");
+
+		fixture.removeChild(firstInput);
+		fixture.appendChild(secondInput);
+
+		setTimeout(function() {
+
+			var element = document.querySelector("#test-div");
+			element.value = "Hello world.";
+			element.dispatchEvent(new Event("change"));
+		});
+
+		setTimeout(function() {
+
+			assert.strictEqual(valueObject.datum, "Hello world.");
+
+			done();
+			root.disconnect();
+		});
+	});
+
 	QUnit.test("Bindings outside of the mutation are not reapplied", function(assert) {
 
 		var done = assert.async();
 
-		load([
-			"callback/Binding",
-			"root/BindingRoot"
-		], function(
-			Binding,
-			BindingRoot) {
+		var count = 0;
 
-			var count = 0;
+		function OuterObject() {
 
-			function OuterObject() {
+			this.first = new Binding({
 
-				this.first = new Binding({
+				text: function() {
+
+					count += 1;
+
+					return "Hello world.";
+				}
+			});
+
+			this.inner = {
+
+				second: new Binding({
 
 					text: function() {
 
-						count += 1;
-
 						return "Hello world.";
 					}
-				});
+				})
+			};
+		}
 
-				this.inner = {
+		var root = new BindingRoot(new OuterObject());
 
-					second: new Binding({
+		var div = document.createElement("div");
+		div.id = "third";
+		div.setAttribute("data-bind", "second");
 
-						text: function() {
+		var inner = document.querySelector("#inner");
 
-							return "Hello world.";
-						}
-					})
-				};
-			}
+		inner.appendChild(div);
 
-			var root = new BindingRoot(new OuterObject());
+		setTimeout(function() {
 
-			var div = document.createElement("div");
-			div.id = "third";
-			div.setAttribute("data-bind", "second");
-
-			var inner = document.querySelector("#inner");
-
-			inner.appendChild(div);
-
-			setTimeout(function() {
-
-				assert.strictEqual(count, 1);
-				assert.strictEqual(
-					document.querySelector("#third").innerHTML,
-					"Hello world.");
-				done();
-				root.disconnect();
-			});
+			assert.strictEqual(count, 1);
+			assert.strictEqual(
+				document.querySelector("#third").innerHTML,
+				"Hello world.");
+			done();
+			root.disconnect();
 		});
 	});
-    </script>
-    <div id="init"></div>
-    <script>
+
 	QUnit.test("Bind init callback on second try", function(assert) {
 
 		var done = assert.async();
 
-		load(["callback/Init", "root/BindingRoot"], function(Init, BindingRoot) {
+		function InitObject() {
 
-			function InitObject() {
+			this.init =
+				new Init(function(element) {
 
-				this.init =
-					new Init(function(element) {
+					element.textContent = "Hello, world.";
+				});
+		}
 
-						element.textContent = "Hello, world.";
-					});
-			}
+		var root = new BindingRoot(new InitObject());
 
-			var root = new BindingRoot(new InitObject());
+		var element = document.querySelector("#init");
 
-			var element = document.querySelector("#init");
+		assert.strictEqual(element.innerHTML, "");
 
-			assert.strictEqual(element.innerHTML, "");
+		var child = document.createElement("DIV");
+		child.dataset.bind = "init";
 
-			var child = document.createElement("DIV");
-			child.dataset.bind = "init";
+		element.appendChild(child);
 
-			element.appendChild(child);
+		setTimeout(function() {
 
-			setTimeout(function() {
+			assert.strictEqual(child.textContent, "Hello, world.");
 
-				assert.strictEqual(child.textContent, "Hello, world.");
-
-				done();
-				root.disconnect();
-			});
+			done();
+			root.disconnect();
 		});
 	});
     </script>

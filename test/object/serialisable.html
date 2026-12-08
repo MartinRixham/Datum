@@ -5,151 +5,102 @@
     <title>Serialisable Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../load.js"></script>
   </head>
   <body>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
+    <script type="module">
+	import BindingRoot from "../../src/root/BindingRoot.js";
+	import Serialisable from "../../src/object/Serialisable.js";
+	import Binding from "../../src/callback/Binding.js";
+
 	QUnit.test("toJSON returns an object", function(assert) {
 
-		var done = assert.async();
+		function ToJSONObject() {}
 
-		load(["root/BindingRoot"], function(BindingRoot) {
+		var toJSONObject = new ToJSONObject();
 
-			function ToJSONObject() {}
+		new BindingRoot(toJSONObject);
 
-			var toJSONObject = new ToJSONObject();
-
-			new BindingRoot(toJSONObject);
-
-			assert.ok(toJSONObject.toJSON());
-
-			done();
-		});
+		assert.ok(toJSONObject.toJSON());
 	});
-    </script>
-    <script>
+
 	QUnit.test("toJSON returns an object with data property", function(assert) {
 
-		var done = assert.async();
+		function ToJSONObject() {
 
-		load(["object/Serialisable"], function(Serialisable) {
+			this.jsonProperty = "thingy";
+		}
 
-			function ToJSONObject() {
+		var toJSONObject = new ToJSONObject();
 
-				this.jsonProperty = "thingy";
-			}
+		new Serialisable(toJSONObject);
 
-			var toJSONObject = new ToJSONObject();
-
-			new Serialisable(toJSONObject);
-
-			assert.strictEqual(toJSONObject.toJSON().jsonProperty, "thingy");
-
-			done();
-		});
+		assert.strictEqual(toJSONObject.toJSON().jsonProperty, "thingy");
 	});
-    </script>
-    <script>
+
 	QUnit.test("toJSON returns an object without method", function(assert) {
 
-		var done = assert.async();
+		function ToJSONObject() {
 
-		load(["object/Serialisable"], function(Serialisable) {
+			this.method = function() {};
+		}
 
-			function ToJSONObject() {
+		var toJSONObject = new ToJSONObject();
 
-				this.method = function() {};
-			}
+		new Serialisable(toJSONObject);
 
-			var toJSONObject = new ToJSONObject();
-
-			new Serialisable(toJSONObject);
-
-			assert.ok(!toJSONObject.toJSON().method);
-
-			done();
-		});
+		assert.ok(!toJSONObject.toJSON().method);
 	});
-    </script>
-    <script>
+
 	QUnit.test("toJSON returns an object without binding", function(assert) {
 
-		var done = assert.async();
+		function ToJSONObject() {
 
-		load([
-			"callback/Binding",
-			"object/Serialisable"
-		], function(
-			Binding,
-			Serialisable) {
+			this.binding = new Binding({});
+		}
 
-			function ToJSONObject() {
+		var toJSONObject = new ToJSONObject();
 
-				this.binding = new Binding({});
-			}
+		new Serialisable(toJSONObject);
 
-			var toJSONObject = new ToJSONObject();
-
-			new Serialisable(toJSONObject);
-
-			assert.ok(!toJSONObject.toJSON().binding);
-
-			done();
-		});
+		assert.ok(!toJSONObject.toJSON().binding);
 	});
-    </script>
-    <script>
+
 	QUnit.test("toJSON returns an object without scope element", function(assert) {
 
-		var done = assert.async();
+		function ToJSONObject() {
 
-		load(["object/Serialisable"], function(Serialisable) {
+			this._scope = document.querySelector("body");
+		}
 
-			function ToJSONObject() {
+		var toJSONObject = new ToJSONObject();
 
-				this._scope = document.querySelector("body");
-			}
+		new Serialisable(toJSONObject);
 
-			var toJSONObject = new ToJSONObject();
-
-			new Serialisable(toJSONObject);
-
-			assert.ok(!toJSONObject.toJSON()._scope);
-
-			done();
-		});
+		assert.ok(!toJSONObject.toJSON()._scope);
 	});
-    </script>
-    <script>
+
 	QUnit.test("toJSON uses custom toJSON method", function(assert) {
 
-		var done = assert.async();
+		var json = { thingy: "thingy" };
 
-		load(["object/Serialisable"], function(Serialisable) {
+		function ToJSONObject() {
 
-			var json = { thingy: "thingy" };
+			this.child = {
 
-			function ToJSONObject() {
+				toJSON: function() {
 
-				this.child = {
+					return json;
+				}
+			};
+		}
 
-					toJSON: function() {
+		var toJSONObject = new ToJSONObject();
 
-						return json;
-					}
-				};
-			}
+		new Serialisable(toJSONObject);
 
-			var toJSONObject = new ToJSONObject();
-
-			new Serialisable(toJSONObject);
-
-			assert.strictEqual(toJSONObject.toJSON().child, json);
-
-			done();
-		});
+		assert.strictEqual(toJSONObject.toJSON().child, json);
 	});
     </script>
   </body>

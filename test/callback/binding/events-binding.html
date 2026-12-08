@@ -5,7 +5,6 @@
     <title>Events Binding Tests</title>
     <link rel="stylesheet" href="../../../node_modules/qunit/qunit/qunit.css">
     <script src="../../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../load.js"></script>
   </head>
   <body>
     <style>
@@ -16,105 +15,79 @@
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
 	<div id="init"></div>
-    <script>
+    <input id="reset" value="Hello world." />
+    <div id="test"></div>
+    <script type="module">
+	import EventsBinding from "../../../src/callback/binding/EventsBinding.js";
+
 	QUnit.test("Init click", function(assert) {
 
-		var done = assert.async();
+		var receivedEvent;
+		var receivedElement;
 
-		load(["callback/binding/EventsBinding"], function(EventsBinding) {
+		var click =
+			new EventsBinding({
 
-			var receivedEvent;
-			var receivedElement;
+				click: function(event, element) {
 
-			var click =
-				new EventsBinding({
+					receivedEvent = event;
+					receivedElement = element;
+				}
+			});
 
-					click: function(event, element) {
+		var element = document.querySelector("#init");
+		click.setUpElement(null, element);
+		element.dispatchEvent(new Event("click"));
 
-						receivedEvent = event;
-						receivedElement = element;
-					}
-				});
-
-			var element = document.querySelector("#init");
-			click.setUpElement(null, element);
-			element.dispatchEvent(new Event("click"));
-
-			assert.strictEqual(receivedEvent.type, "click");
-			assert.strictEqual(receivedElement, element);
-
-			done();
-		});
+		assert.strictEqual(receivedEvent.type, "click");
+		assert.strictEqual(receivedElement, element);
 	});
-    </script>
-    <input id="reset" value="Hello world." />
-    <script>
+
 	QUnit.test("Reset click", function(assert) {
 
-		var done = assert.async();
+		var clicked;
 
-		load(["callback/binding/EventsBinding"], function(EventsBinding) {
+		var click =
+			new EventsBinding({
 
-			var clicked;
+				click: function() {
 
-			var click =
-				new EventsBinding({
+					clicked = true;
+				}
+			});
 
-					click: function() {
+		var element = document.querySelector("#init");
+		click.setUpElement(null, element);
+		click.resetElement(element);
+		element.dispatchEvent(new Event("click"));
 
-						clicked = true;
-					}
-				});
-
-			var element = document.querySelector("#init");
-			click.setUpElement(null, element);
-			click.resetElement(element);
-			element.dispatchEvent(new Event("click"));
-
-			assert.ok(!clicked);
-
-			done();
-		});
+		assert.ok(!clicked);
 	});
-    </script>
-    <div id="test"></div>
-    <script>
+
 	QUnit.test("Call test handle", function(assert) {
 
-		var done = assert.async();
+		var passedModel;
+		var passedElement;
 
-		load([
-			"callback/CallbackBinder",
-			"callback/binding/EventsBinding"
-		], function(
-			CallbackBinder,
-			EventsBinding) {
+		var binding =
+			new EventsBinding({
 
-			var passedModel;
-			var passedElement;
+				click: function(element) {
 
-			var binding =
-				new EventsBinding({
+					passedModel = this;
+					passedElement = element;
 
-					click: function(element) {
+					return "Hello world.";
+				}
+			});
 
-						passedModel = this;
-						passedElement = element;
+		var model = {};
+		var element = document.querySelector("#test");
+		var result = binding.test(model).events.click(element);
 
-						return "Hello world.";
-					}
-				});
-
-			var model = {};
-			var element = document.querySelector("#test");
-			var result = binding.test(model).events.click(element);
-
-			assert.strictEqual(result, "Hello world.");
-			assert.strictEqual(passedModel, model);
-			assert.strictEqual(passedElement, element);
-
-			done();
-		});
+		assert.strictEqual(result, "Hello world.");
+		assert.strictEqual(passedModel, model);
+		assert.strictEqual(passedElement, element);
 	});
     </script>
   </body>

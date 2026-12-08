@@ -5,7 +5,6 @@
     <title>DOM Element Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -18,91 +17,62 @@
     <div id="super">
       <div id="sub"></div>
     </div>
-    <script>
-	QUnit.test("Subelement is in scope", function(assert) {
-
-		var done = assert.async();
-
-		load(["element/DOMElement"], function(DOMElement) {
-
-			var sup = document.querySelector("#super");
-			var sub = document.querySelector("#sub");
-
-			var element = new DOMElement(sup);
-			var subelement = new DOMElement(sub);
-
-			assert.ok(subelement.isInScope(sup));
-			assert.ok(!element.isInScope(sub));
-
-			done();
-		});
-	});
-    </script>
     <div id="non-super"></div>
     <div id="non-sub"></div>
-    <script>
-	QUnit.test("Fail to bind subobject outside of scope", function(assert) {
-
-		var done = assert.async();
-
-		load(["element/DOMElement"], function(DOMElement) {
-
-			var nonSuper = document.querySelector("#non-super");
-			var nonSub = document.querySelector("#non-sub");
-
-			var element = new DOMElement(nonSuper);
-			var subelement = new DOMElement(nonSub);
-
-			assert.ok(!subelement.isInScope(nonSuper));
-			assert.ok(!element.isInScope(nonSub));
-
-			done();
-		});
-	});
-    </script>
     <div id="fail-super">
       <div id="fail-sub">
         <div id="fail"></div>
       </div>
     </div>
-    <script>
-	QUnit.test("Fail to bind object out of scope", function(assert) {
-
-		var done = assert.async();
-
-		load(["element/DOMElement"], function(DOMElement) {
-
-			var failSuper = document.querySelector("#fail-super");
-			var failSub = document.querySelector("#fail-sub");
-			var fail = document.querySelector("#fail");
-
-			failSub.__DATUM__REBIND = function() {};
-
-			var element = new DOMElement(fail);
-
-			assert.ok(!element.isInScope(failSuper));
-
-			done();
-		});
-	});
-    </script>
     <div id="self" data-bind="self">
     </div>
-    <script>
+    <script type="module">
+	import DOMElement from "../../src/element/DOMElement.js";
+
+	QUnit.test("Subelement is in scope", function(assert) {
+
+		var sup = document.querySelector("#super");
+		var sub = document.querySelector("#sub");
+
+		var element = new DOMElement(sup);
+		var subelement = new DOMElement(sub);
+
+		assert.ok(subelement.isInScope(sup));
+		assert.ok(!element.isInScope(sub));
+	});
+
+	QUnit.test("Fail to bind subobject outside of scope", function(assert) {
+
+		var nonSuper = document.querySelector("#non-super");
+		var nonSub = document.querySelector("#non-sub");
+
+		var element = new DOMElement(nonSuper);
+		var subelement = new DOMElement(nonSub);
+
+		assert.ok(!subelement.isInScope(nonSuper));
+		assert.ok(!element.isInScope(nonSub));
+	});
+
+	QUnit.test("Fail to bind object out of scope", function(assert) {
+
+		var failSuper = document.querySelector("#fail-super");
+		var failSub = document.querySelector("#fail-sub");
+		var fail = document.querySelector("#fail");
+
+		failSub.__DATUM__REBIND = function() {};
+
+		var element = new DOMElement(fail);
+
+		assert.ok(!element.isInScope(failSuper));
+	});
+
 	QUnit.test("Element can match key with itself", function(assert) {
 
-		var done = assert.async();
+		var self = document.querySelector("#self");
+		var element = new DOMElement(self);
+		var matching = element.getMatchingElements("self");
 
-		load(["element/DOMElement"], function(DOMElement) {
-
-			var self = document.querySelector("#self");
-			var element = new DOMElement(self);
-			var matching = element.getMatchingElements("self");
-
-			assert.strictEqual(matching.length, 1);
-
-			done();
-		});
+		assert.strictEqual(matching.length, 1);
 	});
     </script>
   </body>

@@ -5,7 +5,6 @@
     <title>Classes Binding Tests</title>
     <link rel="stylesheet" href="../../../node_modules/qunit/qunit/qunit.css">
     <script src="../../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../load.js"></script>
   </head>
   <body>
     <style>
@@ -16,237 +15,171 @@
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
 	<div id="update"></div>
-	<script>
+    <div id="true"></div>
+    <div id="false" class="thingy"></div>
+    <div id="after" class="sumpt"></div>
+    <div id="before" class="thingy sumpt"></div>
+    <div id="missing" class="sumpt"></div>
+    <div id="present" class="thingy"></div>
+    <div id="test"></div>
+    <script type="module">
+	import ClassesBinding from "../../../src/callback/binding/ClassesBinding.js";
+
 	QUnit.test("Model and element passed on update", function(assert) {
 
-		var done = assert.async();
+		var receivedModel;
+		var receivedElement;
 
-		load(["callback/binding/ClassesBinding"], function(ClassesBinding) {
+		var css =
+			new ClassesBinding({
 
-			var receivedModel;
-			var receivedElement;
+				thingy: function(element) {
 
-			var css =
-				new ClassesBinding({
+					receivedModel = this;
+					receivedElement = element;
+				}
+			});
 
-					thingy: function(element) {
+		var element = document.querySelector("#update");
+		var model = {};
+		css.updateElement(model, element);
 
-						receivedModel = this;
-						receivedElement = element;
-					}
-				});
-
-			var element = document.querySelector("#update");
-			var model = {};
-			css.updateElement(model, element);
-
-			assert.strictEqual(receivedElement, element);
-			assert.strictEqual(receivedModel, model);
-
-			done();
-		});
+		assert.strictEqual(receivedElement, element);
+		assert.strictEqual(receivedModel, model);
 	});
-    </script>
-    <div id="true"></div>
-    <script>
+
 	QUnit.test("Class added when true", function(assert) {
 
-		var done = assert.async();
+		var css =
+			new ClassesBinding({
 
-		load(["callback/binding/ClassesBinding"], function(ClassesBinding) {
+				thingy: function() {
 
-			var css =
-				new ClassesBinding({
+					return true;
+				}
+			});
 
-					thingy: function() {
+		var element = document.querySelector("#true");
+		var model = {};
+		css.updateElement(model, element);
 
-						return true;
-					}
-				});
-
-			var element = document.querySelector("#true");
-			var model = {};
-			css.updateElement(model, element);
-
-			assert.strictEqual(element.className, "thingy");
-
-			done();
-		});
+		assert.strictEqual(element.className, "thingy");
 	});
-    </script>
-    <div id="false" class="thingy"></div>
-    <script>
+
 	QUnit.test("Class removed when false", function(assert) {
 
-		var done = assert.async();
+		var css =
+			new ClassesBinding({
 
-		load(["callback/binding/ClassesBinding"], function(ClassesBinding) {
+				thingy: function() {
 
-			var css =
-				new ClassesBinding({
+					return false;
+				}
+			});
 
-					thingy: function() {
+		var element = document.querySelector("#false");
+		var model = {};
+		css.updateElement(model, element);
 
-						return false;
-					}
-				});
-
-			var element = document.querySelector("#false");
-			var model = {};
-			css.updateElement(model, element);
-
-			assert.strictEqual(element.className, "");
-
-			done();
-		});
+		assert.strictEqual(element.className, "");
 	});
-    </script>
-    <div id="after" class="sumpt"></div>
-    <script>
+
 	QUnit.test("New class after existing class", function(assert) {
 
-		var done = assert.async();
+		var css =
+			new ClassesBinding({
 
-		load(["callback/binding/ClassesBinding"], function(ClassesBinding) {
+				thingy: function() {
 
-			var css =
-				new ClassesBinding({
+					return true;
+				}
+			});
 
-					thingy: function() {
+		var element = document.querySelector("#after");
+		var model = {};
+		css.updateElement(model, element);
 
-						return true;
-					}
-				});
-
-			var element = document.querySelector("#after");
-			var model = {};
-			css.updateElement(model, element);
-
-			assert.strictEqual(element.className, "sumpt thingy");
-
-			done();
-		});
+		assert.strictEqual(element.className, "sumpt thingy");
 	});
-    </script>
-    <div id="before" class="thingy sumpt"></div>
-    <script>
+
 	QUnit.test("Remove class from before other class", function(assert) {
 
-		var done = assert.async();
+		var css =
+			new ClassesBinding({
 
-		load(["callback/binding/ClassesBinding"], function(ClassesBinding) {
+				thingy: function() {
 
-			var css =
-				new ClassesBinding({
+					return false;
+				}
+			});
 
-					thingy: function() {
+		var element = document.querySelector("#before");
+		var model = {};
+		css.updateElement(model, element);
 
-						return false;
-					}
-				});
-
-			var element = document.querySelector("#before");
-			var model = {};
-			css.updateElement(model, element);
-
-			assert.strictEqual(element.className, "sumpt");
-
-			done();
-		});
+		assert.strictEqual(element.className, "sumpt");
 	});
-    </script>
-    <div id="missing" class="sumpt"></div>
-    <script>
+
 	QUnit.test("Remove class that is already missing", function(assert) {
 
-		var done = assert.async();
+		var css =
+			new ClassesBinding({
 
-		load(["callback/binding/ClassesBinding"], function(ClassesBinding) {
+				thingy: function() {
 
-			var css =
-				new ClassesBinding({
+					return false;
+				}
+			});
 
-					thingy: function() {
+		var element = document.querySelector("#missing");
+		var model = {};
+		css.updateElement(model, element);
 
-						return false;
-					}
-				});
-
-			var element = document.querySelector("#missing");
-			var model = {};
-			css.updateElement(model, element);
-
-			assert.strictEqual(element.className, "sumpt");
-
-			done();
-		});
+		assert.strictEqual(element.className, "sumpt");
 	});
-    </script>
-    <div id="present" class="thingy"></div>
-    <script>
+
 	QUnit.test("Add class that is already present", function(assert) {
 
-		var done = assert.async();
+		var css =
+			new ClassesBinding({
 
-		load(["callback/binding/ClassesBinding"], function(ClassesBinding) {
+				thingy: function() {
 
-			var css =
-				new ClassesBinding({
+					return true;
+				}
+			});
 
-					thingy: function() {
+		var element = document.querySelector("#present");
+		var model = {};
+		css.updateElement(model, element);
 
-						return true;
-					}
-				});
-
-			var element = document.querySelector("#present");
-			var model = {};
-			css.updateElement(model, element);
-
-			assert.strictEqual(element.className, "thingy");
-
-			done();
-		});
+		assert.strictEqual(element.className, "thingy");
 	});
-    </script>
-    <div id="test"></div>
-    <script>
+
 	QUnit.test("Call test handle", function(assert) {
 
-		var done = assert.async();
+		var passedModel;
+		var passedElement;
 
-		load([
-			"callback/CallbackBinder",
-			"callback/binding/ClassesBinding"
-		], function(
-			CallbackBinder,
-			ClassesBinding) {
+		var binding =
+			new ClassesBinding({
 
-			var passedModel;
-			var passedElement;
+				danger: function(element) {
 
-			var binding =
-				new ClassesBinding({
+					passedModel = this;
+					passedElement = element;
 
-					danger: function(element) {
+					return "Hello world.";
+				}
+			});
 
-						passedModel = this;
-						passedElement = element;
+		var model = {};
+		var element = document.querySelector("#test");
+		var result = binding.test(model).classes.danger(element);
 
-						return "Hello world.";
-					}
-				});
-
-			var model = {};
-			var element = document.querySelector("#test");
-			var result = binding.test(model).classes.danger(element);
-
-			assert.strictEqual(result, "Hello world.");
-			assert.strictEqual(passedModel, model);
-			assert.strictEqual(passedElement, element);
-
-			done();
-		});
+		assert.strictEqual(result, "Hello world.");
+		assert.strictEqual(passedModel, model);
+		assert.strictEqual(passedElement, element);
 	});
     </script>
   </body>

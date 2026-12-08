@@ -5,7 +5,6 @@
     <title>Init Binding Tests</title>
     <link rel="stylesheet" href="../../../node_modules/qunit/qunit/qunit.css">
     <script src="../../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../load.js"></script>
   </head>
   <body>
     <style>
@@ -16,118 +15,89 @@
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
     <div id="init"></div>
-    <script>
+    <div id="update"></div>
+    <div id="reset"></div>
+    <div id="test"></div>
+    <script type="module">
+	import InitBinding from "../../../src/callback/binding/InitBinding.js";
+
 	QUnit.test("Model and element passed on init", function(assert) {
 
-		var done = assert.async();
+		var receivedModel;
+		var receivedElement;
 
-		load(["callback/binding/InitBinding"], function(InitBinding) {
+		var init =
+			new InitBinding(function(element) {
 
-			var receivedModel;
-			var receivedElement;
+				receivedModel = this;
+				receivedElement = element;
+			});
 
-			var init =
-				new InitBinding(function(element) {
+		var element = document.querySelector("#init");
+		var model = {};
+		init.setUpElement(model, element);
 
-					receivedModel = this;
-					receivedElement = element;
-				});
-
-			var element = document.querySelector("#init");
-			var model = {};
-			init.setUpElement(model, element);
-
-			assert.strictEqual(receivedElement, element);
-			assert.strictEqual(receivedModel, model);
-
-			done();
-		});
+		assert.strictEqual(receivedElement, element);
+		assert.strictEqual(receivedModel, model);
 	});
-    </script>
-    <div id="update"></div>
-    <script>
+
 	QUnit.test("Model and element not passed on update", function(assert) {
 
-		var done = assert.async();
+		var receivedModel;
+		var receivedElement;
 
-		load(["callback/binding/InitBinding"], function(InitBinding) {
+		var init =
+			new InitBinding(function(element) {
 
-			var receivedModel;
-			var receivedElement;
+				receivedModel = this;
+				receivedElement = element;
+			});
 
-			var init =
-				new InitBinding(function(element) {
+		var element = document.querySelector("#update");
+		var model = {};
+		init.updateElement(model, element);
 
-					receivedModel = this;
-					receivedElement = element;
-				});
-
-			var element = document.querySelector("#update");
-			var model = {};
-			init.updateElement(model, element);
-
-			assert.ok(!receivedElement);
-			assert.ok(!receivedModel);
-
-			done();
-		});
+		assert.ok(!receivedElement);
+		assert.ok(!receivedModel);
 	});
-    </script>
-    <div id="reset"></div>
-    <script>
+
 	QUnit.test("Element not passed on reset", function(assert) {
 
-		var done = assert.async();
+		var receivedElement;
 
-		load(["callback/binding/InitBinding"], function(InitBinding) {
+		var init =
+			new InitBinding(function(element) {
 
-			var receivedElement;
+				receivedElement = element;
+			});
 
-			var init =
-				new InitBinding(function(element) {
+		var element = document.querySelector("#reset");
+		init.resetElement(element);
 
-					receivedElement = element;
-				});
-
-			var element = document.querySelector("#reset");
-			init.resetElement(element);
-
-			assert.ok(!receivedElement);
-
-			done();
-		});
+		assert.ok(!receivedElement);
 	});
-    </script>
-    <div id="test"></div>
-    <script>
+
 	QUnit.test("Call test handle", function(assert) {
 
-		var done = assert.async();
+		var passedModel;
+		var passedElement;
 
-		load(["callback/binding/InitBinding"], function(InitBinding) {
+		var init =
+			new InitBinding(function(element) {
 
-			var passedModel;
-			var passedElement;
+				passedModel = this;
+				passedElement = element;
 
-			var init =
-				new InitBinding(function(element) {
+				return "Hello world..";
+			});
 
-					passedModel = this;
-					passedElement = element;
+		var model = {};
+		var element = document.querySelector("#test");
+		var result = init.test(model).init(element);
 
-					return "Hello world..";
-				});
-
-			var model = {};
-			var element = document.querySelector("#test");
-			var result = init.test(model).init(element);
-
-			assert.strictEqual(result, "Hello world..");
-			assert.strictEqual(passedModel, model);
-			assert.strictEqual(passedElement, element);
-
-			done();
-		});
+		assert.strictEqual(result, "Hello world..");
+		assert.strictEqual(passedModel, model);
+		assert.strictEqual(passedElement, element);
 	});
     </script>
   </body>

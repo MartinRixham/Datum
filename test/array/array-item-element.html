@@ -5,7 +5,6 @@
     <title>Array Item Element Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -16,79 +15,50 @@
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
     <div id="number"></div>
-    <script>
-	QUnit.test("Number ids", function(assert) {
-
-		var done = assert.async();
-
-		load(["array/ArrayItemElement"], function(ArrayElement) {
-
-			var element = document.querySelector("#number");
-			var arrayElement = new ArrayElement(element);
-
-			assert.strictEqual(arrayElement.clone().id, "number_0");
-			assert.strictEqual(arrayElement.clone().id, "number_1");
-
-			done();
-		});
-	});
-    </script>
     <input name="name" id="name" />
-    <script>
-	QUnit.test("Number names", function(assert) {
-
-		var done = assert.async();
-
-		load(["array/ArrayItemElement"], function(ArrayElement) {
-
-			var element = document.querySelector("#name");
-			var arrayElement = new ArrayElement(element);
-
-			assert.strictEqual(arrayElement.clone().name, "name_0");
-			assert.strictEqual(arrayElement.clone().name, "name_1");
-
-			done();
-		});
-	});
-    </script>
       <div id="subnumber" data-bind="subnumber">
         <div>
           <div id="inner-subnumber"></div>
         </div>
       </div>
-    <script>
+    <div id="get"></div>
+    <script type="module">
+	import ArrayElement from "../../src/array/ArrayItemElement.js";
+
+	QUnit.test("Number ids", function(assert) {
+
+		var element = document.querySelector("#number");
+		var arrayElement = new ArrayElement(element);
+
+		assert.strictEqual(arrayElement.clone().id, "number_0");
+		assert.strictEqual(arrayElement.clone().id, "number_1");
+	});
+
+	QUnit.test("Number names", function(assert) {
+
+		var element = document.querySelector("#name");
+		var arrayElement = new ArrayElement(element);
+
+		assert.strictEqual(arrayElement.clone().name, "name_0");
+		assert.strictEqual(arrayElement.clone().name, "name_1");
+	});
+
 	QUnit.test("Number ids on subelements", function(assert) {
 
-		var done = assert.async();
+		var element = document.querySelector("#subnumber");
+		var arrayElement = new ArrayElement(element);
+		var newElement = arrayElement.clone();
+		var one = newElement.querySelector("#inner-subnumber_0");
 
-		load(["array/ArrayItemElement"], function(ArrayElement) {
-
-			var element = document.querySelector("#subnumber");
-			var arrayElement = new ArrayElement(element);
-			var newElement = arrayElement.clone();
-			var one = newElement.querySelector("#inner-subnumber_0");
-
-			assert.ok(one);
-
-			done();
-		});
+		assert.ok(one);
 	});
-    </script>
-    <div id="get"></div>
-    <script>
+
 	QUnit.test("Get element", function(assert) {
 
-		var done = assert.async();
+		var element = document.querySelector("#get");
+		var arrayElement = new ArrayElement(element);
 
-		load(["array/ArrayItemElement"], function(ArrayElement) {
-
-			var element = document.querySelector("#get");
-			var arrayElement = new ArrayElement(element);
-
-			assert.strictEqual(arrayElement.get(), element);
-
-			done();
-		});
+		assert.strictEqual(arrayElement.get(), element);
 	});
     </script>
   </body>

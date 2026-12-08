@@ -5,7 +5,6 @@
     <title>Binding Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -16,137 +15,93 @@
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
     <div id="test-div" data-bind="test"></div>
-    <script>
+    <input type="text" id="test-input" data-bind="input" />
+    <input type="text" id="value-input" data-bind="valueInput" />
+    <script type="module">
+	import Binding from "../../src/callback/Binding.js";
+	import DOMElement from "../../src/element/DOMElement.js";
+	import Datum from "../../src/tracking/Datum.js";
+
 	QUnit.test("Bind text", function(assert) {
 
-		var done = assert.async();
+		var test =
+			new Binding({
 
-		load([
-			"callback/Binding",
-			"element/DOMElement"
-		], function(
-			Binding,
-			DOMElement) {
+				text: function() {
 
-			var test =
-				new Binding({
-
-					text: function() {
-
-						return "Hello world.";
-					}
-				});
-
-			var element = document.querySelector("#test-div");
-
-			test.applyBinding(new DOMElement(element), "test");
-
-			assert.strictEqual(element.innerHTML, "Hello world.");
-
-			done();
-		});
-	});
-    </script>
-    <input type="text" id="test-input" data-bind="input" />
-    <script>
-	QUnit.test("Bind value", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"callback/Binding",
-			"element/DOMElement"
-		], function(
-			Binding,
-			DOMElement) {
-
-			var input =
-				new Binding({
-
-					value: function() {
-
-						return "Hello world.";
-					}
-				});
-
-			var element = document.querySelector("#test-input");
-
-			input.applyBinding(new DOMElement(element), "input");
-
-			assert.strictEqual(element.value, "Hello world.");
-
-			done();
-		});
-	});
-    </script>
-    <input type="text" id="value-input" data-bind="valueInput" />
-    <script>
-	QUnit.test("Update data from input", function(assert) {
-
-		var done = assert.async();
-
-		load([
-			"tracking/Datum",
-			"callback/Binding",
-			"element/DOMElement"
-		], function(
-			Datum,
-			Binding,
-			DOMElement) {
-
-			var datum = new Datum();
-
-			var valueInput =
-				new Binding({
-
-					value: function(value) { datum(value); }
-				});
-
-			var element = document.querySelector("#value-input");
-
-			valueInput.applyBinding(new DOMElement(element), "valueInput");
-
-			element.value = "Hello world.";
-			element.dispatchEvent(new Event("change"));
-
-			assert.strictEqual(datum(), "Hello world.");
-
-			done();
-		});
-	});
-    </script>
-    <script>
-	QUnit.test("Callback called from test handle.", function(assert) {
-
-		var done = assert.async();
-
-		load(["callback/Binding"], function(Binding) {
-
-			var callCount = 0;
-			var model = {};
-			var argument = {};
-
-			var passedModel;
-			var passedArgument;
-
-			model.binding = new Binding({
-
-				text: function(arg) {
-
-					callCount++;
-					passedModel = this;
-					passedArgument = arg;
+					return "Hello world.";
 				}
 			});
 
-			model.binding().text(argument);
+		var element = document.querySelector("#test-div");
 
-			assert.strictEqual(callCount, 1);
-			assert.strictEqual(passedModel, model);
-			assert.strictEqual(passedArgument, argument);
+		test.applyBinding(new DOMElement(element), "test");
 
-			done();
+		assert.strictEqual(element.innerHTML, "Hello world.");
+	});
+
+	QUnit.test("Bind value", function(assert) {
+
+		var input =
+			new Binding({
+
+				value: function() {
+
+					return "Hello world.";
+				}
+			});
+
+		var element = document.querySelector("#test-input");
+
+		input.applyBinding(new DOMElement(element), "input");
+
+		assert.strictEqual(element.value, "Hello world.");
+	});
+
+	QUnit.test("Update data from input", function(assert) {
+
+		var datum = new Datum();
+
+		var valueInput =
+			new Binding({
+
+				value: function(value) { datum(value); }
+			});
+
+		var element = document.querySelector("#value-input");
+
+		valueInput.applyBinding(new DOMElement(element), "valueInput");
+
+		element.value = "Hello world.";
+		element.dispatchEvent(new Event("change"));
+
+		assert.strictEqual(datum(), "Hello world.");
+	});
+
+	QUnit.test("Callback called from test handle.", function(assert) {
+
+		var callCount = 0;
+		var model = {};
+		var argument = {};
+
+		var passedModel;
+		var passedArgument;
+
+		model.binding = new Binding({
+
+			text: function(arg) {
+
+				callCount++;
+				passedModel = this;
+				passedArgument = arg;
+			}
 		});
+
+		model.binding().text(argument);
+
+		assert.strictEqual(callCount, 1);
+		assert.strictEqual(passedModel, model);
+		assert.strictEqual(passedArgument, argument);
 	});
     </script>
   </body>

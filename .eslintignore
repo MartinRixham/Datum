@@ -1,2 +1,0 @@
-# Uses dynamic import(), which this version of eslint cannot parse.
-test/load.js

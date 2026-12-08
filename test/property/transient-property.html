@@ -5,7 +5,6 @@
     <title>Transient Property Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -15,7 +14,12 @@
     </style>
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
-    <script>
+    <div id="key" data-bind="key"></div>
+    <script type="module">
+	import TransientProperty from "../../src/property/TransientProperty.js";
+	import DOMElement from "../../src/element/DOMElement.js";
+	import Text from "../../src/callback/Text.js";
+
 	function FakePropertyType() {
 
 		this.viewModelBindingWasApplied = false;
@@ -46,159 +50,78 @@
 			};
 		};
 	}
-    </script>
-    <script>
+
 	QUnit.test("A string is not a view model", function(assert) {
 
-		var done = assert.async();
+		var propertyType = new FakePropertyType();
+		var property = new TransientProperty("thingy", propertyType);
+		var element = new DOMElement(document.body);
 
-		load([
-			"property/TransientProperty",
-			"element/DOMElement"
-		], function(
-			TransientProperty,
-			DOMElement) {
+		property.applyBinding(element, "key", { key: "thingy" });
 
-			var propertyType = new FakePropertyType();
-			var property = new TransientProperty("thingy", propertyType);
-			var element = new DOMElement(document.body);
-
-			property.applyBinding(element, "key", { key: "thingy" });
-
-			assert.ok(!propertyType.viewModelBindingWasApplied);
-			assert.ok(!propertyType.arrayBindingWasApplied);
-
-			done();
-		});
+		assert.ok(!propertyType.viewModelBindingWasApplied);
+		assert.ok(!propertyType.arrayBindingWasApplied);
 	});
-    </script>
-    <script>
+
 	QUnit.test("An empty object is a view model", function(assert) {
 
-		var done = assert.async();
+		var propertyType = new FakePropertyType();
+		var property = new TransientProperty({}, propertyType);
+		var element = new DOMElement(document.body);
 
-		load([
-			"property/TransientProperty",
-			"element/DOMElement"
-		], function(
-			TransientProperty,
-			DOMElement) {
+		property.applyBinding(element, "key", { key: {} });
 
-			var propertyType = new FakePropertyType();
-			var property = new TransientProperty({}, propertyType);
-			var element = new DOMElement(document.body);
-
-			property.applyBinding(element, "key", { key: {} });
-
-			assert.ok(propertyType.viewModelBindingWasApplied);
-			assert.ok(!propertyType.arrayBindingWasApplied);
-
-			done();
-		});
+		assert.ok(propertyType.viewModelBindingWasApplied);
+		assert.ok(!propertyType.arrayBindingWasApplied);
 	});
-    </script>
-    <div id="key" data-bind="key"></div>
-    <script>
+
 	QUnit.test("A binding is not a view model", function(assert) {
 
-		var done = assert.async();
+		var propertyType = new FakePropertyType();
+		var text = new Text(function() { return ""; });
+		var property = new TransientProperty(text, propertyType);
+		var element = new DOMElement(document.querySelector("#key"));
 
-		load([
-			"callback/Text",
-			"property/TransientProperty",
-			"element/DOMElement"
-		], function(
-			Text,
-			TransientProperty,
-			DOMElement) {
+		property.applyBinding(element, "key", { key: text });
 
-			var propertyType = new FakePropertyType();
-			var text = new Text(function() { return ""; });
-			var property = new TransientProperty(text, propertyType);
-			var element = new DOMElement(document.querySelector("#key"));
-
-			property.applyBinding(element, "key", { key: text });
-
-			assert.ok(!propertyType.viewModelBindingWasApplied);
-			assert.ok(!propertyType.arrayBindingWasApplied);
-
-			done();
-		});
+		assert.ok(!propertyType.viewModelBindingWasApplied);
+		assert.ok(!propertyType.arrayBindingWasApplied);
 	});
-    </script>
-    <script>
+
 	QUnit.test("A function is not anything", function(assert) {
 
-		var done = assert.async();
+		var propertyType = new FakePropertyType();
+		var property = new TransientProperty(function() {}, propertyType);
+		var element = new DOMElement(document.body);
 
-		load([
-			"property/TransientProperty",
-			"element/DOMElement"
-		], function(
-			TransientProperty,
-			DOMElement) {
+		property.applyBinding(element, "key", { key: function() {} });
 
-			var propertyType = new FakePropertyType();
-			var property = new TransientProperty(function() {}, propertyType);
-			var element = new DOMElement(document.body);
-
-			property.applyBinding(element, "key", { key: function() {} });
-
-			assert.ok(!propertyType.viewModelBindingWasApplied);
-			assert.ok(!propertyType.arrayBindingWasApplied);
-
-			done();
-		});
+		assert.ok(!propertyType.viewModelBindingWasApplied);
+		assert.ok(!propertyType.arrayBindingWasApplied);
 	});
-    </script>
-    <script>
+
 	QUnit.test("null is not a view model", function(assert) {
 
-		var done = assert.async();
+		var propertyType = new FakePropertyType();
+		var property = new TransientProperty(null, propertyType);
+		var element = new DOMElement(document.body);
 
-		load([
-			"property/TransientProperty",
-			"element/DOMElement"
-		], function(
-			TransientProperty,
-			DOMElement) {
+		property.applyBinding(element, "key", { key: null });
 
-			var propertyType = new FakePropertyType();
-			var property = new TransientProperty(null, propertyType);
-			var element = new DOMElement(document.body);
-
-			property.applyBinding(element, "key", { key: null });
-
-			assert.ok(!propertyType.viewModelBindingWasApplied);
-			assert.ok(!propertyType.arrayBindingWasApplied);
-
-			done();
-		});
+		assert.ok(!propertyType.viewModelBindingWasApplied);
+		assert.ok(!propertyType.arrayBindingWasApplied);
 	});
-    </script>
-    <script>
+
 	QUnit.test("An array is not a view model", function(assert) {
 
-		var done = assert.async();
+		var propertyType = new FakePropertyType();
+		var property = new TransientProperty([], propertyType);
+		var element = new DOMElement(document.body);
 
-		load([
-			"property/TransientProperty",
-			"element/DOMElement"
-		], function(
-			TransientProperty,
-			DOMElement) {
+		property.applyBinding(element, "key", { key: [] });
 
-			var propertyType = new FakePropertyType();
-			var property = new TransientProperty([], propertyType);
-			var element = new DOMElement(document.body);
-
-			property.applyBinding(element, "key", { key: [] });
-
-			assert.ok(!propertyType.viewModelBindingWasApplied);
-			assert.ok(propertyType.arrayBindingWasApplied);
-
-			done();
-		});
+		assert.ok(!propertyType.viewModelBindingWasApplied);
+		assert.ok(propertyType.arrayBindingWasApplied);
 	});
     </script>
   </body>

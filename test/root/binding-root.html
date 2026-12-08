@@ -5,7 +5,6 @@
     <title>Binding Root Tests</title>
     <link rel="stylesheet" href="../../node_modules/qunit/qunit/qunit.css">
     <script src="../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../load.js"></script>
   </head>
   <body>
     <style>
@@ -16,252 +15,174 @@
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
     <div id="test-div" data-bind="test"></div>
-    <script>
+    <input type="text" id="test-input" data-bind="input" />
+    <script type="module">
+	import Binding from "../../src/callback/Binding.js";
+	import BindingRoot from "../../src/root/BindingRoot.js";
+
 	QUnit.test("Bind text", function(assert) {
 
-		var done = assert.async();
+		function TextObject() {
 
-		load([
-			"callback/Binding",
-			"root/BindingRoot"
-		], function(
-			Binding,
-			BindingRoot) {
+			this.test = new Binding({
 
-			function TextObject() {
+				text: function() {
 
-				this.test = new Binding({
+					return "Hello world.";
+				}
+			});
+		}
 
-					text: function() {
+		var root = new BindingRoot(new TextObject());
 
-						return "Hello world.";
-					}
-				});
-			}
+		assert.strictEqual(document.querySelector("#test-div").innerHTML, "Hello world.");
 
-			var root = new BindingRoot(new TextObject());
-
-			assert.strictEqual(document.querySelector("#test-div").innerHTML, "Hello world.");
-
-			root.disconnect();
-
-			done();
-		});
+		root.disconnect();
 	});
-    </script>
-    <input type="text" id="test-input" data-bind="input" />
-    <script>
+
 	QUnit.test("Bind value", function(assert) {
 
-		var done = assert.async();
+		function InputObject() {
 
-		load([
-			"callback/Binding",
-			"root/BindingRoot"
-		], function(
-			Binding,
-			BindingRoot) {
+			this.input = new Binding({
 
-			function InputObject() {
+				value: function() {
 
-				this.input = new Binding({
+					return "Hello world.";
+				}
+			});
+		}
 
-					value: function() {
+		var root = new BindingRoot(new InputObject());
 
-						return "Hello world.";
-					}
-				});
-			}
+		assert.strictEqual(document.querySelector("#test-input").value, "Hello world.");
 
-			var root = new BindingRoot(new InputObject());
-
-			assert.strictEqual(document.querySelector("#test-input").value, "Hello world.");
-
-			root.disconnect();
-
-			done();
-		});
+		root.disconnect();
 	});
-    </script>
-    <script>
+
 	QUnit.test("Constructor can only be called once", function(assert) {
 
-		var done = assert.async();
+		var exception = null;
 
-		load(["root/BindingRoot"], function(BindingRoot) {
+		var root;
 
-			var exception = null;
+		try {
 
-			var root;
+			root = new BindingRoot({});
+			new BindingRoot({});
+		}
+		catch (e) {
 
-			try {
+			exception = e;
+		}
 
-				root = new BindingRoot({});
-				new BindingRoot({});
-			}
-			catch (e) {
+		assert.strictEqual(
+			exception.message,
+			"The binding root is unique and " +
+			"cannot be instantiated multiple times.");
 
-				exception = e;
-			}
-
-			assert.strictEqual(
-				exception.message,
-				"The binding root is unique and " +
-				"cannot be instantiated multiple times.");
-
-			root.disconnect();
-
-			done();
-		});
+		root.disconnect();
 	});
-    </script>
-    <script>
+
 	QUnit.test("Constructor can be recalled after disconnect", function(assert) {
 
-		var done = assert.async();
+		var root = new BindingRoot({});
 
-		load(["root/BindingRoot"], function(BindingRoot) {
+		root.disconnect();
+		root = new BindingRoot({});
+		root.disconnect();
 
-			var root = new BindingRoot({});
-
-			root.disconnect();
-			root = new BindingRoot({});
-			root.disconnect();
-
-			assert.expect(0);
-
-			done();
-		});
+		assert.expect(0);
 	});
-    </script>
-    <script>
+
 	QUnit.test("Binding root cannot be an array", function(assert) {
 
-		var done = assert.async();
+		var exception = null;
 
-		load(["root/BindingRoot"], function(BindingRoot) {
+		try {
 
-			var exception = null;
+			new BindingRoot([]);
+		}
+		catch (e) {
 
-			try {
+			exception = e;
+		}
 
-				new BindingRoot([]);
-			}
-			catch (e) {
-
-				exception = e;
-			}
-
-			assert.strictEqual(
-				exception.message,
-				"The binding root cannot be an array.");
-
-			done();
-		});
+		assert.strictEqual(
+			exception.message,
+			"The binding root cannot be an array.");
 	});
-    </script>
-    <script>
+
 	QUnit.test("Binding root cannot be a string", function(assert) {
 
-		var done = assert.async();
+		var exception = null;
 
-		load(["root/BindingRoot"], function(BindingRoot) {
+		try {
 
-			var exception = null;
+			new BindingRoot("Hello world.");
+		}
+		catch (e) {
 
-			try {
+			exception = e;
+		}
 
-				new BindingRoot("Hello world.");
-			}
-			catch (e) {
-
-				exception = e;
-			}
-
-			assert.strictEqual(
-				exception.message,
-				"The binding root must be an object.");
-
-			done();
-		});
+		assert.strictEqual(
+			exception.message,
+			"The binding root must be an object.");
 	});
-    </script>
-    <script>
+
 	QUnit.test("Binding root cannot be a number", function(assert) {
 
-		var done = assert.async();
+		var exception = null;
 
-		load(["root/BindingRoot"], function(BindingRoot) {
+		try {
 
-			var exception = null;
+			new BindingRoot(42);
+		}
+		catch (e) {
 
-			try {
+			exception = e;
+		}
 
-				new BindingRoot(42);
-			}
-			catch (e) {
-
-				exception = e;
-			}
-
-			assert.strictEqual(
-				exception.message,
-				"The binding root must be an object.");
-
-			done();
-		});
+		assert.strictEqual(
+			exception.message,
+			"The binding root must be an object.");
 	});
-    </script>
-    <script>
+
 	QUnit.test("Binding root cannot be a boolean", function(assert) {
 
-		var done = assert.async();
+		var exception = null;
 
-		load(["root/BindingRoot"], function(BindingRoot) {
+		try {
 
-			var exception = null;
+			new BindingRoot(true);
+		}
+		catch (e) {
 
-			try {
+			exception = e;
+		}
 
-				new BindingRoot(true);
-			}
-			catch (e) {
-
-				exception = e;
-			}
-
-			assert.strictEqual(
-				exception.message,
-				"The binding root must be an object.");
-
-			done();
-		});
+		assert.strictEqual(
+			exception.message,
+			"The binding root must be an object.");
 	});
-    </script>
-    <script>
+
 	QUnit.test("Binding root cannot be a function", function(assert) {
 
-		var done = assert.async();
+		var exception = null;
 
-		load(["root/BindingRoot"], function(BindingRoot) {
+		try {
 
-			var exception = null;
+			new BindingRoot(function() {});
+		}
+		catch (e) {
 
-			try {
+			exception = e;
+		}
 
-				new BindingRoot(function() {});
-			}
-			catch (e) {
-
-				exception = e;
-			}
-
-			assert.strictEqual(
-				exception.message,
-				"The binding root must be an object.");
-
-			done();
-		});
+		assert.strictEqual(
+			exception.message,
+			"The binding root must be an object.");
 	});
     </script>
   </body>

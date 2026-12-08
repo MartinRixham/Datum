@@ -5,7 +5,6 @@
     <title>Value Binding Tests</title>
     <link rel="stylesheet" href="../../../node_modules/qunit/qunit/qunit.css">
     <script src="../../../node_modules/qunit/qunit/qunit.js"></script>
-    <script src="../../load.js"></script>
   </head>
   <body>
     <style>
@@ -16,145 +15,108 @@
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
     <input id="init" value="Hello world." />
-    <script>
+    <input id="update" />
+    <input id="reset" value="Hello world." />
+    <div id="callback"></div>
+    <div id="test"></div>
+    <script type="module">
+	import ValueBinding from "../../../src/callback/binding/ValueBinding.js";
+
 	QUnit.test("Init value", function(assert) {
 
-		var done = assert.async();
+		var receivedValue;
 
-		load(["callback/binding/ValueBinding"], function(ValueBinding) {
+		var value =
+			new ValueBinding(function(value) {
 
-			var receivedValue;
+				receivedValue = value;
+			});
 
-			var value =
-				new ValueBinding(function(value) {
+		var element = document.querySelector("#init");
+		value.setUpElement(null, element);
+		element.dispatchEvent(new Event("change"));
 
-					receivedValue = value;
-				});
-
-			var element = document.querySelector("#init");
-			value.setUpElement(null, element);
-			element.dispatchEvent(new Event("change"));
-
-			assert.strictEqual(receivedValue, "Hello world.");
-
-			done();
-		});
+		assert.strictEqual(receivedValue, "Hello world.");
 	});
-    </script>
-    <input id="update" />
-    <script>
+
 	QUnit.test("Update value", function(assert) {
 
-		var done = assert.async();
+		var value =
+			new ValueBinding(function() {
 
-		load(["callback/binding/ValueBinding"], function(ValueBinding) {
+				return "Hello world.";
+			});
 
-			var value =
-				new ValueBinding(function() {
+		var element = document.querySelector("#update");
+		value.updateElement(null, element);
 
-					return "Hello world.";
-				});
-
-			var element = document.querySelector("#update");
-			value.updateElement(null, element);
-
-			assert.strictEqual(document.querySelector("#update").value, "Hello world.");
-
-			done();
-		});
+		assert.strictEqual(document.querySelector("#update").value, "Hello world.");
 	});
-    </script>
-    <input id="reset" value="Hello world." />
-    <script>
+
 	QUnit.test("Reset value", function(assert) {
 
-		var done = assert.async();
+		var receivedValue;
 
-		load(["callback/binding/ValueBinding"], function(ValueBinding) {
+		var value =
+			new ValueBinding(function(value) {
 
-			var receivedValue;
+				receivedValue = value;
+			});
 
-			var value =
-				new ValueBinding(function(value) {
+		var element = document.querySelector("#reset");
+		value.setUpElement(null, element);
+		value.resetElement(element);
+		element.dispatchEvent(new Event("change"));
 
-					receivedValue = value;
-				});
-
-			var element = document.querySelector("#reset");
-			value.setUpElement(null, element);
-			value.resetElement(element);
-			element.dispatchEvent(new Event("change"));
-
-			assert.strictEqual(document.querySelector("#reset").value, "");
-			assert.ok(!receivedValue);
-
-			done();
-		});
+		assert.strictEqual(document.querySelector("#reset").value, "");
+		assert.ok(!receivedValue);
 	});
-    </script>
-    <div id="callback"></div>
-    <script>
+
 	QUnit.test("Model and element passed on update", function(assert) {
 
-		var done = assert.async();
+		var receivedModel;
+		var receivedElement;
 
-		load(["callback/binding/ValueBinding"], function(ValueBinding) {
+		var value =
+			new ValueBinding(function(value, element) {
 
-			var receivedModel;
-			var receivedElement;
+				receivedModel = this;
+				receivedElement = element;
+			});
 
-			var value =
-				new ValueBinding(function(value, element) {
+		var element = document.querySelector("#callback");
+		var model = {};
+		value.updateElement(model, element);
 
-					receivedModel = this;
-					receivedElement = element;
-				});
-
-			var element = document.querySelector("#callback");
-			var model = {};
-			value.updateElement(model, element);
-
-			assert.strictEqual(receivedElement, element);
-			assert.strictEqual(receivedModel, model);
-
-			done();
-		});
+		assert.strictEqual(receivedElement, element);
+		assert.strictEqual(receivedModel, model);
 	});
-    </script>
-    <div id="test"></div>
-    <script>
+
 	QUnit.test("Call test handle", function(assert) {
 
-		var done = assert.async();
+		var passedModel;
+		var passedValue;
+		var passedElement;
 
-		load(["callback/binding/ValueBinding"], function(ValueBinding) {
+		var binding =
+			new ValueBinding(function(value, element) {
 
-			var passedModel;
-			var passedValue;
-			var passedElement;
+				passedModel = this;
+				passedValue = value;
+				passedElement = element;
 
-			var binding =
-				new ValueBinding(function(value, element) {
+				return "Hello world..";
+			});
 
-					passedModel = this;
-					passedValue = value;
-					passedElement = element;
+		var model = {};
+		var value = "thingy";
+		var element = document.querySelector("#test");
+		var result = binding.test(model).value(value, element);
 
-					return "Hello world..";
-				});
-
-			var model = {};
-			var value = "thingy";
-			var element = document.querySelector("#test");
-			var result = binding.test(model).value(value, element);
-
-			assert.strictEqual(result, "Hello world..");
-			assert.strictEqual(passedModel, model);
-			assert.strictEqual(passedValue, value);
-			assert.strictEqual(passedElement, element);
-
-			done();
-		});
+		assert.strictEqual(result, "Hello world..");
+		assert.strictEqual(passedModel, model);
+		assert.strictEqual(passedValue, value);
+		assert.strictEqual(passedElement, element);
 	});
     </script>
   </body>
