@@ -1,10 +1,35 @@
 // Runs every QUnit test page under test/ in headless Chrome, served over HTTP
 // exactly as they are when opened in a browser with npm run test:browser.
 // Set PUPPETEER_EXECUTABLE_PATH to use a locally installed browser.
+var fs = require("fs");
+var path = require("path");
+var httpServer = require("http-server");
 var puppeteer = require("puppeteer");
-var serve = require("./serve.js");
+
+var root = path.resolve(__dirname, "..");
+var testRoot = path.join(root, "test");
 
 var timeout = 30000;
+
+function testPages() {
+
+	return fs.readdirSync(testRoot, { recursive: true })
+		.filter(function(file) { return file.endsWith(".html"); })
+		.map(function(file) { return file.split(path.sep).join("/"); })
+		.sort();
+}
+
+// Resolves with the server once it is listening on a free port.
+function serve() {
+
+	return new Promise(function(resolve, reject) {
+
+		var server = httpServer.createServer({ root: root, cache: -1 }).server;
+
+		server.on("error", reject);
+		server.listen(0, "127.0.0.1", function() { resolve(server); });
+	});
+}
 
 // Hook QUnit as soon as the page defines it, before any tests start.
 function bridge() {
@@ -92,7 +117,7 @@ async function runPage(browser, pageUrl) {
 
 async function main() {
 
-	var server = await serve.serve(0);
+	var server = await serve();
 	var base = "http://localhost:" + server.address().port + "/test/";
 	var browser = await puppeteer.launch();
 	var total = 0;
@@ -100,7 +125,7 @@ async function main() {
 
 	try {
 
-		var pages = serve.testPages();
+		var pages = testPages();
 
 		for (var i = 0; i < pages.length; i++) {
 

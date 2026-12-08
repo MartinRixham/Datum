@@ -15,7 +15,7 @@
     "docs": "marked --input README.md --output docs/readme.html",
     "build": "npm run lint && npm run bundle && npm run docs",
     "test": "node scripts/test.js",
-    "test:browser": "node scripts/serve.js"
+    "test:browser": "http-server -c-1 -o /"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -23,6 +23,7 @@
     "eslint": "10.16.0",
     "eslint-plugin-html": "8.2.1",
     "globals": "17.15.0",
+    "http-server": "14.1.1",
     "marked": "18.4.1",
     "puppeteer": "25.19.0",
     "qunit": "2.26.0"
