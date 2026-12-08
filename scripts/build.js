@@ -49,7 +49,7 @@ var umdFooter = [
 var common = {
 	entryPoints: [entryPoint],
 	bundle: true,
-	target: "es5",
+	target: "es2015",
 	logLevel: "warning"
 };
 
@@ -70,7 +70,6 @@ function esm(outfile, minify) {
 	return esbuild.build(Object.assign({}, common, {
 		outfile: path.join(target, outfile),
 		format: "esm",
-		target: "es2015",
 		minify: minify
 	}));
 }

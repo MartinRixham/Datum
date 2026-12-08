@@ -1,27 +1,35 @@
 import TransientProperty from "../../property/TransientProperty.js";
 
-function Push(model, elements, properties, propertyType) {
+class Push {
 
-	this.model = model;
+	constructor(model, elements, properties, propertyType) {
 
-	this.originalPush = model.push;
+		this.model = model;
 
-	var self = this;
+		this.originalPush = model.push;
 
-	model.push = function() {
+		var self = this;
 
-		self.originalPush.apply(this, arguments);
+		model.push = function() {
 
-		for (var i = 0; i < arguments.length; i++) {
+			self.originalPush.apply(this, arguments);
 
-			var property = new TransientProperty(arguments[i], propertyType);
+			for (var i = 0; i < arguments.length; i++) {
 
-			push(model, properties, elements, property);
-		}
+				var property = new TransientProperty(arguments[i], propertyType);
 
-		model.subscribableLength = model.length;
-		model.indexOf();
-	};
+				push(model, properties, elements, property);
+			}
+
+			model.subscribableLength = model.length;
+			model.indexOf();
+		};
+	}
+
+	unbind() {
+
+		this.model.push = this.originalPush;
+	}
 }
 
 function push(model, properties, elements, property) {
@@ -36,10 +44,5 @@ function push(model, properties, elements, property) {
 		property.applyBinding(child, model);
 	}
 }
-
-Push.prototype.unbind = function() {
-
-	this.model.push = this.originalPush;
-};
 
 export default Push;

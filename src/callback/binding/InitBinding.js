@@ -1,23 +1,26 @@
-function InitBinding(init) {
+class InitBinding {
 
-	this.init = init;
+	constructor(init) {
+
+		this.init = init;
+	}
+
+	setUpElement(model, element) {
+
+		this.init.call(model, element);
+	}
+
+	updateElement() {}
+
+	resetElement() {}
+
+	test(parentModel) {
+
+		return {
+
+			init: this.init.bind(parentModel)
+		};
+	}
 }
-
-InitBinding.prototype.setUpElement = function(model, element) {
-
-	this.init.call(model, element);
-};
-
-InitBinding.prototype.updateElement = function() {};
-
-InitBinding.prototype.resetElement = function() {};
-
-InitBinding.prototype.test = function(parentModel) {
-
-	return {
-
-		init: this.init.bind(parentModel)
-	};
-};
 
 export default InitBinding;

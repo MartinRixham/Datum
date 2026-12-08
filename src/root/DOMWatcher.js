@@ -1,46 +1,44 @@
-function DOMWatcher(scope) {
+class DOMWatcher {
 
-	var self = this;
+	constructor(scope) {
 
-	this.observer = new MutationObserver(function() {
+		this.observer = new MutationObserver((mutations) => this.#callback(mutations));
 
-		return callback.apply(self, arguments);
-	});
+		this.observer.observe(scope, { childList: true, subtree: true });
+	}
 
-	this.observer.observe(scope, { childList: true, subtree: true });
-}
+	#callback(mutations) {
 
-function callback(mutations) {
+		for (var i = 0; i < mutations.length; i++) {
 
-	for (var i = 0; i < mutations.length; i++) {
+			var mutation = mutations[i];
+			var notTextMutation = mutation.target.children.length;
 
-		var mutation = mutations[i];
-		var notTextMutation = mutation.target.children.length;
+			if (notTextMutation) {
 
-		if (notTextMutation) {
+				var element = mutation.target;
 
-			var element = mutation.target;
-
-			this.rebindElement(element);
+				this.#rebindElement(element);
+			}
 		}
 	}
+
+	#rebindElement(element) {
+
+		if (element && element.__DATUM__REBIND) {
+
+			element.__DATUM__REBIND();
+		}
+		else if (element) {
+
+			this.#rebindElement(element.parentElement);
+		}
+	}
+
+	disconnect() {
+
+		this.observer.disconnect();
+	}
 }
-
-DOMWatcher.prototype.rebindElement = function(element) {
-
-	if (element && element.__DATUM__REBIND) {
-
-		element.__DATUM__REBIND();
-	}
-	else if (element) {
-
-		this.rebindElement(element.parentElement);
-	}
-};
-
-DOMWatcher.prototype.disconnect = function() {
-
-	this.observer.disconnect();
-};
 
 export default DOMWatcher;

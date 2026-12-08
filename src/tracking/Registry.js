@@ -1,7 +1,32 @@
 var registry = [];
 var registering = false;
 
-function Registry() {}
+class Registry {
+
+	registerUpdaterAssigner(assigner) {
+
+		if (registering) {
+
+			registry.push(assigner);
+		}
+	}
+
+	requestRegistrations() {
+
+		registry = [];
+		registering = true;
+	}
+
+	assignUpdater(dependant) {
+
+		for (var i = 0; i < registry.length; i++) {
+
+			registry[i](dependant);
+		}
+
+		registering = false;
+	}
+}
 
 // The registry, the registering flag
 // and the following three methods
@@ -21,28 +46,5 @@ function Registry() {}
 // assigned the updater changes the datum will call the
 // updater which will update the elements which are bound
 // to the binding.
-Registry.prototype.registerUpdaterAssigner = function(assigner) {
-
-	if (registering) {
-
-		registry.push(assigner);
-	}
-};
-
-Registry.prototype.requestRegistrations = function() {
-
-	registry = [];
-	registering = true;
-};
-
-Registry.prototype.assignUpdater = function(dependant) {
-
-	for (var i = 0; i < registry.length; i++) {
-
-		registry[i](dependant);
-	}
-
-	registering = false;
-};
 
 export default Registry;

@@ -1,19 +1,27 @@
-function Shift(model, elements, properties) {
+class Shift {
 
-	this.model = model;
+	constructor(model, elements, properties) {
 
-	this.originalShift = model.shift;
+		this.model = model;
 
-	var self = this;
+		this.originalShift = model.shift;
 
-	model.shift = function() {
+		var self = this;
 
-		var shifted = self.originalShift.apply(this, arguments);
+		model.shift = function() {
 
-		shift(model, elements, properties);
+			var shifted = self.originalShift.apply(this, arguments);
 
-		return shifted;
-	};
+			shift(model, elements, properties);
+
+			return shifted;
+		};
+	}
+
+	unbind() {
+
+		this.model.shift = this.originalShift;
+	}
 }
 
 function shift(model, elements, properties) {
@@ -33,10 +41,5 @@ function shift(model, elements, properties) {
 	model.subscribableLength = model.length;
 	model.indexOf();
 }
-
-Shift.prototype.unbind = function() {
-
-	this.model.shift = this.originalShift;
-};
 
 export default Shift;

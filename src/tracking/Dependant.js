@@ -1,30 +1,33 @@
-function Dependant(callback, binding, element) {
+class Dependant {
 
-	this.callback = callback;
+	constructor(callback, binding, element) {
 
-	this.binding = binding;
+		this.callback = callback;
 
-	this.element = element;
+		this.binding = binding;
+
+		this.element = element;
+	}
+
+	call(value) {
+
+		this.callback(value);
+	}
+
+	removedFromDocument() {
+
+		return this.element.removedFromDocument();
+	}
+
+	equals(other) {
+
+		return other.hasEqual(this.binding, this.element);
+	}
+
+	hasEqual(otherBinding, otherElement) {
+
+		return this.binding === otherBinding && this.element.equals(otherElement);
+	}
 }
-
-Dependant.prototype.call = function(value) {
-
-	this.callback(value);
-};
-
-Dependant.prototype.removedFromDocument = function() {
-
-	return this.element.removedFromDocument();
-};
-
-Dependant.prototype.equals = function(other) {
-
-	return other.hasEqual(this.binding, this.element);
-};
-
-Dependant.prototype.hasEqual = function(otherBinding, otherElement) {
-
-	return this.binding === otherBinding && this.element.equals(otherElement);
-};
 
 export default Dependant;

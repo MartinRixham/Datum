@@ -1,19 +1,27 @@
-function Reverse(model, elements, properties) {
+class Reverse {
 
-	this.model = model;
+	constructor(model, elements, properties) {
 
-	this.originalReverse = model.reverse;
+		this.model = model;
 
-	var self = this;
+		this.originalReverse = model.reverse;
 
-	model.reverse = function() {
+		var self = this;
 
-		self.originalReverse.apply(this, arguments);
+		model.reverse = function() {
 
-		reverse(elements, properties);
+			self.originalReverse.apply(this, arguments);
 
-		model.indexOf();
-	};
+			reverse(elements, properties);
+
+			model.indexOf();
+		};
+	}
+
+	unbind() {
+
+		this.model.reverse = this.originalReverse;
+	}
 }
 
 function reverse(elements, properties) {
@@ -28,10 +36,5 @@ function reverse(elements, properties) {
 
 	properties.reverse();
 }
-
-Reverse.prototype.unbind = function() {
-
-	this.model.reverse = this.originalReverse;
-};
 
 export default Reverse;

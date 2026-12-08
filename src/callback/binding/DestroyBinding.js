@@ -1,26 +1,29 @@
-function DestroyBinding(destroy) {
+class DestroyBinding {
 
-	this.destroy = destroy;
+	constructor(destroy) {
+
+		this.destroy = destroy;
+	}
+
+	setUpElement(model) {
+
+		this.parentModel = model;
+	}
+
+	updateElement() {}
+
+	resetElement(element) {
+
+		this.destroy.call(this.parentModel, element);
+	}
+
+	test(parentModel) {
+
+		return {
+
+			destroy: this.destroy.bind(parentModel)
+		};
+	}
 }
-
-DestroyBinding.prototype.setUpElement = function(model) {
-
-	this.parentModel = model;
-};
-
-DestroyBinding.prototype.updateElement = function() {};
-
-DestroyBinding.prototype.resetElement = function(element) {
-
-	this.destroy.call(this.parentModel, element);
-};
-
-DestroyBinding.prototype.test = function(parentModel) {
-
-	return {
-
-		destroy: this.destroy.bind(parentModel)
-	};
-};
 
 export default DestroyBinding;

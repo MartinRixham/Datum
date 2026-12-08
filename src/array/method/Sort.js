@@ -1,22 +1,30 @@
-function Sort(model, elements, properties) {
+class Sort {
 
-	this.model = model;
+	constructor(model, elements, properties) {
 
-	this.originalSort = model.sort;
+		this.model = model;
 
-	model.sort = function(comparison) {
+		this.originalSort = model.sort;
 
-		if (comparison) {
+		model.sort = function(comparison) {
 
-			sort(model, elements, properties, comparison);
-		}
-		else {
+			if (comparison) {
 
-			sort(model, elements, properties, defaultComparison);
-		}
+				sort(model, elements, properties, comparison);
+			}
+			else {
 
-		model.indexOf();
-	};
+				sort(model, elements, properties, defaultComparison);
+			}
+
+			model.indexOf();
+		};
+	}
+
+	unbind() {
+
+		this.model.sort = this.originalSort;
+	}
 }
 
 function defaultComparison(a, b) {
@@ -101,10 +109,5 @@ function replaceSortedObjects(model, elements, properties, modelChildrenProperti
 		}
 	}
 }
-
-Sort.prototype.unbind = function() {
-
-	this.model.sort = this.originalSort;
-};
 
 export default Sort;

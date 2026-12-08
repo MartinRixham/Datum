@@ -1,27 +1,35 @@
 import TransientProperty from "../../property/TransientProperty.js";
 
-function Unshift(model, elements, properties, propertyType) {
+class Unshift {
 
-	this.model = model;
+	constructor(model, elements, properties, propertyType) {
 
-	this.originalUnshift = model.unshift;
+		this.model = model;
 
-	var self = this;
+		this.originalUnshift = model.unshift;
 
-	model.unshift = function() {
+		var self = this;
 
-		self.originalUnshift.apply(this, arguments);
+		model.unshift = function() {
 
-		for (var i = arguments.length - 1; i >= 0; i--) {
+			self.originalUnshift.apply(this, arguments);
 
-			var property = new TransientProperty(arguments[i], propertyType);
+			for (var i = arguments.length - 1; i >= 0; i--) {
 
-			unshift(model, elements, properties, property);
-		}
+				var property = new TransientProperty(arguments[i], propertyType);
 
-		model.subscribableLength = model.length;
-		model.indexOf();
-	};
+				unshift(model, elements, properties, property);
+			}
+
+			model.subscribableLength = model.length;
+			model.indexOf();
+		};
+	}
+
+	unbind() {
+
+		this.model.unshift = this.originalUnshift;
+	}
 }
 
 function unshift(model, elements, properties, property) {
@@ -36,10 +44,5 @@ function unshift(model, elements, properties, property) {
 		property.applyBinding(child, model);
 	}
 }
-
-Unshift.prototype.unbind = function() {
-
-	this.model.unshift = this.originalUnshift;
-};
 
 export default Unshift;

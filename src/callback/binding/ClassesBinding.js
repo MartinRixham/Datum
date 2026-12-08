@@ -1,65 +1,68 @@
-function ClassesBinding(callbacks) {
+class ClassesBinding {
 
-	this.callbacks = callbacks;
-}
+	constructor(callbacks) {
 
-ClassesBinding.prototype.setUpElement = function() {};
+		this.callbacks = callbacks;
+	}
 
-ClassesBinding.prototype.updateElement = function(parentModel, element) {
+	setUpElement() {}
 
-	var classes = this.splitClasses(element);
+	updateElement(parentModel, element) {
 
-	for (var key in this.callbacks) {
+		var classes = this.#splitClasses(element);
 
-		var index = classes.indexOf(key);
+		for (var key in this.callbacks) {
 
-		if (this.callbacks[key].call(parentModel, element)) {
+			var index = classes.indexOf(key);
 
-			if (index < 0) {
+			if (this.callbacks[key].call(parentModel, element)) {
 
-				classes.push(key);
+				if (index < 0) {
+
+					classes.push(key);
+				}
+			}
+			else if (index + 1) {
+
+				classes.splice(index, 1);
 			}
 		}
-		else if (index + 1) {
 
-			classes.splice(index, 1);
+		element.className = classes.join(" ");
+	}
+
+	#splitClasses(element) {
+
+		var classes;
+
+		if (element.className) {
+
+			classes = element.className.split(" ");
 		}
+		else {
+
+			classes = [];
+		}
+
+		return classes;
 	}
 
-	element.className = classes.join(" ");
-};
+	resetElement() {}
 
-ClassesBinding.prototype.splitClasses = function(element) {
+	test(parentModel) {
 
-	var classes;
+		var classes = {
 
-	if (element.className) {
+			classes: {}
+		};
 
-		classes = element.className.split(" ");
+		for (var key in this.callbacks) {
+
+			classes.classes[key] = this.callbacks[key].bind(parentModel);
+		}
+
+		return classes;
 	}
-	else {
-
-		classes = [];
-	}
-
-	return classes;
-};
-
-ClassesBinding.prototype.resetElement = function() {};
-
-ClassesBinding.prototype.test = function(parentModel) {
-
-	var classes = {
-
-		classes: {}
-	};
-
-	for (var key in this.callbacks) {
-
-		classes.classes[key] = this.callbacks[key].bind(parentModel);
-	}
-
-	return classes;
-};
+}
 
 export default ClassesBinding;

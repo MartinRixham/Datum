@@ -1,67 +1,70 @@
-function EventsBinding(callbacks) {
+class EventsBinding {
 
-	this.callbacks = callbacks;
+	constructor(callbacks) {
 
-	this.listeners = [];
-}
+		this.callbacks = callbacks;
 
-EventsBinding.prototype.setUpElement = function(model, element) {
-
-	for (var key in this.callbacks) {
-
-		var callback = this.callbacks[key];
-
-		var listener = this.createListener(model, element, callback);
-
-		this.listeners.push({ key: key, element: element, listener: listener });
-		element.addEventListener(key, listener);
+		this.listeners = [];
 	}
-};
 
-EventsBinding.prototype.createListener = function(model, element, callback) {
+	setUpElement(model, element) {
 
-	return function(event) {
+		for (var key in this.callbacks) {
 
-		callback.call(model, event, element);
-	};
-};
+			var callback = this.callbacks[key];
 
-EventsBinding.prototype.updateElement = function() {};
+			var listener = this.#createListener(model, element, callback);
 
-EventsBinding.prototype.resetElement = function(element) {
-
-	for (var i = 0; i < this.listeners.length; i++) {
-
-		var listener = this.listeners[i];
-
-		if (listener.element === element) {
-
-			element.removeEventListener(listener.key, listener.listener);
-			break;
+			this.listeners.push({ key: key, element: element, listener: listener });
+			element.addEventListener(key, listener);
 		}
 	}
 
-	this.listeners.splice(i, 1);
-};
+	#createListener(model, element, callback) {
 
-EventsBinding.prototype.test = function(parentModel) {
+		return function(event) {
 
-	var events = {
-
-		events: {}
-	};
-
-	for (var key in this.callbacks) {
-
-		events.events[key] = this.callbacks[key].bind(parentModel);
+			callback.call(model, event, element);
+		};
 	}
 
-	if (this.callbacks.click) {
+	updateElement() {}
 
-		events.click = this.callbacks.click.bind(parentModel);
+	resetElement(element) {
+
+		for (var i = 0; i < this.listeners.length; i++) {
+
+			var listener = this.listeners[i];
+
+			if (listener.element === element) {
+
+				element.removeEventListener(listener.key, listener.listener);
+				break;
+			}
+		}
+
+		this.listeners.splice(i, 1);
 	}
 
-	return events;
-};
+	test(parentModel) {
+
+		var events = {
+
+			events: {}
+		};
+
+		for (var key in this.callbacks) {
+
+			events.events[key] = this.callbacks[key].bind(parentModel);
+		}
+
+		if (this.callbacks.click) {
+
+			events.click = this.callbacks.click.bind(parentModel);
+		}
+
+		return events;
+	}
+}
 
 export default EventsBinding;

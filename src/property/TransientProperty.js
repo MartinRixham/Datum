@@ -1,54 +1,57 @@
-function TransientProperty(property, propertyType) {
+class TransientProperty {
 
-	this.property = property;
+	constructor(property, propertyType) {
 
-	this.propertyType = propertyType;
+		this.property = property;
 
-	if (property && this.isBinding(property)) {
+		this.propertyType = propertyType;
 
-		this.binding = property;
+		if (property && this.isBinding(property)) {
+
+			this.binding = property;
+		}
+		else if (property instanceof Array) {
+
+			this.binding = propertyType.createArrayBinding(property);
+		}
+		else if (property && typeof(property) === "object") {
+
+			this.binding = propertyType.createViewModel(property);
+		}
 	}
-	else if (property instanceof Array) {
 
-		this.binding = propertyType.createArrayBinding(property);
+	isBinding(object) {
+
+		return object && object.applyBinding && object.removeBinding;
 	}
-	else if (property && typeof(property) === "object") {
 
-		this.binding = propertyType.createViewModel(property);
+	applyBinding(element, model, key) {
+
+		if (this.binding) {
+
+			this.binding.applyBinding(element, model, key);
+		}
+	}
+
+	removeBinding() {
+
+		if (this.binding) {
+
+			this.binding.removeBinding();
+		}
+	}
+
+	isOlderThan(other) {
+
+		if (typeof this.property === "object" || typeof other === "object") {
+
+			return other && this.property !== other;
+		}
+		else {
+
+			return false;
+		}
 	}
 }
-
-TransientProperty.prototype.isBinding = function(object) {
-
-	return object && object.applyBinding && object.removeBinding;
-};
-
-TransientProperty.prototype.applyBinding = function(element, model, key) {
-
-	if (this.binding) {
-
-		this.binding.applyBinding(element, model, key);
-	}
-};
-
-TransientProperty.prototype.removeBinding = function() {
-
-	if (this.binding) {
-
-		this.binding.removeBinding();
-	}
-};
-
-TransientProperty.prototype.isOlderThan = function(other) {
-
-	if (typeof this.property === "object" || typeof other === "object") {
-
-		return other && this.property !== other;
-	}
-	else {
-
-		return false;
-	}
-};
 
 export default TransientProperty;

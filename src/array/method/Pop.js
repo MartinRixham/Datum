@@ -1,19 +1,27 @@
-function Pop(model, elements, properties) {
+class Pop {
 
-	this.model = model;
+	constructor(model, elements, properties) {
 
-	this.originalPop = model.pop;
+		this.model = model;
 
-	var self = this;
+		this.originalPop = model.pop;
 
-	model.pop = function() {
+		var self = this;
 
-		var popped = self.originalPop.apply(this, arguments);
+		model.pop = function() {
 
-		pop(model, elements, properties);
+			var popped = self.originalPop.apply(this, arguments);
 
-		return popped;
-	};
+			pop(model, elements, properties);
+
+			return popped;
+		};
+	}
+
+	unbind() {
+
+		this.model.pop = this.originalPop;
+	}
 }
 
 function pop(model, elements, properties) {
@@ -33,10 +41,5 @@ function pop(model, elements, properties) {
 	model.subscribableLength = model.length;
 	model.indexOf();
 }
-
-Pop.prototype.unbind = function() {
-
-	this.model.pop = this.originalPop;
-};
 
 export default Pop;

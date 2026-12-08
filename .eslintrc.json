@@ -9,7 +9,7 @@
   "overrides": [
     {
       "files": ["src/**/*.js", "example/**/*.js", "test/**/*.html"],
-      "parserOptions": { "ecmaVersion": 2015, "sourceType": "module" }
+      "parserOptions": { "ecmaVersion": 2022, "sourceType": "module" }
     },
     {
       "files": ["test/**/*.html"],

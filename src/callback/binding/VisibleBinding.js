@@ -1,33 +1,36 @@
-function VisibleBinding(visible) {
+class VisibleBinding {
 
-	this.visible = visible;
-}
+	constructor(visible) {
 
-VisibleBinding.prototype.setUpElement = function() {};
+		this.visible = visible;
+	}
 
-VisibleBinding.prototype.updateElement = function(parentModel, element) {
+	setUpElement() {}
 
-	if (this.visible.call(parentModel, element)) {
+	updateElement(parentModel, element) {
+
+		if (this.visible.call(parentModel, element)) {
+
+			element.style.display = null;
+		}
+		else {
+
+			element.style.display = "none";
+		}
+	}
+
+	resetElement(element) {
 
 		element.style.display = null;
 	}
-	else {
 
-		element.style.display = "none";
+	test(parentModel) {
+
+		return {
+
+			visible: this.visible.bind(parentModel)
+		};
 	}
-};
-
-VisibleBinding.prototype.resetElement = function(element) {
-
-	element.style.display = null;
-};
-
-VisibleBinding.prototype.test = function(parentModel) {
-
-	return {
-
-		visible: this.visible.bind(parentModel)
-	};
-};
+}
 
 export default VisibleBinding;

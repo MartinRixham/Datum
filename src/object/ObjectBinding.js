@@ -2,89 +2,92 @@ import Elements from "../element/Elements.js";
 import Registry from "../tracking/Registry.js";
 import Dependant from "../tracking/Dependant.js";
 
-function ObjectBinding(scope) {
+class ObjectBinding {
 
-	this.scope = scope;
+	constructor(scope) {
 
-	this.removed = false;
+		this.scope = scope;
 
-	this.boundElements = new Elements();
+		this.removed = false;
+
+		this.boundElements = new Elements();
+	}
+
+	applyBinding(element, model, name) {
+
+		var removed = this.boundElements.removeOld();
+
+		for (var i = 0; i < removed.length; i++) {
+
+			removed[i].replaceChildren();
+		}
+
+		if (element.get()) {
+
+			this.#bindElements(element, model, name);
+		}
+	}
+
+	#bindElements(element, model, name) {
+
+		if (this.boundElements.contains(element)) {
+
+			this.#updateElement(element, model && model[name]);
+		}
+		else {
+
+			this.boundElements.add(element.toObjectElement());
+			new Registry().requestRegistrations();
+			this.#updateElement(element, model && model[name]);
+			this.#createCallback(this.scope, element);
+		}
+	}
+
+	#updateElement(element, model) {
+
+		var objectElement = this.boundElements.getElementEqualTo(element);
+
+		if (model) {
+
+			if (this.removed) {
+
+				this.removed = false;
+				objectElement.replaceChildren();
+			}
+		}
+		else {
+
+			this.removed = true;
+			objectElement.removeChildren();
+		}
+	}
+
+	#createCallback(scope, element) {
+
+		var running = false;
+
+		function callback() {
+
+			if (!running) {
+
+				running = true;
+				scope.rebind();
+				running = false;
+			}
+		}
+
+		new Registry().assignUpdater(new Dependant(callback, this, element));
+	}
+
+	removeBinding() {
+
+		var elements = this.boundElements.empty();
+
+		for (var i = 0; i < elements.length; i++) {
+
+			elements[i].replaceChildren();
+		}
+	}
 }
-
-ObjectBinding.prototype.applyBinding = function(element, model, name) {
-
-	var removed = this.boundElements.removeOld();
-
-	for (var i = 0; i < removed.length; i++) {
-
-		removed[i].replaceChildren();
-	}
-
-	if (element.get()) {
-
-		this.bindElements(element, model, name);
-	}
-};
-
-ObjectBinding.prototype.bindElements = function(element, model, name) {
-
-	if (this.boundElements.contains(element)) {
-
-		this.updateElement(element, model && model[name]);
-	}
-	else {
-
-		this.boundElements.add(element.toObjectElement());
-		new Registry().requestRegistrations();
-		this.updateElement(element, model && model[name]);
-		this.createCallback(this.scope, element);
-	}
-};
-
-ObjectBinding.prototype.updateElement = function(element, model) {
-
-	var objectElement = this.boundElements.getElementEqualTo(element);
-
-	if (model) {
-
-		if (this.removed) {
-
-			this.removed = false;
-			objectElement.replaceChildren();
-		}
-	}
-	else {
-
-		this.removed = true;
-		objectElement.removeChildren();
-	}
-};
-
-ObjectBinding.prototype.createCallback = function(scope, element) {
-
-	var running = false;
-
-	function callback() {
-
-		if (!running) {
-
-			running = true;
-			scope.rebind();
-			running = false;
-		}
-	}
-
-	new Registry().assignUpdater(new Dependant(callback, this, element));
-};
-
-ObjectBinding.prototype.removeBinding = function() {
-
-	var elements = this.boundElements.empty();
-
-	for (var i = 0; i < elements.length; i++) {
-
-		elements[i].replaceChildren();
-	}
-};
 
 export default ObjectBinding;

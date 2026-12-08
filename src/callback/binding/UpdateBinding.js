@@ -1,23 +1,26 @@
-function UpdateBinding(update) {
+class UpdateBinding {
 
-	this.update = update;
+	constructor(update) {
+
+		this.update = update;
+	}
+
+	setUpElement() {}
+
+	updateElement(parentModel, element) {
+
+		this.update.call(parentModel, element);
+	}
+
+	resetElement() {}
+
+	test(parentModel) {
+
+		return {
+
+			update: this.update.bind(parentModel)
+		};
+	}
 }
-
-UpdateBinding.prototype.setUpElement = function() {};
-
-UpdateBinding.prototype.updateElement = function(parentModel, element) {
-
-	this.update.call(parentModel, element);
-};
-
-UpdateBinding.prototype.resetElement = function() {};
-
-UpdateBinding.prototype.test = function(parentModel) {
-
-	return {
-
-		update: this.update.bind(parentModel)
-	};
-};
 
 export default UpdateBinding;

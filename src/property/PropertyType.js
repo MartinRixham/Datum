@@ -2,41 +2,44 @@ import Datum from "../tracking/Datum.js";
 import ObjectBinding from "../object/ObjectBinding.js";
 import ArrayBinding from "../array/ArrayBinding.js";
 
-function PropertyType(createViewModel) {
+class PropertyType {
 
-	this.createViewModelCallback = createViewModel;
+	constructor(createViewModel) {
+
+		this.createViewModelCallback = createViewModel;
+	}
+
+	injectProperty(property, model, key) {
+
+		var datum = new Datum(property);
+
+		Object.defineProperty(model, key, {
+
+			get: function() {
+
+				return datum();
+			},
+			set: function(value) {
+
+				datum(value);
+			}
+		});
+	}
+
+	createViewModel(model) {
+
+		return this.createViewModelCallback(model);
+	}
+
+	createObjectBinding(scope) {
+
+		return new ObjectBinding(scope);
+	}
+
+	createArrayBinding(model) {
+
+		return new ArrayBinding(model, this);
+	}
 }
-
-PropertyType.prototype.injectProperty = function(property, model, key) {
-
-	var datum = new Datum(property);
-
-	Object.defineProperty(model, key, {
-
-		get: function() {
-
-			return datum();
-		},
-		set: function(value) {
-
-			datum(value);
-		}
-	});
-};
-
-PropertyType.prototype.createViewModel = function(model) {
-
-	return this.createViewModelCallback(model);
-};
-
-PropertyType.prototype.createObjectBinding = function(scope) {
-
-	return new ObjectBinding(scope);
-};
-
-PropertyType.prototype.createArrayBinding = function(model) {
-
-	return new ArrayBinding(model, this);
-};
 
 export default PropertyType;

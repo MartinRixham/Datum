@@ -1,56 +1,59 @@
-function ValueBinding(value) {
+class ValueBinding {
 
-	this.value = value;
+	constructor(value) {
 
-	this.listeners = [];
-}
+		this.value = value;
 
-ValueBinding.prototype.setUpElement = function(parentModel, element) {
-
-	var self = this;
-
-	function listener(event) {
-
-		self.value.call(parentModel, event.target.value, element);
+		this.listeners = [];
 	}
 
-	this.listeners.push({ element: element, listener: listener });
-	element.addEventListener("change", listener);
-};
+	setUpElement(parentModel, element) {
 
-ValueBinding.prototype.updateElement = function(parentModel, element) {
+		var self = this;
 
-	var value = this.value.call(parentModel, undefined, element);
+		function listener(event) {
 
-	if (value !== undefined) {
+			self.value.call(parentModel, event.target.value, element);
+		}
 
-		element.value = value;
+		this.listeners.push({ element: element, listener: listener });
+		element.addEventListener("change", listener);
 	}
-};
 
-ValueBinding.prototype.resetElement = function(element) {
+	updateElement(parentModel, element) {
 
-	for (var i = 0; i < this.listeners.length; i++) {
+		var value = this.value.call(parentModel, undefined, element);
 
-		var listener = this.listeners[i];
+		if (value !== undefined) {
 
-		if (listener.element === element) {
-
-			element.removeEventListener("change", listener.listener);
-			element.value = "";
-			break;
+			element.value = value;
 		}
 	}
 
-	this.listeners.splice(i, 1);
-};
+	resetElement(element) {
 
-ValueBinding.prototype.test = function(parentModel) {
+		for (var i = 0; i < this.listeners.length; i++) {
 
-	return {
+			var listener = this.listeners[i];
 
-		value: this.value.bind(parentModel)
-	};
-};
+			if (listener.element === element) {
+
+				element.removeEventListener("change", listener.listener);
+				element.value = "";
+				break;
+			}
+		}
+
+		this.listeners.splice(i, 1);
+	}
+
+	test(parentModel) {
+
+		return {
+
+			value: this.value.bind(parentModel)
+		};
+	}
+}
 
 export default ValueBinding;

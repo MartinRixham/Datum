@@ -1,27 +1,35 @@
 import TransientProperty from "../../property/TransientProperty.js";
 
-function Splice(model, elements, properties, propertyType) {
+class Splice {
 
-	this.model = model;
+	constructor(model, elements, properties, propertyType) {
 
-	this.originalSplice = model.splice;
+		this.model = model;
 
-	var self = this;
+		this.originalSplice = model.splice;
 
-	model.splice = function(start, deleteCount) {
+		var self = this;
 
-		start = normaliseStart(model.length, start);
-		var newObjects = [].slice.call(arguments, 2);
+		model.splice = function(start, deleteCount) {
 
-		removeObjects(model, elements, properties, start, deleteCount);
-		insertObjects(model, elements, properties, propertyType, start, newObjects);
+			start = normaliseStart(model.length, start);
+			var newObjects = [].slice.call(arguments, 2);
 
-		var spliced = self.originalSplice.apply(this, arguments);
-		model.subscribableLength = model.length;
-		model.indexOf();
+			removeObjects(model, elements, properties, start, deleteCount);
+			insertObjects(model, elements, properties, propertyType, start, newObjects);
 
-		return spliced;
-	};
+			var spliced = self.originalSplice.apply(this, arguments);
+			model.subscribableLength = model.length;
+			model.indexOf();
+
+			return spliced;
+		};
+	}
+
+	unbind() {
+
+		this.model.splice = this.originalSplice;
+	}
 }
 
 function normaliseStart(length, start) {
@@ -70,10 +78,5 @@ function insertObjects(model, elements, properties, propertyType, start, newObje
 		}
 	}
 }
-
-Splice.prototype.unbind = function() {
-
-	this.model.splice = this.originalSplice;
-};
 
 export default Splice;

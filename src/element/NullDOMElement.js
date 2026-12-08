@@ -1,39 +1,40 @@
-function NullDOMElement() {}
+class NullDOMElement {
 
-NullDOMElement.prototype.isInScope = function() {
+	isInScope() {
 
-	return true;
-};
+		return true;
+	}
 
-NullDOMElement.prototype.removedFromDocument = function() {
+	removedFromDocument() {
 
-	return true;
-};
+		return true;
+	}
 
-NullDOMElement.prototype.getMatchingElements = function() {
+	getMatchingElements() {
 
-	return [];
-};
+		return [];
+	}
 
-NullDOMElement.prototype.createRebinder = function() {};
+	createRebinder() {}
 
-NullDOMElement.prototype.rebind = function() {};
+	rebind() {}
 
-NullDOMElement.prototype.callBindingCallback = function() {};
+	callBindingCallback() {}
 
-NullDOMElement.prototype.equals = function(other) {
+	equals(other) {
 
-	return other instanceof NullDOMElement;
-};
+		return other instanceof NullDOMElement;
+	}
 
-NullDOMElement.prototype.hasEqual = function() {
+	hasEqual() {
 
-	return false;
-};
+		return false;
+	}
 
-NullDOMElement.prototype.get = function() {
+	get() {
 
-	return null;
-};
+		return null;
+	}
+}
 
 export default NullDOMElement;
