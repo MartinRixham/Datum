@@ -8,18 +8,23 @@
   "license": "LGPL-3.0",
   "homepage": "https://datumjs.com",
   "main": "target/Datum.js",
-  "dependencies": {},
+  "scripts": {
+    "lint": "eslint --ext .js,.html src test example",
+    "concat": "node scripts/concat.js",
+    "minify": "uglifyjs target/Datum.js --compress --mangle --output target/Datum.min.js",
+    "docs": "marked --input README.md --output docs/readme.html",
+    "build": "npm run lint && npm run concat && npm run minify && npm run docs",
+    "test": "node scripts/test.js"
+  },
   "devDependencies": {
+    "concat-define": "0.9.1",
+    "eslint": "5.16.0",
     "eslint-plugin-html": "5.0.3",
-    "grunt": "1.0.4",
-    "grunt-concat-define": "0.9.1",
-    "grunt-contrib-qunit": "3.1.0",
-    "grunt-contrib-uglify": "4.0.1",
-    "grunt-eslint": "21.0.0",
-    "grunt-md2html": "0.3.1",
-    "grunt-mkdir": "1.0.0",
+    "marked": "0.3.19",
+    "puppeteer": "25.19.0",
     "qunit": "2.9.2",
-    "requirejs": "2.3.6"
+    "requirejs": "2.3.6",
+    "uglify-js": "3.5.3"
   },
   "repository": {
     "type": "git",
