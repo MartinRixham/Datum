@@ -10,7 +10,7 @@
   "main": "target/Datum.js",
   "module": "target/Datum.mjs",
   "scripts": {
-    "lint": "eslint --ext .js,.html src test example",
+    "lint": "eslint src test example",
     "bundle": "node scripts/build.js",
     "docs": "marked --input README.md --output docs/readme.html",
     "build": "npm run lint && npm run bundle && npm run docs",
@@ -18,12 +18,14 @@
     "test:browser": "node scripts/serve.js"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "esbuild": "0.28.2",
-    "eslint": "8.57.1",
+    "eslint": "10.16.0",
     "eslint-plugin-html": "8.2.1",
-    "marked": "0.3.19",
+    "globals": "17.15.0",
+    "marked": "18.4.1",
     "puppeteer": "25.19.0",
-    "qunit": "2.9.2"
+    "qunit": "2.26.0"
   },
   "repository": {
     "type": "git",
