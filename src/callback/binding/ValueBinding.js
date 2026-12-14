@@ -32,21 +32,18 @@ class ValueBinding {
 
 	resetElement(element) {
 
-		let i = 0;
+		this.listeners = this.listeners.filter(function(listener) {
 
-		for (; i < this.listeners.length; i++) {
+			if (listener.element !== element) {
 
-			const listener = this.listeners[i];
-
-			if (listener.element === element) {
-
-				element.removeEventListener("change", listener.listener);
-				element.value = "";
-				break;
+				return true;
 			}
-		}
 
-		this.listeners.splice(i, 1);
+			element.removeEventListener("change", listener.listener);
+			element.value = "";
+
+			return false;
+		});
 	}
 
 	test(parentModel) {

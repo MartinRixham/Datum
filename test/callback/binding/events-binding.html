@@ -64,6 +64,38 @@
 		assert.ok(!clicked);
 	});
 
+	QUnit.test("Reset multiple events", function(assert) {
+
+		const received = [];
+
+		const events =
+			new EventsBinding({
+
+				click: function() { received.push("click"); },
+				focus: function() { received.push("focus"); },
+				blur: function() { received.push("blur"); }
+			});
+
+		const element = document.querySelector("#init");
+		const otherElement = document.querySelector("#reset");
+
+		events.setUpElement(null, element);
+		events.setUpElement(null, otherElement);
+		events.resetElement(element);
+
+		element.dispatchEvent(new Event("click"));
+		element.dispatchEvent(new Event("focus"));
+		element.dispatchEvent(new Event("blur"));
+
+		assert.deepEqual(received, []);
+
+		otherElement.dispatchEvent(new Event("click"));
+		otherElement.dispatchEvent(new Event("focus"));
+		otherElement.dispatchEvent(new Event("blur"));
+
+		assert.deepEqual(received, ["click", "focus", "blur"]);
+	});
+
 	QUnit.test("Call test handle", function(assert) {
 
 		let passedModel;

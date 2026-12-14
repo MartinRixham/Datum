@@ -32,20 +32,17 @@ class EventsBinding {
 
 	resetElement(element) {
 
-		let i = 0;
+		this.listeners = this.listeners.filter(function(listener) {
 
-		for (; i < this.listeners.length; i++) {
+			if (listener.element !== element) {
 
-			const listener = this.listeners[i];
-
-			if (listener.element === element) {
-
-				element.removeEventListener(listener.key, listener.listener);
-				break;
+				return true;
 			}
-		}
 
-		this.listeners.splice(i, 1);
+			element.removeEventListener(listener.key, listener.listener);
+
+			return false;
+		});
 	}
 
 	test(parentModel) {
