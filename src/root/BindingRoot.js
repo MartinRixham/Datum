@@ -6,32 +6,24 @@ let flag = false;
 
 function BindingRoot(model) {
 
-	(function checkModelType() {
+	if (typeof model !== "object") {
 
-		if (typeof model !== "object") {
+		throw new Error("The binding root must be an object.");
+	}
 
-			throw new Error("The binding root must be an object.");
-		}
+	if (model instanceof Array) {
 
-		if (model instanceof Array) {
+		throw new Error("The binding root cannot be an array.");
+	}
 
-			throw new Error("The binding root cannot be an array.");
-		}
-	})();
+	if (flag) {
 
-	(function assertUniqueness() {
+		throw new Error(
+			"The binding root is unique and " +
+			"cannot be instantiated multiple times.");
+	}
 
-		if (flag) {
-
-			throw new Error(
-				"The binding root is unique and " +
-				"cannot be instantiated multiple times.");
-		}
-		else {
-
-			flag = true;
-		}
-	})();
+	flag = true;
 
 	const rootViewModel = new ViewModel(model);
 	rootViewModel.applyBinding(new DOMElement(document.body));

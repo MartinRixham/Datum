@@ -4,10 +4,7 @@ class ArrayElement {
 
 	constructor(domElement, initialLength) {
 
-		(function createRebinder() {
-
-			domElement.createRebinder(function() {});
-		})();
+		domElement.createRebinder(function() {});
 
 		this.domElement = domElement;
 
@@ -20,45 +17,47 @@ class ArrayElement {
 		// which is not an array
 		this.children = new Array(initialLength);
 
-		(function createChildElements(self) {
+		this.#createChildElements(initialLength);
+	}
 
-			const childCount = self.element.children.length;
+	#createChildElements(initialLength) {
 
-			if (childCount == 1) {
+		const childCount = this.element.children.length;
 
-				const childElement = self.element.children[0];
+		if (childCount == 1) {
 
-				self.element.removeChild(childElement);
+			const childElement = this.element.children[0];
 
-				self.child = new ArrayItemElement(childElement);
+			this.element.removeChild(childElement);
 
-				for (let i = 0; i < initialLength; i++) {
+			this.child = new ArrayItemElement(childElement);
 
-					const child = self.child.clone();
+			for (let i = 0; i < initialLength; i++) {
 
-					self.children[i] = child;
+				const child = this.child.clone();
 
-					self.element.appendChild(child);
-				}
+				this.children[i] = child;
+
+				this.element.appendChild(child);
 			}
-			else if (childCount == initialLength) {
+		}
+		else if (childCount == initialLength) {
 
-				self.child = new ArrayItemElement(self.element.children[0]);
+			this.child = new ArrayItemElement(this.element.children[0]);
 
-				for (let j = 0; j < initialLength; j++) {
+			for (let j = 0; j < initialLength; j++) {
 
-					self.children[j] = self.child.clone();
-					self.element.children[j].__DATUM__REBIND = function() {};
-				}
+				this.children[j] = this.child.clone();
+				this.element.children[j].__DATUM__REBIND = function() {};
 			}
-			else {
+		}
+		else {
 
-				const message =
-					"Cannot bind array of length " + initialLength +
-					" to " + childCount + " elements.";
-				throw new Error(message);
-			}
-		})(this);
+			const message =
+				"Cannot bind array of length " + initialLength +
+				" to " + childCount + " elements.";
+			throw new Error(message);
+		}
 	}
 
 	append() {

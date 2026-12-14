@@ -23,55 +23,58 @@ class ArrayBinding {
 
 		this.methods = [];
 
-		(function createProperties(self) {
+		for (let i = 0; i < model.length; i++) {
 
-			for (let i = 0; i < model.length; i++) {
+			this.properties[i] = new TransientProperty(model[i], propertyType);
+		}
 
-				self.properties[i] = new TransientProperty(model[i], propertyType);
+		this.#createSubscribableLength();
+		this.#createIndexOf();
+	}
+
+	#createSubscribableLength() {
+
+		const model = this.model;
+
+		if (typeof model.subscribableLength !== "undefined") {
+
+			return;
+		}
+
+		const length = new Datum(model.length);
+
+		Object.defineProperty(model, "subscribableLength", {
+
+			get: function() {
+
+				return length();
+			},
+			set: function(value) {
+
+				length(value);
 			}
-		})(this);
+		});
+	}
 
-		(function createSubscribableLength() {
+	#createIndexOf() {
 
-			if (typeof model.subscribableLength !== "undefined") {
+		const model = this.model;
+		const flag = new Datum();
+		const original = model.indexOf;
 
-				return;
+		model.indexOf = function() {
+
+			if (arguments.length) {
+
+				flag();
+			}
+			else {
+
+				flag(true);
 			}
 
-			const length = new Datum(model.length);
-
-			Object.defineProperty(model, "subscribableLength", {
-
-				get: function() {
-
-					return length();
-				},
-				set: function(value) {
-
-					length(value);
-				}
-			});
-		})();
-
-		(function createIndexOf() {
-
-			const flag = new Datum();
-			const original = model.indexOf;
-
-			model.indexOf = function() {
-
-				if (arguments.length) {
-
-					flag();
-				}
-				else {
-
-					flag(true);
-				}
-
-				return original.apply(model, arguments);
-			};
-		})();
+			return original.apply(model, arguments);
+		};
 	}
 
 	applyBinding(element, parentModel, name) {
