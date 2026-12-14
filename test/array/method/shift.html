@@ -35,7 +35,7 @@
 
 		this.removeBindingWasCalled = false;
 
-		var self = this;
+		const self = this;
 
 		this.createViewModel = function() {
 
@@ -60,16 +60,16 @@
 
 	QUnit.test("Shift element from array", function(assert) {
 
-		var object = {};
-		var model = [object];
-		var element = new DOMElement(document.querySelector("#shift"));
-		var elements = [element.toArrayElement(1)];
-		var propertyType = new FakePropertyType();
-		var properties = [new TransientProperty(model[0], propertyType)];
+		const object = {};
+		const model = [object];
+		const element = new DOMElement(document.querySelector("#shift"));
+		const elements = [element.toArrayElement(1)];
+		const propertyType = new FakePropertyType();
+		const properties = [new TransientProperty(model[0], propertyType)];
 
 		new Shift(model, elements, properties);
 
-		var shifted = model.shift();
+		const shifted = model.shift();
 
 		assert.strictEqual(model.length, 0);
 		assert.strictEqual(shifted, object);
@@ -80,10 +80,10 @@
 
 	QUnit.test("Shift from empty array", function(assert) {
 
-		var model = [];
-		var element = new DOMElement(document.querySelector("#empty"));
-		var elements = [element.toArrayElement(0)];
-		var properties = [];
+		const model = [];
+		const element = new DOMElement(document.querySelector("#empty"));
+		const elements = [element.toArrayElement(0)];
+		const properties = [];
 
 		new Shift(model, elements, properties);
 
@@ -96,10 +96,10 @@
 
 	QUnit.test("Shift element from array length two", function(assert) {
 
-		var model = [{}, { hello: "Hello world." }];
-		var element = new DOMElement(document.querySelector("#two"));
-		var elementChildren = [element.toArrayElement(2)];
-		var properties =
+		const model = [{}, { hello: "Hello world." }];
+		const element = new DOMElement(document.querySelector("#two"));
+		const elementChildren = [element.toArrayElement(2)];
+		const properties =
 			[
 				new TransientProperty(model[0], new FakePropertyType()),
 				new TransientProperty(model[1], new FakePropertyType())
@@ -109,7 +109,7 @@
 
 		model.shift();
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(model.length, 1);
 		assert.strictEqual(model[0].hello, "Hello world.");
@@ -120,18 +120,18 @@
 
 	QUnit.test("Shift element when unbound", function(assert) {
 
-		var object = {};
-		var model = [object];
-		var element = new DOMElement(document.querySelector("#unbind"));
-		var elements = [element.toArrayElement(1)];
-		var propertyType = new FakePropertyType();
-		var properties = [new TransientProperty(model[0], propertyType)];
+		const object = {};
+		const model = [object];
+		const element = new DOMElement(document.querySelector("#unbind"));
+		const elements = [element.toArrayElement(1)];
+		const propertyType = new FakePropertyType();
+		const properties = [new TransientProperty(model[0], propertyType)];
 
-		var shift = new Shift(model, elements, properties);
+		const shift = new Shift(model, elements, properties);
 
 		shift.unbind();
 
-		var shifted = model.shift();
+		const shifted = model.shift();
 
 		assert.strictEqual(model.length, 0);
 		assert.strictEqual(shifted, object);

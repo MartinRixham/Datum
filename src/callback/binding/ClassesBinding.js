@@ -9,11 +9,11 @@ class ClassesBinding {
 
 	updateElement(parentModel, element) {
 
-		var classes = this.#splitClasses(element);
+		const classes = this.#splitClasses(element);
 
-		for (var key in this.callbacks) {
+		for (const key in this.callbacks) {
 
-			var index = classes.indexOf(key);
+			const index = classes.indexOf(key);
 
 			if (this.callbacks[key].call(parentModel, element)) {
 
@@ -33,7 +33,7 @@ class ClassesBinding {
 
 	#splitClasses(element) {
 
-		var classes;
+		let classes;
 
 		if (element.className) {
 
@@ -51,12 +51,12 @@ class ClassesBinding {
 
 	test(parentModel) {
 
-		var classes = {
+		const classes = {
 
 			classes: {}
 		};
 
-		for (var key in this.callbacks) {
+		for (const key in this.callbacks) {
 
 			classes.classes[key] = this.callbacks[key].bind(parentModel);
 		}

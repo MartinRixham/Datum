@@ -52,15 +52,15 @@
 
 	QUnit.test("Push element to array", function(assert) {
 
-		var model = [{}];
-		var element = new DOMElement(document.querySelector("#push"));
-		var elements = [element.toArrayElement(1)];
+		const model = [{}];
+		const element = new DOMElement(document.querySelector("#push"));
+		const elements = [element.toArrayElement(1)];
 
 		new Push(model, elements, [], new FakePropertyType());
 
 		model.push({});
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(model.length, 2);
 		assert.strictEqual(children.length, 2);
@@ -69,10 +69,10 @@
 
 	QUnit.test("Push two elements to array", function(assert) {
 
-		var model = [{}];
-		var element = new DOMElement(document.querySelector("#two"));
-		var elements = [element.toArrayElement(1)];
-		var properties = [{}];
+		const model = [{}];
+		const element = new DOMElement(document.querySelector("#two"));
+		const elements = [element.toArrayElement(1)];
+		const properties = [{}];
 
 		new Push(model, elements, properties, new FakePropertyType());
 
@@ -80,7 +80,7 @@
 			new Text(function() { return "one"; }),
 			new Text(function() { return "two"; }));
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(model.length, 3);
 		assert.strictEqual(children.length, 3);
@@ -90,10 +90,10 @@
 
 	QUnit.test("Bind pushed element", function(assert) {
 
-		var model = [{}];
-		var element = new DOMElement(document.querySelector("#bind"));
-		var elements = [element.toArrayElement(1)];
-		var properties = [{}];
+		const model = [{}];
+		const element = new DOMElement(document.querySelector("#bind"));
+		const elements = [element.toArrayElement(1)];
+		const properties = [{}];
 
 		new Push(model, elements, properties, new FakePropertyType());
 
@@ -105,17 +105,17 @@
 
 	QUnit.test("Push element when unbound", function(assert) {
 
-		var model = [{}];
-		var element = new DOMElement(document.querySelector("#unbind"));
-		var elements = [element.toArrayElement(1)];
+		const model = [{}];
+		const element = new DOMElement(document.querySelector("#unbind"));
+		const elements = [element.toArrayElement(1)];
 
-		var push = new Push(model, elements, [], new FakePropertyType());
+		const push = new Push(model, elements, [], new FakePropertyType());
 
 		push.unbind();
 
 		model.push({});
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(model.length, 2);
 		assert.strictEqual(children.length, 1);

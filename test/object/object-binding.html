@@ -56,14 +56,14 @@
 
 	QUnit.test("Bind to two elements", function(assert) {
 
-		var binding = new ObjectBinding();
-		var model = {
+		const binding = new ObjectBinding();
+		const model = {
 
 			two: null
 		};
 
-		var firstElement = document.querySelector("#one");
-		var secondElement = document.querySelector("#two");
+		const firstElement = document.querySelector("#one");
+		const secondElement = document.querySelector("#two");
 
 		binding.applyBinding(new DOMElement(firstElement), model, "two");
 		binding.applyBinding(new DOMElement(secondElement), model, "two");
@@ -74,20 +74,20 @@
 
 	QUnit.test("Bind to new scope", function(assert) {
 
-		var binding = new ObjectBinding();
-		var model = {
+		const binding = new ObjectBinding();
+		const model = {
 
 			scope: null
 		};
 
-		var first = new DOMElement(document.querySelector("#first"));
+		const first = new DOMElement(document.querySelector("#first"));
 		binding.applyBinding(first, model, "scope");
 
 		assert.strictEqual(first.get().children.length, 0);
 
 		document.body.removeChild(first.get());
 
-		var second = new DOMElement(document.querySelector("#second"));
+		const second = new DOMElement(document.querySelector("#second"));
 		binding.applyBinding(second, model, "scope");
 
 		assert.strictEqual(second.get().children.length, 0);
@@ -95,9 +95,9 @@
 
 	QUnit.test("Remove elements when object null", function(assert) {
 
-		var binding = new ObjectBinding();
-		var element = document.querySelector("#notObject");
-		var model = {
+		const binding = new ObjectBinding();
+		const element = document.querySelector("#notObject");
+		const model = {
 
 			notObject: null
 		};
@@ -109,9 +109,9 @@
 
 	QUnit.test("Replace elements when object not null", function(assert) {
 
-		var binding = new ObjectBinding();
-		var element = new DOMElement(document.querySelector("#not-null"));
-		var model = {
+		const binding = new ObjectBinding();
+		const element = new DOMElement(document.querySelector("#not-null"));
+		const model = {
 
 			notNull: null
 		};
@@ -127,9 +127,9 @@
 
 	QUnit.test("Replace elements only once when object not null twice", function(assert) {
 
-		var binding = new ObjectBinding();
-		var element = new DOMElement(document.querySelector("#not-twice"));
-		var model = {
+		const binding = new ObjectBinding();
+		const element = new DOMElement(document.querySelector("#not-twice"));
+		const model = {
 
 			notTwice: null
 		};
@@ -151,15 +151,15 @@
 			this.replaceText = null;
 		}
 
-		var replace = new Replace();
-		var root = new BindingRoot(replace);
+		const replace = new Replace();
+		const root = new BindingRoot(replace);
 
 		replace.replaceText = {
 
 			text: new Text(function() { return "Hello world."; })
 		};
 
-		var children = document.querySelector("#replace-text").children;
+		const children = document.querySelector("#replace-text").children;
 
 		assert.strictEqual(children.length, 1);
 		assert.strictEqual(children[0].textContent, "Hello world.");
@@ -180,7 +180,7 @@
 				});
 		}
 
-		var root = new BindingRoot(new Neighbour());
+		const root = new BindingRoot(new Neighbour());
 
 		assert.expect(0);
 
@@ -189,9 +189,9 @@
 
 	QUnit.test("Reset element", function(assert) {
 
-		var binding = new ObjectBinding();
-		var element = new DOMElement(document.querySelector("#reset"));
-		var model = {
+		const binding = new ObjectBinding();
+		const element = new DOMElement(document.querySelector("#reset"));
+		const model = {
 
 			reset: null
 		};

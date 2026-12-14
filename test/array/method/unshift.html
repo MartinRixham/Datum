@@ -52,15 +52,15 @@
 
 	QUnit.test("Unshift element to array", function(assert) {
 
-		var model = [{}];
-		var element = new DOMElement(document.querySelector("#unshift"));
-		var elements = [element.toArrayElement(1)];
+		const model = [{}];
+		const element = new DOMElement(document.querySelector("#unshift"));
+		const elements = [element.toArrayElement(1)];
 
 		new Unshift(model, elements, [], new FakePropertyType());
 
 		model.unshift({});
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(model.length, 2);
 		assert.strictEqual(children.length, 2);
@@ -69,16 +69,16 @@
 
 	QUnit.test("Unshift two elements to array", function(assert) {
 
-		var model = [{}];
-		var element = new DOMElement(document.querySelector("#two"));
-		var elements = [element.toArrayElement(1)];
-		var properties = [{}];
+		const model = [{}];
+		const element = new DOMElement(document.querySelector("#two"));
+		const elements = [element.toArrayElement(1)];
+		const properties = [{}];
 
 		new Unshift(model, elements, properties, new FakePropertyType());
 
 		model.unshift({}, {});
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(model.length, 3);
 		assert.strictEqual(children.length, 3);
@@ -88,10 +88,10 @@
 
 	QUnit.test("Bind unshifted element", function(assert) {
 
-		var model = [{}];
-		var element = new DOMElement(document.querySelector("#bind"));
-		var elementChildren = [element.toArrayElement(1)];
-		var properties = [{}];
+		const model = [{}];
+		const element = new DOMElement(document.querySelector("#bind"));
+		const elementChildren = [element.toArrayElement(1)];
+		const properties = [{}];
 		new Unshift(model, elementChildren, properties, new FakePropertyType());
 
 		model.unshift(new Text(function() { return "Hello world."; }));
@@ -102,17 +102,17 @@
 
 	QUnit.test("Unshift element when unbound", function(assert) {
 
-		var model = [{}];
-		var element = new DOMElement(document.querySelector("#unbind"));
-		var elements = [element.toArrayElement(1)];
+		const model = [{}];
+		const element = new DOMElement(document.querySelector("#unbind"));
+		const elements = [element.toArrayElement(1)];
 
-		var unshift = new Unshift(model, elements, [], new FakePropertyType());
+		const unshift = new Unshift(model, elements, [], new FakePropertyType());
 
 		unshift.unbind();
 
 		model.unshift({});
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(model.length, 2);
 		assert.strictEqual(children.length, 1);

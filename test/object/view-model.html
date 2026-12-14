@@ -61,9 +61,9 @@
 			this.valueInput = new Value(function(value) { this.datum(value); });
 		}
 
-		var input = new InputObject();
-		var element = document.querySelector("#value-input");
-		var viewModel = new ViewModel(input);
+		const input = new InputObject();
+		const element = document.querySelector("#value-input");
+		const viewModel = new ViewModel(input);
 
 		viewModel.applyBinding(new DOMElement(document.body));
 
@@ -92,7 +92,7 @@
 			};
 		}
 
-		var viewModel = new ViewModel(new TextObject());
+		const viewModel = new ViewModel(new TextObject());
 		viewModel.applyBinding(new DOMElement(document.body));
 
 		assert.strictEqual(
@@ -115,7 +115,7 @@
 			};
 		}
 
-		var viewModel = new ViewModel(new TextObject());
+		const viewModel = new ViewModel(new TextObject());
 		viewModel.applyBinding(new DOMElement(document.body));
 
 		assert.notEqual(document.querySelector("#non-sub").innerHTML, "Hello world.");
@@ -127,7 +127,7 @@
 
 			this.datum = null;
 
-			var self = this;
+			const self = this;
 
 			this.plain =
 				new Text(function() {
@@ -136,9 +136,9 @@
 				});
 		}
 
-		var plainObject = new PlainObject();
+		const plainObject = new PlainObject();
 
-		var viewModel = new ViewModel(plainObject);
+		const viewModel = new ViewModel(plainObject);
 		viewModel.applyBinding(new DOMElement(document.body));
 
 		plainObject.datum = "Hello world.";
@@ -152,7 +152,7 @@
 
 			this.datum = null;
 
-			var self = this;
+			const self = this;
 
 			this.plainValue =
 				new Value(function() {
@@ -161,9 +161,9 @@
 				});
 		}
 
-		var plainObject = new PlainObject();
+		const plainObject = new PlainObject();
 
-		var viewModel = new ViewModel(plainObject);
+		const viewModel = new ViewModel(plainObject);
 		viewModel.applyBinding(new DOMElement(document.body));
 
 		plainObject.datum = "Hello world.";
@@ -177,7 +177,7 @@
 
 			this.datum = null;
 
-			var self = this;
+			const self = this;
 
 			this.two = {
 
@@ -188,9 +188,9 @@
 			};
 		}
 
-		var two = new TwoObject();
+		const two = new TwoObject();
 
-		var viewModel = new ViewModel(two);
+		const viewModel = new ViewModel(two);
 		viewModel.applyBinding(new DOMElement(document.body));
 
 		two.datum = "Hello world.";
@@ -217,12 +217,12 @@
 				});
 		}
 
-		var input = new InputObject();
+		const input = new InputObject();
 
-		var viewModel = new ViewModel(input);
+		const viewModel = new ViewModel(input);
 		viewModel.applyBinding(new DOMElement(document.body));
 
-		var element = document.querySelector("#plain-change");
+		const element = document.querySelector("#plain-change");
 
 		element.value = "Hello world.";
 		element.dispatchEvent(new Event("change"));
@@ -232,7 +232,7 @@
 
 	QUnit.test("Dependencies are not recalled", function(assert) {
 
-		var count = 0;
+		let count = 0;
 
 		function Rebind() {
 
@@ -245,9 +245,9 @@
 				});
 		}
 
-		var rebind = new Rebind();
-		var viewModel = new ViewModel(rebind);
-		var element = new DOMElement(document.body);
+		const rebind = new Rebind();
+		const viewModel = new ViewModel(rebind);
+		const element = new DOMElement(document.body);
 
 		viewModel.applyBinding(element);
 
@@ -268,19 +268,19 @@
 			});
 		}
 
-		var scope = new ScopeObject();
+		const scope = new ScopeObject();
 
-		var viewModel = new ViewModel(scope);
+		const viewModel = new ViewModel(scope);
 		viewModel.applyBinding(new DOMElement(document.body));
 
-		var element = document.querySelector("#scope");
+		const element = document.querySelector("#scope");
 
 		assert.notEqual(element.textContent, "Hello world.");
 	});
 
 	QUnit.test("onBind is called when object is bound", function(assert) {
 
-		var elementId;
+		let elementId;
 
 		function OnBindObject() {
 
@@ -293,7 +293,7 @@
 			};
 		}
 
-		var viewModel = new ViewModel(new OnBindObject());
+		const viewModel = new ViewModel(new OnBindObject());
 		viewModel.applyBinding(new DOMElement(document.body));
 
 		assert.strictEqual(elementId, "on-bind");
@@ -301,7 +301,7 @@
 
 	QUnit.test("onBind is not recalled", function(assert) {
 
-		var count = 0;
+		let count = 0;
 
 		function OnBindOnceObject() {
 
@@ -314,9 +314,9 @@
 			};
 		}
 
-		var onBindOnce = new OnBindOnceObject();
-		var viewModel = new ViewModel(onBindOnce);
-		var body = new DOMElement(document.body);
+		const onBindOnce = new OnBindOnceObject();
+		const viewModel = new ViewModel(onBindOnce);
+		const body = new DOMElement(document.body);
 
 		viewModel.applyBinding(body);
 		viewModel.applyBinding(body);
@@ -326,7 +326,7 @@
 
 	QUnit.test("Properties of unbound objects are tracked.", function(assert) {
 
-		var count = 0;
+		let count = 0;
 
 		function Subproperty() {
 
@@ -343,9 +343,9 @@
 			});
 		}
 
-		var subproperty = new Subproperty();
+		const subproperty = new Subproperty();
 
-		var viewModel = new ViewModel(subproperty);
+		const viewModel = new ViewModel(subproperty);
 		viewModel.applyBinding(new DOMElement(document.body));
 
 		subproperty.subobject.property = "Eh up planet.";
@@ -368,7 +368,7 @@
 			};
 		}
 
-		var viewModel = new ViewModel(new FailObject());
+		const viewModel = new ViewModel(new FailObject());
 		viewModel.applyBinding(new DOMElement(document.body));
 
 		assert.strictEqual(document.querySelector("#fail").innerHTML, "");
@@ -384,7 +384,7 @@
 			};
 		}
 
-		var viewModel = new ViewModel(new MissingObject());
+		const viewModel = new ViewModel(new MissingObject());
 		viewModel.applyBinding(new DOMElement(document.body));
 
 		assert.expect(0);

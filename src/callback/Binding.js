@@ -10,7 +10,7 @@ import ClassesBinding from "./binding/ClassesBinding.js";
 
 function Binding(callbacks) {
 
-	var bindings = [];
+	const bindings = [];
 
 	if (callbacks.text) {
 
@@ -65,7 +65,7 @@ function Binding(callbacks) {
 
 	provider.applyBinding = function(element, model) {
 
-		for (var i = 0; i < bindings.length; i++) {
+		for (let i = 0; i < bindings.length; i++) {
 
 			bindings[i].applyBinding(element, model);
 		}
@@ -73,7 +73,7 @@ function Binding(callbacks) {
 
 	provider.removeBinding = function() {
 
-		for (var i = 0; i < bindings.length; i++) {
+		for (let i = 0; i < bindings.length; i++) {
 
 			bindings[i].removeBinding();
 		}
@@ -84,13 +84,13 @@ function Binding(callbacks) {
 
 function mergeCallbacks(bindings, parentModel) {
 
-	var handle = {};
+	const handle = {};
 
-	for (var i = 0; i < bindings.length; i++) {
+	for (let i = 0; i < bindings.length; i++) {
 
-		var callbacks = bindings[i].call(parentModel);
+		const callbacks = bindings[i].call(parentModel);
 
-		for (var key in callbacks) {
+		for (const key in callbacks) {
 
 			handle[key] = callbacks[key];
 		}

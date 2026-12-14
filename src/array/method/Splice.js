@@ -8,17 +8,17 @@ class Splice {
 
 		this.originalSplice = model.splice;
 
-		var self = this;
+		const self = this;
 
 		model.splice = function(start, deleteCount) {
 
 			start = normaliseStart(model.length, start);
-			var newObjects = [].slice.call(arguments, 2);
+			const newObjects = [].slice.call(arguments, 2);
 
 			removeObjects(model, elements, properties, start, deleteCount);
 			insertObjects(model, elements, properties, propertyType, start, newObjects);
 
-			var spliced = self.originalSplice.apply(this, arguments);
+			const spliced = self.originalSplice.apply(this, arguments);
 			model.subscribableLength = model.length;
 			model.indexOf();
 
@@ -47,12 +47,12 @@ function normaliseStart(length, start) {
 
 function removeObjects(model, elements, properties, start, deleteCount) {
 
-	for (var i = 0; i < elements.length; i++) {
+	for (let i = 0; i < elements.length; i++) {
 
-		var element = elements[i];
-		var end = Math.min(start + deleteCount, model.length) - 1;
+		const element = elements[i];
+		const end = Math.min(start + deleteCount, model.length) - 1;
 
-		for (var j = end; j >= start; j--) {
+		for (let j = end; j >= start; j--) {
 
 			element.removeAtIndex(j);
 		}
@@ -63,16 +63,16 @@ function removeObjects(model, elements, properties, start, deleteCount) {
 
 function insertObjects(model, elements, properties, propertyType, start, newObjects) {
 
-	for (var i = newObjects.length - 1; i >= 0; i--) {
+	for (let i = newObjects.length - 1; i >= 0; i--) {
 
-		var property = new TransientProperty(newObjects[i], propertyType);
+		const property = new TransientProperty(newObjects[i], propertyType);
 
 		properties.splice(start, 0, property);
 
-		for (var j = 0; j < elements.length; j++) {
+		for (let j = 0; j < elements.length; j++) {
 
-			var element = elements[j];
-			var child = element.insertAtIndex(start);
+			const element = elements[j];
+			const child = element.insertAtIndex(start);
 
 			property.applyBinding(child, model);
 		}

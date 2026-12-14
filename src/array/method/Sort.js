@@ -45,7 +45,7 @@ function defaultComparison(a, b) {
 
 function sort(model, elements, properties, comparison) {
 
-	var modelChildrenProperties =
+	const modelChildrenProperties =
 		getModelChildrenProperties(model, elements, properties);
 
 	modelChildrenProperties.sort(function(a, b) {
@@ -58,10 +58,10 @@ function sort(model, elements, properties, comparison) {
 
 function getModelChildrenProperties(model, elements, properties) {
 
-	var allChildren = getAllChildren(elements);
-	var modelChildrenProperties = [];
+	const allChildren = getAllChildren(elements);
+	const modelChildrenProperties = [];
 
-	for (var i = 0; i < model.length; i++) {
+	for (let i = 0; i < model.length; i++) {
 
 		modelChildrenProperties.push({
 
@@ -76,13 +76,13 @@ function getModelChildrenProperties(model, elements, properties) {
 
 function getAllChildren(elements) {
 
-	var allChildren = [];
+	const allChildren = [];
 
-	for (var i = 0; i < elements.length; i++) {
+	for (let i = 0; i < elements.length; i++) {
 
-		var children = elements[i].removeChildren();
+		const children = elements[i].removeChildren();
 
-		for (var j = 0; j < children.length; j++) {
+		for (let j = 0; j < children.length; j++) {
 
 			if (!allChildren[j]) {
 
@@ -98,12 +98,12 @@ function getAllChildren(elements) {
 
 function replaceSortedObjects(model, elements, properties, modelChildrenProperties) {
 
-	for (var i = 0; i < model.length; i++) {
+	for (let i = 0; i < model.length; i++) {
 
 		model[i] = modelChildrenProperties[i].model;
 		properties[i] = modelChildrenProperties[i].property;
 
-		for (var j = 0; j < elements.length; j++) {
+		for (let j = 0; j < elements.length; j++) {
 
 			elements[j].appendChild(modelChildrenProperties[i].children[j]);
 		}

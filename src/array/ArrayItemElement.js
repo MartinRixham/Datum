@@ -9,7 +9,7 @@ class ArrayItemElement {
 
 	clone() {
 
-		var clone = this.element.cloneNode(true);
+		const clone = this.element.cloneNode(true);
 
 		this.number(clone, this.index++);
 
@@ -25,12 +25,12 @@ class ArrayItemElement {
 
 		if (element.hasAttribute("name")) {
 
-			var name = element.getAttribute("name") + "_" + index;
+			const name = element.getAttribute("name") + "_" + index;
 
 			element.setAttribute("name", name);
 		}
 
-		for (var i = 0; i < element.children.length; i++) {
+		for (let i = 0; i < element.children.length; i++) {
 
 			this.number(element.children[i], index);
 		}

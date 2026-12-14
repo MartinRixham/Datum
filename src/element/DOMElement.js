@@ -20,12 +20,12 @@ class DOMElement {
 
 	getMatchingElements(key) {
 
-		var elements = this.element.querySelectorAll("[data-bind=" + key + "]");
-		var elementsArray = [];
+		const elements = this.element.querySelectorAll("[data-bind=" + key + "]");
+		const elementsArray = [];
 
-		for (var i = 0; i < elements.length; i++) {
+		for (let i = 0; i < elements.length; i++) {
 
-			var newElement = new DOMElement(elements[i]);
+			const newElement = new DOMElement(elements[i]);
 
 			if (newElement.isInScope(this.element)) {
 
@@ -92,7 +92,7 @@ class DOMElement {
 
 function isInScope(element, scope) {
 
-	var currentElement = element.parentElement;
+	const currentElement = element.parentElement;
 
 	if (!currentElement) {
 

@@ -6,7 +6,7 @@ class Reverse {
 
 		this.originalReverse = model.reverse;
 
-		var self = this;
+		const self = this;
 
 		model.reverse = function() {
 
@@ -26,10 +26,10 @@ class Reverse {
 
 function reverse(elements, properties) {
 
-	for (var i = 0; i < elements.length; i++) {
+	for (let i = 0; i < elements.length; i++) {
 
-		var element = elements[i];
-		var children = element.removeChildren();
+		const element = elements[i];
+		const children = element.removeChildren();
 
 		element.appendChildren(children.reverse());
 	}

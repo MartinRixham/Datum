@@ -23,18 +23,18 @@
 
 	QUnit.test("Model and element passed on init", function(assert) {
 
-		var receivedModel;
-		var receivedElement;
+		let receivedModel;
+		let receivedElement;
 
-		var init =
+		const init =
 			new InitBinding(function(element) {
 
 				receivedModel = this;
 				receivedElement = element;
 			});
 
-		var element = document.querySelector("#init");
-		var model = {};
+		const element = document.querySelector("#init");
+		const model = {};
 		init.setUpElement(model, element);
 
 		assert.strictEqual(receivedElement, element);
@@ -43,18 +43,18 @@
 
 	QUnit.test("Model and element not passed on update", function(assert) {
 
-		var receivedModel;
-		var receivedElement;
+		let receivedModel;
+		let receivedElement;
 
-		var init =
+		const init =
 			new InitBinding(function(element) {
 
 				receivedModel = this;
 				receivedElement = element;
 			});
 
-		var element = document.querySelector("#update");
-		var model = {};
+		const element = document.querySelector("#update");
+		const model = {};
 		init.updateElement(model, element);
 
 		assert.ok(!receivedElement);
@@ -63,15 +63,15 @@
 
 	QUnit.test("Element not passed on reset", function(assert) {
 
-		var receivedElement;
+		let receivedElement;
 
-		var init =
+		const init =
 			new InitBinding(function(element) {
 
 				receivedElement = element;
 			});
 
-		var element = document.querySelector("#reset");
+		const element = document.querySelector("#reset");
 		init.resetElement(element);
 
 		assert.ok(!receivedElement);
@@ -79,10 +79,10 @@
 
 	QUnit.test("Call test handle", function(assert) {
 
-		var passedModel;
-		var passedElement;
+		let passedModel;
+		let passedElement;
 
-		var init =
+		const init =
 			new InitBinding(function(element) {
 
 				passedModel = this;
@@ -91,9 +91,9 @@
 				return "Hello world..";
 			});
 
-		var model = {};
-		var element = document.querySelector("#test");
-		var result = init.test(model).init(element);
+		const model = {};
+		const element = document.querySelector("#test");
+		const result = init.test(model).init(element);
 
 		assert.strictEqual(result, "Hello world..");
 		assert.strictEqual(passedModel, model);

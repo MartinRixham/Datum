@@ -15,7 +15,7 @@ Datum.js is agnostic about how you do this.
 The view model is a single JavaScript object that contains all of the data that will be displayed on the web page and all of the logic for interacting with the web page.
 You tell Datum.js what object this is by passing it to a constructor called `BindingRoot`.
 
-    var viewModel = {};
+    const viewModel = {};
     
     new BindingRoot(viewModel);
     
@@ -28,7 +28,7 @@ The data properties contain the data that define the state of the view model.
 The bindings are special objects that define how that data is displayed on the page.
 You can create a binding using the `Binding` constructor.
 
-    var viewModel = {
+    const viewModel = {
     
         myDatum: "Hello world.",
         myBinding: new Binding()
@@ -53,7 +53,7 @@ To make something happen you need to construct the binding with a callback.
 There are a few different callbacks you can use.
 The one called `text` is used to put text on the page.
 
-    var viewModel = {
+    const viewModel = {
     
         myDatum: "Hello world.",
         myBinding: new Binding({
@@ -76,7 +76,7 @@ In the example above you can change the text on the page by assigning to the `my
 The text callback has a parameter which is the element to which it is bound.
 You can also create a text binding using the `Text` constructor, but generally it is more useful to use the `Binding` constructor so you can also pass it some of the callbacks described below.
 
-    var viewModel = {
+    const viewModel = {
     
         myDatum: "Hello world.",
         myBinding: new Text(function(element) { return this.myDatum; })
@@ -98,7 +98,7 @@ The second parameter is always the element to which it is bound.
 </body>
 ```
 ```
-var viewModel = {
+const viewModel = {
 
     myDatum: "Hello world.",
     myBinding: new Binding({
@@ -131,7 +131,7 @@ Again the element is passed as the first parameter and there is also a `Click` c
 </body>
 ```
 ```
-var viewModel = {
+const viewModel = {
 
     myDatum: "The text on the button",
     myBinding: new Binding({
@@ -167,7 +167,7 @@ Objects are bound to elements in the same way as bindings by putting a `data-bin
 </body>
 ```
 ```
-var viewModel = {
+const viewModel = {
 
     mySubobject: {
 
@@ -205,7 +205,7 @@ This way the template can be placed straight inside the element to which the vie
 To facilitate this when applying the object binding Datum.js will look for and call a method called `onBind` if it exists on the object being bound.
 The element to which the object was just bound is passed as the first parameter to `onBind` so a new template can be easily placed inside the element.
 
-    var viewModel = {
+    const viewModel = {
 
         onBind: function(element) {
 
@@ -227,14 +227,14 @@ It is common to want to be able to turn objects into JSON to send to the server.
 For this reason Datum.js attaches a `toJSON` method to each object in the view model.
 This method returns an object containing only data properties that can be easily stringified and sent to the server.
 
-    var viewModel = {
+    const viewModel = {
     
         datum: "Hello world."
     };
     
     new BindingRoot(viewModel);
 
-    var jsonString = JSON.stringify(viewModel);
+    const jsonString = JSON.stringify(viewModel);
 
 If an object contains data that should not be serialised then it can implement its own `toJSON` method.
 This method should return an object that contains just its serialisable data.
@@ -254,7 +254,7 @@ The array binding is quite like the object binding except the contents of the el
 </body>
 ```
 ```
-var viewModel = {
+const viewModel = {
 
     array: [
 
@@ -290,7 +290,7 @@ Note that the children of the element to which the array is bound are the elemen
 The *classes binding* allows you to add and remove CSS classes from elements.
 It requires an object containing callbacks named for the classes to be added or removed.
 
-    var viewModel = {
+    const viewModel = {
 
         myBinding: new Binding({
         
@@ -308,7 +308,7 @@ It requires an object containing callbacks named for the classes to be added or 
 
 The *events binding* registers event handlers on an element.
 
-    var viewModel = {
+    const viewModel = {
 
         myBinding: new Binding({
         
@@ -339,9 +339,9 @@ The *destroy callback* is called when the binding is removed from an element.
 In order to simulate user interaction Datum.js provides test handles that can be called programmatically.
 To retrieve a test handle simply call a binding as a function.
 
-    var binding = new Click(function() { alert("clicked!"); });
+    const binding = new Click(function() { alert("clicked!"); });
 
-    var testHandle = binding();
+    const testHandle = binding();
 
 The test handle gives you access to the callbacks you used to construct the binding.
 
@@ -349,7 +349,7 @@ The test handle gives you access to the callbacks you used to construct the bind
 
 A typical test might look like the following.
 
-    var viewModel = {
+    const viewModel = {
 
         label: "click me",
         button: new Binding({
@@ -359,11 +359,11 @@ A typical test might look like the following.
         })
     };
 
-    var testHandle = viewModel.button();
+    const testHandle = viewModel.button();
 
     testHandle.click();
 
-    var buttonLabel = testHandle.text();
+    const buttonLabel = testHandle.text();
 
     assertEqual(buttonLabel, "clicked!");
 

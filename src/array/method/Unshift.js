@@ -8,15 +8,15 @@ class Unshift {
 
 		this.originalUnshift = model.unshift;
 
-		var self = this;
+		const self = this;
 
 		model.unshift = function() {
 
 			self.originalUnshift.apply(this, arguments);
 
-			for (var i = arguments.length - 1; i >= 0; i--) {
+			for (let i = arguments.length - 1; i >= 0; i--) {
 
-				var property = new TransientProperty(arguments[i], propertyType);
+				const property = new TransientProperty(arguments[i], propertyType);
 
 				unshift(model, elements, properties, property);
 			}
@@ -36,10 +36,10 @@ function unshift(model, elements, properties, property) {
 
 	properties.unshift(property);
 
-	for (var j = 0; j < elements.length; j++) {
+	for (let j = 0; j < elements.length; j++) {
 
-		var element = elements[j];
-		var child = element.prepend();
+		const element = elements[j];
+		const child = element.prepend();
 
 		property.applyBinding(child, model);
 	}

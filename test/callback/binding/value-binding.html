@@ -24,15 +24,15 @@
 
 	QUnit.test("Init value", function(assert) {
 
-		var receivedValue;
+		let receivedValue;
 
-		var value =
+		const value =
 			new ValueBinding(function(value) {
 
 				receivedValue = value;
 			});
 
-		var element = document.querySelector("#init");
+		const element = document.querySelector("#init");
 		value.setUpElement(null, element);
 		element.dispatchEvent(new Event("change"));
 
@@ -41,13 +41,13 @@
 
 	QUnit.test("Update value", function(assert) {
 
-		var value =
+		const value =
 			new ValueBinding(function() {
 
 				return "Hello world.";
 			});
 
-		var element = document.querySelector("#update");
+		const element = document.querySelector("#update");
 		value.updateElement(null, element);
 
 		assert.strictEqual(document.querySelector("#update").value, "Hello world.");
@@ -55,15 +55,15 @@
 
 	QUnit.test("Reset value", function(assert) {
 
-		var receivedValue;
+		let receivedValue;
 
-		var value =
+		const value =
 			new ValueBinding(function(value) {
 
 				receivedValue = value;
 			});
 
-		var element = document.querySelector("#reset");
+		const element = document.querySelector("#reset");
 		value.setUpElement(null, element);
 		value.resetElement(element);
 		element.dispatchEvent(new Event("change"));
@@ -74,18 +74,18 @@
 
 	QUnit.test("Model and element passed on update", function(assert) {
 
-		var receivedModel;
-		var receivedElement;
+		let receivedModel;
+		let receivedElement;
 
-		var value =
+		const value =
 			new ValueBinding(function(value, element) {
 
 				receivedModel = this;
 				receivedElement = element;
 			});
 
-		var element = document.querySelector("#callback");
-		var model = {};
+		const element = document.querySelector("#callback");
+		const model = {};
 		value.updateElement(model, element);
 
 		assert.strictEqual(receivedElement, element);
@@ -94,11 +94,11 @@
 
 	QUnit.test("Call test handle", function(assert) {
 
-		var passedModel;
-		var passedValue;
-		var passedElement;
+		let passedModel;
+		let passedValue;
+		let passedElement;
 
-		var binding =
+		const binding =
 			new ValueBinding(function(value, element) {
 
 				passedModel = this;
@@ -108,10 +108,10 @@
 				return "Hello world..";
 			});
 
-		var model = {};
-		var value = "thingy";
-		var element = document.querySelector("#test");
-		var result = binding.test(model).value(value, element);
+		const model = {};
+		const value = "thingy";
+		const element = document.querySelector("#test");
+		const result = binding.test(model).value(value, element);
 
 		assert.strictEqual(result, "Hello world..");
 		assert.strictEqual(passedModel, model);

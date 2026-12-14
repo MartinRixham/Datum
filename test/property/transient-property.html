@@ -26,7 +26,7 @@
 
 		this.arrayBindingWasApplied = false;
 
-		var self = this;
+		const self = this;
 
 		this.createViewModel = function() {
 
@@ -53,9 +53,9 @@
 
 	QUnit.test("A string is not a view model", function(assert) {
 
-		var propertyType = new FakePropertyType();
-		var property = new TransientProperty("thingy", propertyType);
-		var element = new DOMElement(document.body);
+		const propertyType = new FakePropertyType();
+		const property = new TransientProperty("thingy", propertyType);
+		const element = new DOMElement(document.body);
 
 		property.applyBinding(element, "key", { key: "thingy" });
 
@@ -65,9 +65,9 @@
 
 	QUnit.test("An empty object is a view model", function(assert) {
 
-		var propertyType = new FakePropertyType();
-		var property = new TransientProperty({}, propertyType);
-		var element = new DOMElement(document.body);
+		const propertyType = new FakePropertyType();
+		const property = new TransientProperty({}, propertyType);
+		const element = new DOMElement(document.body);
 
 		property.applyBinding(element, "key", { key: {} });
 
@@ -77,10 +77,10 @@
 
 	QUnit.test("A binding is not a view model", function(assert) {
 
-		var propertyType = new FakePropertyType();
-		var text = new Text(function() { return ""; });
-		var property = new TransientProperty(text, propertyType);
-		var element = new DOMElement(document.querySelector("#key"));
+		const propertyType = new FakePropertyType();
+		const text = new Text(function() { return ""; });
+		const property = new TransientProperty(text, propertyType);
+		const element = new DOMElement(document.querySelector("#key"));
 
 		property.applyBinding(element, "key", { key: text });
 
@@ -90,9 +90,9 @@
 
 	QUnit.test("A function is not anything", function(assert) {
 
-		var propertyType = new FakePropertyType();
-		var property = new TransientProperty(function() {}, propertyType);
-		var element = new DOMElement(document.body);
+		const propertyType = new FakePropertyType();
+		const property = new TransientProperty(function() {}, propertyType);
+		const element = new DOMElement(document.body);
 
 		property.applyBinding(element, "key", { key: function() {} });
 
@@ -102,9 +102,9 @@
 
 	QUnit.test("null is not a view model", function(assert) {
 
-		var propertyType = new FakePropertyType();
-		var property = new TransientProperty(null, propertyType);
-		var element = new DOMElement(document.body);
+		const propertyType = new FakePropertyType();
+		const property = new TransientProperty(null, propertyType);
+		const element = new DOMElement(document.body);
 
 		property.applyBinding(element, "key", { key: null });
 
@@ -114,9 +114,9 @@
 
 	QUnit.test("An array is not a view model", function(assert) {
 
-		var propertyType = new FakePropertyType();
-		var property = new TransientProperty([], propertyType);
-		var element = new DOMElement(document.body);
+		const propertyType = new FakePropertyType();
+		const property = new TransientProperty([], propertyType);
+		const element = new DOMElement(document.body);
 
 		property.applyBinding(element, "key", { key: [] });
 

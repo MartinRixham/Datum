@@ -26,7 +26,7 @@
 
 	QUnit.test("Bind to inserted element", function(assert) {
 
-		var done = assert.async();
+		const done = assert.async();
 
 		function TextObject() {
 
@@ -39,9 +39,9 @@
 			});
 		}
 
-		var root = new BindingRoot(new TextObject());
+		const root = new BindingRoot(new TextObject());
 
-		var div = document.createElement("div");
+		const div = document.createElement("div");
 		div.id = "test-div";
 		div.setAttribute("data-bind", "test");
 
@@ -59,13 +59,13 @@
 
 	QUnit.test("Bind datum to inserted element", function(assert) {
 
-		var done = assert.async();
+		const done = assert.async();
 
 		function TextObject() {
 
 			this.datum = null;
 
-			var self = this;
+			const self = this;
 
 			this.test = new Binding({
 
@@ -76,11 +76,11 @@
 			});
 		}
 
-		var textObject = new TextObject();
+		const textObject = new TextObject();
 
-		var root = new BindingRoot(textObject);
+		const root = new BindingRoot(textObject);
 
-		var div = document.createElement("div");
+		const div = document.createElement("div");
 		div.id = "test-div";
 		div.setAttribute("data-bind", "test");
 
@@ -100,9 +100,9 @@
 
 	QUnit.test("Bind to replaced element", function(assert) {
 
-		var done = assert.async();
+		const done = assert.async();
 
-		var firstDiv = document.createElement("div");
+		const firstDiv = document.createElement("div");
 		firstDiv.id = "first";
 		firstDiv.setAttribute("data-bind", "test");
 
@@ -119,9 +119,9 @@
 			});
 		}
 
-		var root = new BindingRoot(new TextObject());
+		const root = new BindingRoot(new TextObject());
 
-		var div = document.createElement("div");
+		const div = document.createElement("div");
 		div.id = "test-div";
 		div.setAttribute("data-bind", "test");
 
@@ -140,14 +140,14 @@
 
 	QUnit.test("Bind value to replaced element", function(assert) {
 
-		var done = assert.async();
+		const done = assert.async();
 
-		var firstInput = document.createElement("input");
+		const firstInput = document.createElement("input");
 		firstInput.id = "first";
 		firstInput.setAttribute("type", "text");
 		firstInput.setAttribute("data-bind", "test");
 
-		var fixture = document.querySelector("#qunit-fixture");
+		const fixture = document.querySelector("#qunit-fixture");
 		fixture.appendChild(firstInput);
 
 		function ValueObject() {
@@ -168,10 +168,10 @@
 			});
 		}
 
-		var valueObject = new ValueObject();
-		var root = new BindingRoot(valueObject);
+		const valueObject = new ValueObject();
+		const root = new BindingRoot(valueObject);
 
-		var secondInput = document.createElement("input");
+		const secondInput = document.createElement("input");
 		secondInput.id = "test-div";
 		secondInput.setAttribute("type", "text");
 		secondInput.setAttribute("data-bind", "test");
@@ -181,7 +181,7 @@
 
 		setTimeout(function() {
 
-			var element = document.querySelector("#test-div");
+			const element = document.querySelector("#test-div");
 			element.value = "Hello world.";
 			element.dispatchEvent(new Event("change"));
 		});
@@ -197,9 +197,9 @@
 
 	QUnit.test("Bindings outside of the mutation are not reapplied", function(assert) {
 
-		var done = assert.async();
+		const done = assert.async();
 
-		var count = 0;
+		let count = 0;
 
 		function OuterObject() {
 
@@ -225,13 +225,13 @@
 			};
 		}
 
-		var root = new BindingRoot(new OuterObject());
+		const root = new BindingRoot(new OuterObject());
 
-		var div = document.createElement("div");
+		const div = document.createElement("div");
 		div.id = "third";
 		div.setAttribute("data-bind", "second");
 
-		var inner = document.querySelector("#inner");
+		const inner = document.querySelector("#inner");
 
 		inner.appendChild(div);
 
@@ -248,7 +248,7 @@
 
 	QUnit.test("Bind init callback on second try", function(assert) {
 
-		var done = assert.async();
+		const done = assert.async();
 
 		function InitObject() {
 
@@ -259,13 +259,13 @@
 				});
 		}
 
-		var root = new BindingRoot(new InitObject());
+		const root = new BindingRoot(new InitObject());
 
-		var element = document.querySelector("#init");
+		const element = document.querySelector("#init");
 
 		assert.strictEqual(element.innerHTML, "");
 
-		var child = document.createElement("DIV");
+		const child = document.createElement("DIV");
 		child.dataset.bind = "init";
 
 		element.appendChild(child);

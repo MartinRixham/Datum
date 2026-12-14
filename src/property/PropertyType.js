@@ -11,7 +11,7 @@ class PropertyType {
 
 	injectProperty(property, model, key) {
 
-		var datum = new Datum(property);
+		const datum = new Datum(property);
 
 		Object.defineProperty(model, key, {
 

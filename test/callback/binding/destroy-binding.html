@@ -23,18 +23,18 @@
 
 	QUnit.test("Model and element not passed on init", function(assert) {
 
-		var receivedModel;
-		var receivedElement;
+		let receivedModel;
+		let receivedElement;
 
-		var destroy =
+		const destroy =
 			new DestroyBinding(function(element) {
 
 				receivedModel = this;
 				receivedElement = element;
 			});
 
-		var element = document.querySelector("#init");
-		var model = {};
+		const element = document.querySelector("#init");
+		const model = {};
 		destroy.setUpElement(model, element);
 
 		assert.ok(!receivedElement);
@@ -43,18 +43,18 @@
 
 	QUnit.test("Model and element not passed on update", function(assert) {
 
-		var receivedModel;
-		var receivedElement;
+		let receivedModel;
+		let receivedElement;
 
-		var destroy =
+		const destroy =
 			new DestroyBinding(function(element) {
 
 				receivedModel = this;
 				receivedElement = element;
 			});
 
-		var element = document.querySelector("#update");
-		var model = {};
+		const element = document.querySelector("#update");
+		const model = {};
 		destroy.updateElement(model, element);
 
 		assert.ok(!receivedElement);
@@ -63,18 +63,18 @@
 
 	QUnit.test("Model and element passed on reset", function(assert) {
 
-		var receivedModel;
-		var receivedElement;
+		let receivedModel;
+		let receivedElement;
 
-		var destroy =
+		const destroy =
 			new DestroyBinding(function(element) {
 
 				receivedModel = this;
 				receivedElement = element;
 			});
 
-		var element = document.querySelector("#callback");
-		var model = {};
+		const element = document.querySelector("#callback");
+		const model = {};
 
 		destroy.setUpElement(model);
 		destroy.resetElement(element);
@@ -85,10 +85,10 @@
 
 	QUnit.test("Call test handle", function(assert) {
 
-		var passedModel;
-		var passedElement;
+		let passedModel;
+		let passedElement;
 
-		var destroy =
+		const destroy =
 			new DestroyBinding(function(element) {
 
 				passedModel = this;
@@ -97,9 +97,9 @@
 				return "Hello world..";
 			});
 
-		var model = {};
-		var element = document.querySelector("#test");
-		var result = destroy.test(model).destroy(element);
+		const model = {};
+		const element = document.querySelector("#test");
+		const result = destroy.test(model).destroy(element);
 
 		assert.strictEqual(result, "Hello world..");
 		assert.strictEqual(passedModel, model);

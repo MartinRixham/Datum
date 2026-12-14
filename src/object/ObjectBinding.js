@@ -15,9 +15,9 @@ class ObjectBinding {
 
 	applyBinding(element, model, name) {
 
-		var removed = this.boundElements.removeOld();
+		const removed = this.boundElements.removeOld();
 
-		for (var i = 0; i < removed.length; i++) {
+		for (let i = 0; i < removed.length; i++) {
 
 			removed[i].replaceChildren();
 		}
@@ -45,7 +45,7 @@ class ObjectBinding {
 
 	#updateElement(element, model) {
 
-		var objectElement = this.boundElements.getElementEqualTo(element);
+		const objectElement = this.boundElements.getElementEqualTo(element);
 
 		if (model) {
 
@@ -64,7 +64,7 @@ class ObjectBinding {
 
 	#createCallback(scope, element) {
 
-		var running = false;
+		let running = false;
 
 		function callback() {
 
@@ -81,9 +81,9 @@ class ObjectBinding {
 
 	removeBinding() {
 
-		var elements = this.boundElements.empty();
+		const elements = this.boundElements.empty();
 
-		for (var i = 0; i < elements.length; i++) {
+		for (let i = 0; i < elements.length; i++) {
 
 			elements[i].replaceChildren();
 		}

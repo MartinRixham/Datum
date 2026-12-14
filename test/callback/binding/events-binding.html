@@ -22,10 +22,10 @@
 
 	QUnit.test("Init click", function(assert) {
 
-		var receivedEvent;
-		var receivedElement;
+		let receivedEvent;
+		let receivedElement;
 
-		var click =
+		const click =
 			new EventsBinding({
 
 				click: function(event, element) {
@@ -35,7 +35,7 @@
 				}
 			});
 
-		var element = document.querySelector("#init");
+		const element = document.querySelector("#init");
 		click.setUpElement(null, element);
 		element.dispatchEvent(new Event("click"));
 
@@ -45,9 +45,9 @@
 
 	QUnit.test("Reset click", function(assert) {
 
-		var clicked;
+		let clicked;
 
-		var click =
+		const click =
 			new EventsBinding({
 
 				click: function() {
@@ -56,7 +56,7 @@
 				}
 			});
 
-		var element = document.querySelector("#init");
+		const element = document.querySelector("#init");
 		click.setUpElement(null, element);
 		click.resetElement(element);
 		element.dispatchEvent(new Event("click"));
@@ -66,10 +66,10 @@
 
 	QUnit.test("Call test handle", function(assert) {
 
-		var passedModel;
-		var passedElement;
+		let passedModel;
+		let passedElement;
 
-		var binding =
+		const binding =
 			new EventsBinding({
 
 				click: function(element) {
@@ -81,9 +81,9 @@
 				}
 			});
 
-		var model = {};
-		var element = document.querySelector("#test");
-		var result = binding.test(model).events.click(element);
+		const model = {};
+		const element = document.querySelector("#test");
+		const result = binding.test(model).events.click(element);
 
 		assert.strictEqual(result, "Hello world.");
 		assert.strictEqual(passedModel, model);

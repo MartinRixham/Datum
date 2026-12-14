@@ -26,15 +26,15 @@
 
 	QUnit.test("Element set with no elements", function(assert) {
 
-		var elementSet = new Elements();
+		const elementSet = new Elements();
 
 		assert.strictEqual(elementSet.get().length, 0);
 	});
 
 	QUnit.test("Element set with one element", function(assert) {
 
-		var elementSet = new Elements();
-		var element = new FakeDOMElement();
+		const elementSet = new Elements();
+		const element = new FakeDOMElement();
 
 		elementSet.add(element);
 
@@ -44,9 +44,9 @@
 
 	QUnit.test("Element set with two elements", function(assert) {
 
-		var elementSet = new Elements();
-		var firstElement = new FakeDOMElement();
-		var secondElement = new FakeDOMElement();
+		const elementSet = new Elements();
+		const firstElement = new FakeDOMElement();
+		const secondElement = new FakeDOMElement();
 
 		elementSet.add(firstElement);
 		elementSet.add(secondElement);
@@ -58,14 +58,14 @@
 
 	QUnit.test("Remove old element from set", function(assert) {
 
-		var elementSet = new Elements();
-		var newElement = new FakeDOMElement();
-		var oldElement = new FakeDOMElement(true);
+		const elementSet = new Elements();
+		const newElement = new FakeDOMElement();
+		const oldElement = new FakeDOMElement(true);
 
 		elementSet.add(newElement);
 		elementSet.add(oldElement);
 
-		var removed = elementSet.removeOld();
+		const removed = elementSet.removeOld();
 
 		assert.strictEqual(removed.length, 1);
 		assert.ok(removed[0].equals(oldElement));
@@ -76,14 +76,14 @@
 
 	QUnit.test("Get matching element", function(assert) {
 
-		var elementSet = new Elements();
-		var unequalElement = { equals: function() { return false; } };
-		var equalElement = { equals: function() { return true; } };
+		const elementSet = new Elements();
+		const unequalElement = { equals: function() { return false; } };
+		const equalElement = { equals: function() { return true; } };
 
 		elementSet.add(unequalElement);
 		elementSet.add(equalElement);
 
-		var element =
+		const element =
 			elementSet.getElementEqualTo({
 
 				equals: function(other) { return other.equals(); }
@@ -94,8 +94,8 @@
 
 	QUnit.test("Remove element from set", function(assert) {
 
-		var elementSet = new Elements();
-		var element = new FakeDOMElement();
+		const elementSet = new Elements();
+		const element = new FakeDOMElement();
 
 		elementSet.add(element);
 		elementSet.empty();

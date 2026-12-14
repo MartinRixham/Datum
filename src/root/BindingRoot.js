@@ -2,7 +2,7 @@ import ViewModel from "../object/ViewModel.js";
 import DOMWatcher from "./DOMWatcher.js";
 import DOMElement from "../element/DOMElement.js";
 
-var flag = false;
+let flag = false;
 
 function BindingRoot(model) {
 
@@ -33,10 +33,10 @@ function BindingRoot(model) {
 		}
 	})();
 
-	var rootViewModel = new ViewModel(model);
+	const rootViewModel = new ViewModel(model);
 	rootViewModel.applyBinding(new DOMElement(document.body));
 
-	var domWatcher = new DOMWatcher(document.body);
+	const domWatcher = new DOMWatcher(document.body);
 
 	function disconnect() {
 

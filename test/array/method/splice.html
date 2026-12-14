@@ -83,16 +83,16 @@
 
 	QUnit.test("Splice element to array", function(assert) {
 
-		var model = [{}];
-		var element = new DOMElement(document.querySelector("#add"));
-		var elements = [element.toArrayElement(1)];
-		var properties = [{}];
+		const model = [{}];
+		const element = new DOMElement(document.querySelector("#add"));
+		const elements = [element.toArrayElement(1)];
+		const properties = [{}];
 
 		new Splice(model, elements, properties, new FakePropertyType());
 
 		model.splice(0, 0, {});
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(model.length, 2);
 		assert.strictEqual(children.length, 2);
@@ -102,10 +102,10 @@
 
 	QUnit.test("Splice element to empty array", function(assert) {
 
-		var model = [];
-		var element = new DOMElement(document.querySelector("#empty"));
-		var elements = [element.toArrayElement(0)];
-		var properties = [];
+		const model = [];
+		const element = new DOMElement(document.querySelector("#empty"));
+		const elements = [element.toArrayElement(0)];
+		const properties = [];
 
 		new Splice(model, elements, properties, new FakePropertyType());
 
@@ -118,16 +118,16 @@
 
 	QUnit.test("Splice element to middle of array", function(assert) {
 
-		var model = [{}, {}];
-		var element = new DOMElement(document.querySelector("#middle"));
-		var elements = [element.toArrayElement(2)];
-		var properties = [{}, {}];
+		const model = [{}, {}];
+		const element = new DOMElement(document.querySelector("#middle"));
+		const elements = [element.toArrayElement(2)];
+		const properties = [{}, {}];
 
 		new Splice(model, elements, properties, new FakePropertyType());
 
 		model.splice(1, 0, new Text(function() { return "Hello world."; }));
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(model.length, 3);
 		assert.strictEqual(children.length, 3);
@@ -137,10 +137,10 @@
 
 	QUnit.test("Splice two elements to array", function(assert) {
 
-		var model = [{}];
-		var element = new DOMElement(document.querySelector("#two"));
-		var elements = [element.toArrayElement(1)];
-		var properties = [{}];
+		const model = [{}];
+		const element = new DOMElement(document.querySelector("#two"));
+		const elements = [element.toArrayElement(1)];
+		const properties = [{}];
 
 		new Splice(model, elements, properties, new FakePropertyType());
 
@@ -150,7 +150,7 @@
 			new Text(function() { return "one"; }),
 			new Text(function() { return "two"; }));
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(model.length, 3);
 		assert.strictEqual(children.length, 3);
@@ -160,10 +160,10 @@
 
 	QUnit.test("Bind spliced element", function(assert) {
 
-		var model = [{}];
-		var element = new DOMElement(document.querySelector("#bind"));
-		var elements = [element.toArrayElement(1)];
-		var properties = [{}];
+		const model = [{}];
+		const element = new DOMElement(document.querySelector("#bind"));
+		const elements = [element.toArrayElement(1)];
+		const properties = [{}];
 
 		new Splice(model, elements, properties, new FakePropertyType());
 
@@ -175,20 +175,20 @@
 
 	QUnit.test("Splice element beyond end of array", function(assert) {
 
-		var model = [{}, {}];
-		var element = new DOMElement(document.querySelector("#beyond"));
-		var elements = [element.toArrayElement(2)];
-		var properties = [{}, {}];
+		const model = [{}, {}];
+		const element = new DOMElement(document.querySelector("#beyond"));
+		const elements = [element.toArrayElement(2)];
+		const properties = [{}, {}];
 
 		new Splice(model, elements, properties, new FakePropertyType());
 
-		var newObject = new Text(function() { return "Hello world."; });
+		const newObject = new Text(function() { return "Hello world."; });
 		model.splice(5, 0, newObject);
 
 		assert.strictEqual(model.length, 3);
 		assert.strictEqual(model[2], newObject);
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(children.length, 3);
 		assert.strictEqual(children[2].innerText, "Hello world.");
@@ -199,20 +199,20 @@
 
 	QUnit.test("Splice element with negative index", function(assert) {
 
-		var model = [{}, {}];
-		var element = new DOMElement(document.querySelector("#negative"));
-		var elements = [element.toArrayElement(2)];
-		var properties = [{}, {}];
+		const model = [{}, {}];
+		const element = new DOMElement(document.querySelector("#negative"));
+		const elements = [element.toArrayElement(2)];
+		const properties = [{}, {}];
 
 		new Splice(model, elements, properties, new FakePropertyType());
 
-		var newObject = new Text(function() { return "Hello world."; });
+		const newObject = new Text(function() { return "Hello world."; });
 		model.splice(-2, 0, newObject);
 
 		assert.strictEqual(model.length, 3);
 		assert.strictEqual(model[0], newObject);
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(children.length, 3);
 		assert.strictEqual(children[0].innerText, "Hello world.");
@@ -223,20 +223,20 @@
 
 	QUnit.test("Splice element with very large negative index", function(assert) {
 
-		var model = [{}, {}];
-		var element = new DOMElement(document.querySelector("#too-negative"));
-		var elements = [element.toArrayElement(2)];
-		var properties = [{}, {}];
+		const model = [{}, {}];
+		const element = new DOMElement(document.querySelector("#too-negative"));
+		const elements = [element.toArrayElement(2)];
+		const properties = [{}, {}];
 
 		new Splice(model, elements, properties, new FakePropertyType());
 
-		var newObject = new Text(function() { return "Hello world."; });
+		const newObject = new Text(function() { return "Hello world."; });
 		model.splice(-20000000000, 0, newObject);
 
 		assert.strictEqual(model.length, 3);
 		assert.strictEqual(model[0], newObject);
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(children.length, 3);
 		assert.strictEqual(children[0].innerText, "Hello world.");
@@ -247,15 +247,15 @@
 
 	QUnit.test("Remove element from array", function(assert) {
 
-		var object = {};
-		var model = [object];
-		var element = new DOMElement(document.querySelector("#remove"));
-		var elements = [element.toArrayElement(1)];
-		var properties = [{}];
+		const object = {};
+		const model = [object];
+		const element = new DOMElement(document.querySelector("#remove"));
+		const elements = [element.toArrayElement(1)];
+		const properties = [{}];
 
 		new Splice(model, elements, properties, new FakePropertyType());
 
-		var spliced = model.splice(0, 1);
+		const spliced = model.splice(0, 1);
 
 		assert.strictEqual(model.length, 0);
 		assert.strictEqual(spliced.length, 1);
@@ -266,10 +266,10 @@
 
 	QUnit.test("Remove two elements from array", function(assert) {
 
-		var model = [{}, {}];
-		var element = new DOMElement(document.querySelector("#remove-two"));
-		var elements = [element.toArrayElement(2)];
-		var properties = [{}, {}];
+		const model = [{}, {}];
+		const element = new DOMElement(document.querySelector("#remove-two"));
+		const elements = [element.toArrayElement(2)];
+		const properties = [{}, {}];
 		new Splice(model, elements, properties, new FakePropertyType());
 
 		model.splice(0, 2);
@@ -281,10 +281,10 @@
 
 	QUnit.test("Remove first element from array", function(assert) {
 
-		var model = [{}, {}];
-		var element = new DOMElement(document.querySelector("#remove-first"));
-		var elements = [element.toArrayElement(2)];
-		var properties = ["first", "second"];
+		const model = [{}, {}];
+		const element = new DOMElement(document.querySelector("#remove-first"));
+		const elements = [element.toArrayElement(2)];
+		const properties = ["first", "second"];
 
 		new Splice(model, elements, properties, new FakePropertyType());
 
@@ -298,16 +298,16 @@
 
 	QUnit.test("Remove second element from array", function(assert) {
 
-		var model = [{}, {}];
-		var element = new DOMElement(document.querySelector("#remove-second"));
-		var elements = [element.toArrayElement(2)];
-		var properties = ["first", "second"];
+		const model = [{}, {}];
+		const element = new DOMElement(document.querySelector("#remove-second"));
+		const elements = [element.toArrayElement(2)];
+		const properties = ["first", "second"];
 
 		new Splice(model, elements, properties, new FakePropertyType());
 
 		model.splice(1, 1);
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(model.length, 1);
 		assert.strictEqual(children.length, 1);
@@ -318,16 +318,16 @@
 
 	QUnit.test("Remove element beyond end of array", function(assert) {
 
-		var model = [{}, {}];
-		var element = new DOMElement(document.querySelector("#remove-beyond"));
-		var elements = [element.toArrayElement(2)];
-		var properties = ["first", "second"];
+		const model = [{}, {}];
+		const element = new DOMElement(document.querySelector("#remove-beyond"));
+		const elements = [element.toArrayElement(2)];
+		const properties = ["first", "second"];
 
 		new Splice(model, elements, properties, new FakePropertyType());
 
 		model.splice(1, 2);
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(model.length, 1);
 		assert.strictEqual(children.length, 1);
@@ -338,18 +338,18 @@
 
 	QUnit.test("Splice element when unbound", function(assert) {
 
-		var model = [{}];
-		var element = new DOMElement(document.querySelector("#unbind"));
-		var elements = [element.toArrayElement(1)];
-		var properties = [{}];
+		const model = [{}];
+		const element = new DOMElement(document.querySelector("#unbind"));
+		const elements = [element.toArrayElement(1)];
+		const properties = [{}];
 
-		var splice = new Splice(model, elements, properties, new FakePropertyType());
+		const splice = new Splice(model, elements, properties, new FakePropertyType());
 
 		splice.unbind();
 
 		model.splice(0, 0, {});
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(model.length, 2);
 		assert.strictEqual(children.length, 1);

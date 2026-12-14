@@ -1,14 +1,14 @@
 // Bundles the ES modules in src into a UMD bundle, an ES module bundle
 // and minified copies of each.
-var path = require("path");
-var esbuild = require("esbuild");
+const path = require("path");
+const esbuild = require("esbuild");
 
-var entryPoint = path.resolve(__dirname, "../src/index.js");
-var target = path.resolve(__dirname, "../target");
+const entryPoint = path.resolve(__dirname, "../src/index.js");
+const target = path.resolve(__dirname, "../target");
 
 // The UMD wrapper exposes the library as a function which constructs a Datum
 // and which also carries every export as a property.
-var umdBanner = [
+const umdBanner = [
 	"(function(factory) {",
 	"",
 	"\tif (typeof define === \"function\" && define.amd) {",
@@ -21,9 +21,9 @@ var umdBanner = [
 	"\t}",
 	"\telse {",
 	"",
-	"\t\tvar result = factory();",
+	"\t\tconst result = factory();",
 	"",
-	"\t\tfor (var key in result) {",
+	"\t\tfor (const key in result) {",
 	"",
 	"\t\t\tthis[key] = result[key];",
 	"\t\t}",
@@ -32,11 +32,11 @@ var umdBanner = [
 	""
 ].join("\n");
 
-var umdFooter = [
+const umdFooter = [
 	"",
-	"var context = function() { return datum.Datum.apply(this, arguments); };",
+	"const context = function() { return datum.Datum.apply(this, arguments); };",
 	"",
-	"for (var key in datum) {",
+	"for (const key in datum) {",
 	"",
 	"\tcontext[key] = datum[key];",
 	"}",
@@ -46,7 +46,7 @@ var umdFooter = [
 	""
 ].join("\n");
 
-var common = {
+const common = {
 	entryPoints: [entryPoint],
 	bundle: true,
 	target: "es2015",

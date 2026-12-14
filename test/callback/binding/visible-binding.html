@@ -24,48 +24,48 @@
 
 	QUnit.test("Set invisible", function(assert) {
 
-		var visible =
+		const visible =
 			new VisibleBinding(function() {
 
 				return false;
 			});
 
-		var element = document.querySelector("#invisible");
+		const element = document.querySelector("#invisible");
 		visible.updateElement(null, element);
-		var display = document.querySelector("#invisible").style.display;
+		const display = document.querySelector("#invisible").style.display;
 
 		assert.strictEqual(display, "none");
 	});
 
 	QUnit.test("Set visible", function(assert) {
 
-		var visible =
+		const visible =
 			new VisibleBinding(function() {
 
 				return true;
 			});
 
-		var element = document.querySelector("#visible");
+		const element = document.querySelector("#visible");
 		visible.updateElement(null, element);
-		var display = document.querySelector("#visible").style.display;
+		const display = document.querySelector("#visible").style.display;
 
 		assert.strictEqual(display, "");
 	});
 
 	QUnit.test("Model and element passed on update", function(assert) {
 
-		var receivedModel;
-		var receivedElement;
+		let receivedModel;
+		let receivedElement;
 
-		var visible =
+		const visible =
 			new VisibleBinding(function(element) {
 
 				receivedModel = this;
 				receivedElement = element;
 			});
 
-		var element = document.querySelector("#callback");
-		var model = {};
+		const element = document.querySelector("#callback");
+		const model = {};
 		visible.updateElement(model, element);
 
 		assert.strictEqual(receivedElement, element);
@@ -74,26 +74,26 @@
 
 	QUnit.test("Reset element", function(assert) {
 
-		var visible =
+		const visible =
 			new VisibleBinding(function() {
 
 				return false;
 			});
 
-		var element = document.querySelector("#reset");
+		const element = document.querySelector("#reset");
 		visible.updateElement(null, element);
 		visible.resetElement(element);
-		var display = document.querySelector("#reset").style.display;
+		const display = document.querySelector("#reset").style.display;
 
 		assert.strictEqual(display, "");
 	});
 
 	QUnit.test("Call test handle", function(assert) {
 
-		var passedModel;
-		var passedElement;
+		let passedModel;
+		let passedElement;
 
-		var binding =
+		const binding =
 			new VisibleBinding(function(element) {
 
 				passedModel = this;
@@ -102,9 +102,9 @@
 				return "Hello world..";
 			});
 
-		var model = {};
-		var element = document.querySelector("#test");
-		var result = binding.test(model).visible(element);
+		const model = {};
+		const element = document.querySelector("#test");
+		const result = binding.test(model).visible(element);
 
 		assert.strictEqual(result, "Hello world..");
 		assert.strictEqual(passedModel, model);

@@ -4,7 +4,7 @@ import Registry from "../tracking/Registry.js";
 
 function CallbackBinder(binding) {
 
-	var boundElements = new Elements();
+	const boundElements = new Elements();
 
 	function provider() {
 
@@ -27,11 +27,11 @@ function CallbackBinder(binding) {
 
 function removeOldBindings(binding, boundElements) {
 
-	var removed = boundElements.removeOld();
+	const removed = boundElements.removeOld();
 
-	for (var i = 0; i < removed.length; i++) {
+	for (let i = 0; i < removed.length; i++) {
 
-		var element = removed[i].get();
+		const element = removed[i].get();
 
 		if (element) {
 
@@ -54,7 +54,7 @@ function bindElements(element, model, binding, boundElements) {
 
 function createCallback(model, element, binding) {
 
-	var running = false;
+	let running = false;
 
 	function callback(value) {
 
@@ -71,11 +71,11 @@ function createCallback(model, element, binding) {
 
 function remove(binding, boundElements) {
 
-	var elements = boundElements.empty();
+	const elements = boundElements.empty();
 
-	for (var i = 0; i < elements.length; i++) {
+	for (let i = 0; i < elements.length; i++) {
 
-		var element = elements[i].get();
+		const element = elements[i].get();
 
 		if (element) {
 

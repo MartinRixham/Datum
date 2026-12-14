@@ -7,9 +7,9 @@ import BindingRoot from "../../src/root/BindingRoot.js";
 
 function Form() {
 
-	var firstQuestion = new Datum("answer");
-	var secondQuestion = new Datum("another answer");
-	var newQuestion = new Datum("");
+	const firstQuestion = new Datum("answer");
+	const secondQuestion = new Datum("another answer");
+	const newQuestion = new Datum("");
 
 	this.date = new DatePicker();
 
@@ -81,7 +81,7 @@ function Form() {
 	this.go =
 		new Click(function() {
 
-			var request = new XMLHttpRequest();
+			const request = new XMLHttpRequest();
 
 			request.open("GET", "readonly.html");
 			request.onload = function() {
@@ -93,10 +93,10 @@ function Form() {
 
 	function DatePicker() {
 
-		var date = new Date();
-		var day = new Datum(date.getDate());
-		var month = new Datum(date.getMonth() + 1);
-		var year = new Datum(date.getFullYear());
+		const date = new Date();
+		const day = new Datum(date.getDate());
+		const month = new Datum(date.getMonth() + 1);
+		const year = new Datum(date.getFullYear());
 
 		this.day =
 			new Binding({
@@ -120,7 +120,7 @@ function Form() {
 			});
 	}
 
-	var getNumber = (function(yesnos) {
+	const getNumber = (function(yesnos) {
 
 		return function(item) {
 
@@ -131,7 +131,7 @@ function Form() {
 	function YesNoQuestion(question) {
 
 		question = new Datum(question);
-		var answer = new Datum("no answer given");
+		const answer = new Datum("no answer given");
 
 		this.number =
 			new Text(function() {
@@ -163,8 +163,8 @@ function Form() {
 
 		this.compareQuestion = function(otherQuestion) {
 
-			var language = window.navigator.language;
-			var options = { sensitivity: "base" };
+			const language = window.navigator.language;
+			const options = { sensitivity: "base" };
 
 			return question().localeCompare(otherQuestion, language, options);
 		};

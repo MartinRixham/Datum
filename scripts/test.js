@@ -1,15 +1,15 @@
 // Runs every QUnit test page under test/ in headless Chrome, served over HTTP
 // exactly as they are when opened in a browser with npm run test:browser.
 // Set PUPPETEER_EXECUTABLE_PATH to use a locally installed browser.
-var fs = require("fs");
-var path = require("path");
-var httpServer = require("http-server");
-var puppeteer = require("puppeteer");
+const fs = require("fs");
+const path = require("path");
+const httpServer = require("http-server");
+const puppeteer = require("puppeteer");
 
-var root = path.resolve(__dirname, "..");
-var testRoot = path.join(root, "test");
+const root = path.resolve(__dirname, "..");
+const testRoot = path.join(root, "test");
 
-var timeout = 30000;
+const timeout = 30000;
 
 function testPages() {
 
@@ -24,7 +24,7 @@ function serve() {
 
 	return new Promise(function(resolve, reject) {
 
-		var server = httpServer.createServer({ root: root, cache: -1 }).server;
+		const server = httpServer.createServer({ root: root, cache: -1 }).server;
 
 		server.on("error", reject);
 		server.listen(0, "127.0.0.1", function() { resolve(server); });
@@ -34,7 +34,7 @@ function serve() {
 // Hook QUnit as soon as the page defines it, before any tests start.
 function bridge() {
 
-	var qunit;
+	let qunit;
 
 	Object.defineProperty(window, "QUnit", {
 
@@ -75,13 +75,13 @@ function bridge() {
 
 async function runPage(browser, pageUrl) {
 
-	var page = await browser.newPage();
-	var failures = [];
-	var errors = [];
+	const page = await browser.newPage();
+	const failures = [];
+	const errors = [];
 
-	var done = new Promise(function(resolve, reject) {
+	const done = new Promise(function(resolve, reject) {
 
-		var timer = setTimeout(function() {
+		const timer = setTimeout(function() {
 
 			reject(new Error("Timed out after " + timeout + "ms"));
 		}, timeout);
@@ -105,7 +105,7 @@ async function runPage(browser, pageUrl) {
 
 	try {
 
-		var result = await done;
+		const result = await done;
 
 		return { result: result, failures: failures, errors: errors };
 	}
@@ -117,28 +117,28 @@ async function runPage(browser, pageUrl) {
 
 async function main() {
 
-	var server = await serve();
-	var base = "http://localhost:" + server.address().port + "/test/";
-	var browser = await puppeteer.launch();
-	var total = 0;
-	var failed = 0;
+	const server = await serve();
+	const base = "http://localhost:" + server.address().port + "/test/";
+	const browser = await puppeteer.launch();
+	let total = 0;
+	let failed = 0;
 
 	try {
 
-		var pages = testPages();
+		const pages = testPages();
 
-		for (var i = 0; i < pages.length; i++) {
+		for (let i = 0; i < pages.length; i++) {
 
-			var name = "test/" + pages[i];
+			const name = "test/" + pages[i];
 
 			try {
 
-				var run = await runPage(browser, base + pages[i]);
+				const run = await runPage(browser, base + pages[i]);
 
 				total += run.result.total;
 				failed += run.result.failed;
 
-				var status = run.result.failed ? "FAIL" : "ok";
+				const status = run.result.failed ? "FAIL" : "ok";
 
 				console.log(
 					status + "  " + name + " (" +

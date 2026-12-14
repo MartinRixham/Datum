@@ -3,7 +3,7 @@ import Registry from "./Registry.js";
 
 function Datum(datum) {
 
-	var properties = {
+	const properties = {
 
 		datum: datum,
 		dependants: new Elements(),
@@ -40,7 +40,7 @@ function isNode(value) {
 
 function get() {
 
-	var self = this;
+	const self = this;
 
 	this.registry.registerUpdaterAssigner(function(dependant) {
 
@@ -60,9 +60,9 @@ function set(value) {
 
 function updateDependants(value) {
 
-	var dependantArray = this.dependants.get();
+	const dependantArray = this.dependants.get();
 
-	for (var i = 0; i < dependantArray.length; i++) {
+	for (let i = 0; i < dependantArray.length; i++) {
 
 		dependantArray[i].call(value);
 	}

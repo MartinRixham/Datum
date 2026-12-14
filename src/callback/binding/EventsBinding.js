@@ -9,11 +9,11 @@ class EventsBinding {
 
 	setUpElement(model, element) {
 
-		for (var key in this.callbacks) {
+		for (const key in this.callbacks) {
 
-			var callback = this.callbacks[key];
+			const callback = this.callbacks[key];
 
-			var listener = this.#createListener(model, element, callback);
+			const listener = this.#createListener(model, element, callback);
 
 			this.listeners.push({ key: key, element: element, listener: listener });
 			element.addEventListener(key, listener);
@@ -32,9 +32,11 @@ class EventsBinding {
 
 	resetElement(element) {
 
-		for (var i = 0; i < this.listeners.length; i++) {
+		let i = 0;
 
-			var listener = this.listeners[i];
+		for (; i < this.listeners.length; i++) {
+
+			const listener = this.listeners[i];
 
 			if (listener.element === element) {
 
@@ -48,12 +50,12 @@ class EventsBinding {
 
 	test(parentModel) {
 
-		var events = {
+		const events = {
 
 			events: {}
 		};
 
-		for (var key in this.callbacks) {
+		for (const key in this.callbacks) {
 
 			events.events[key] = this.callbacks[key].bind(parentModel);
 		}

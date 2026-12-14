@@ -44,7 +44,7 @@ class ViewModel {
 
 	#unbindOldProperties() {
 
-		for (var key in this.transientProperties) {
+		for (const key in this.transientProperties) {
 
 			if (!this.model[key]) {
 
@@ -56,7 +56,7 @@ class ViewModel {
 
 	#createPermanentProperties(element) {
 
-		for (var key in this.model) {
+		for (const key in this.model) {
 
 			if (!this.permanentProperties[key] ||
 				!this.permanentProperties[key].hasScope(element)) {
@@ -72,7 +72,7 @@ class ViewModel {
 
 	#createTransientProperties() {
 
-		for (var key in this.model) {
+		for (const key in this.model) {
 
 			if (this.#isNew(key)) {
 
@@ -89,7 +89,7 @@ class ViewModel {
 
 	#isNew(key) {
 
-		var property = this.transientProperties[key];
+		const property = this.transientProperties[key];
 
 		return !property || property.isOlderThan(this.model[key]);
 	}
@@ -101,13 +101,13 @@ class ViewModel {
 
 	#bindProperties(scope) {
 
-		for (var key in this.permanentProperties) {
+		for (const key in this.permanentProperties) {
 
-			var elements = this.#getElements(scope, key);
+			const elements = this.#getElements(scope, key);
 
-			for (var i = 0; i < elements.length; i++) {
+			for (let i = 0; i < elements.length; i++) {
 
-				var element = elements[i];
+				const element = elements[i];
 
 				this.permanentProperties[key].applyBinding(element, this.model, key);
 				this.transientProperties[key].applyBinding(element, this.model, key);
@@ -117,14 +117,14 @@ class ViewModel {
 
 	#getElements(scope, name) {
 
-		var elements = scope.getMatchingElements(name);
+		const elements = scope.getMatchingElements(name);
 
 		return elements.length ? elements : [new NullDOMElement()];
 	}
 
 	removeBinding() {
 
-		for (var key in this.permanentProperties) {
+		for (const key in this.permanentProperties) {
 
 			this.permanentProperties[key].removeBinding();
 			this.transientProperties[key].removeBinding();

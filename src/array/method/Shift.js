@@ -6,11 +6,11 @@ class Shift {
 
 		this.originalShift = model.shift;
 
-		var self = this;
+		const self = this;
 
 		model.shift = function() {
 
-			var shifted = self.originalShift.apply(this, arguments);
+			const shifted = self.originalShift.apply(this, arguments);
 
 			shift(model, elements, properties);
 
@@ -26,14 +26,14 @@ class Shift {
 
 function shift(model, elements, properties) {
 
-	var property = properties.shift();
+	const property = properties.shift();
 
 	if (property) {
 
 		property.removeBinding();
 	}
 
-	for (var i = 0; i < elements.length; i++) {
+	for (let i = 0; i < elements.length; i++) {
 
 		elements[i].removeFirst();
 	}

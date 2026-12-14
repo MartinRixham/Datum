@@ -18,7 +18,7 @@
 
 		function ToJSONObject() {}
 
-		var toJSONObject = new ToJSONObject();
+		const toJSONObject = new ToJSONObject();
 
 		new BindingRoot(toJSONObject);
 
@@ -32,7 +32,7 @@
 			this.jsonProperty = "thingy";
 		}
 
-		var toJSONObject = new ToJSONObject();
+		const toJSONObject = new ToJSONObject();
 
 		new Serialisable(toJSONObject);
 
@@ -46,7 +46,7 @@
 			this.method = function() {};
 		}
 
-		var toJSONObject = new ToJSONObject();
+		const toJSONObject = new ToJSONObject();
 
 		new Serialisable(toJSONObject);
 
@@ -60,7 +60,7 @@
 			this.binding = new Binding({});
 		}
 
-		var toJSONObject = new ToJSONObject();
+		const toJSONObject = new ToJSONObject();
 
 		new Serialisable(toJSONObject);
 
@@ -74,7 +74,7 @@
 			this._scope = document.querySelector("body");
 		}
 
-		var toJSONObject = new ToJSONObject();
+		const toJSONObject = new ToJSONObject();
 
 		new Serialisable(toJSONObject);
 
@@ -83,7 +83,7 @@
 
 	QUnit.test("toJSON uses custom toJSON method", function(assert) {
 
-		var json = { thingy: "thingy" };
+		const json = { thingy: "thingy" };
 
 		function ToJSONObject() {
 
@@ -96,7 +96,7 @@
 			};
 		}
 
-		var toJSONObject = new ToJSONObject();
+		const toJSONObject = new ToJSONObject();
 
 		new Serialisable(toJSONObject);
 

@@ -9,7 +9,7 @@ class ValueBinding {
 
 	setUpElement(parentModel, element) {
 
-		var self = this;
+		const self = this;
 
 		function listener(event) {
 
@@ -22,7 +22,7 @@ class ValueBinding {
 
 	updateElement(parentModel, element) {
 
-		var value = this.value.call(parentModel, undefined, element);
+		const value = this.value.call(parentModel, undefined, element);
 
 		if (value !== undefined) {
 
@@ -32,9 +32,11 @@ class ValueBinding {
 
 	resetElement(element) {
 
-		for (var i = 0; i < this.listeners.length; i++) {
+		let i = 0;
 
-			var listener = this.listeners[i];
+		for (; i < this.listeners.length; i++) {
+
+			const listener = this.listeners[i];
 
 			if (listener.element === element) {
 

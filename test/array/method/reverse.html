@@ -41,10 +41,10 @@
 
 	QUnit.test("Reverse empty array", function(assert) {
 
-		var model = [];
-		var element = new DOMElement(document.querySelector("#none"));
-		var elements = [element.toArrayElement(0)];
-		var properties = [];
+		const model = [];
+		const element = new DOMElement(document.querySelector("#none"));
+		const elements = [element.toArrayElement(0)];
+		const properties = [];
 
 		new Reverse(model, elements, properties);
 
@@ -57,10 +57,10 @@
 
 	QUnit.test("Reverse array length one", function(assert) {
 
-		var model = [{}];
-		var element = new DOMElement(document.querySelector("#one"));
-		var elements = [element.toArrayElement(1)];
-		var properties = [{}];
+		const model = [{}];
+		const element = new DOMElement(document.querySelector("#one"));
+		const elements = [element.toArrayElement(1)];
+		const properties = [{}];
 
 		new Reverse(model, elements, properties);
 
@@ -73,12 +73,12 @@
 
 	QUnit.test("Reverse array length two", function(assert) {
 
-		var one = {};
-		var two = {};
-		var model = [one, two];
-		var element = new DOMElement(document.querySelector("#two"));
-		var elements = [element.toArrayElement(2)];
-		var properties = ["one", "two"];
+		const one = {};
+		const two = {};
+		const model = [one, two];
+		const element = new DOMElement(document.querySelector("#two"));
+		const elements = [element.toArrayElement(2)];
+		const properties = ["one", "two"];
 
 		new Reverse(model, elements, properties);
 
@@ -92,7 +92,7 @@
 		assert.strictEqual(properties[0], "two");
 		assert.strictEqual(properties[1], "one");
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(children.length, 2);
 		assert.strictEqual(children[0].id, "two-child_1");
@@ -101,13 +101,13 @@
 
 	QUnit.test("Reverse array length three", function(assert) {
 
-		var one = {};
-		var two = {};
-		var three = {};
-		var model = [one, two, three];
-		var element = new DOMElement(document.querySelector("#three"));
-		var elements = [element.toArrayElement(3)];
-		var properties = ["one", "two", "three"];
+		const one = {};
+		const two = {};
+		const three = {};
+		const model = [one, two, three];
+		const element = new DOMElement(document.querySelector("#three"));
+		const elements = [element.toArrayElement(3)];
+		const properties = ["one", "two", "three"];
 
 		new Reverse(model, elements, properties);
 
@@ -123,7 +123,7 @@
 		assert.strictEqual(properties[1], "two");
 		assert.strictEqual(properties[2], "one");
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(children.length, 3);
 		assert.strictEqual(children[0].id, "three-child_2");
@@ -133,9 +133,9 @@
 
 	QUnit.test("Depend on index of method", function(assert) {
 
-		var ref = {};
-		var index = 0;
-		var model = {
+		const ref = {};
+		let index = 0;
+		const model = {
 
 			index: [{}, ref],
 			updateIndex: new Update(function() {
@@ -144,7 +144,7 @@
 			})
 		};
 
-		var viewModel = new ViewModel(model);
+		const viewModel = new ViewModel(model);
 		viewModel.applyBinding(new DOMElement(document.body));
 
 		assert.strictEqual(index, 1);
@@ -156,14 +156,14 @@
 
 	QUnit.test("Reverse array when unbound", function(assert) {
 
-		var one = {};
-		var two = {};
-		var model = [one, two];
-		var element = new DOMElement(document.querySelector("#unbind"));
-		var elements = [element.toArrayElement(2)];
-		var properties = ["one", "two"];
+		const one = {};
+		const two = {};
+		const model = [one, two];
+		const element = new DOMElement(document.querySelector("#unbind"));
+		const elements = [element.toArrayElement(2)];
+		const properties = ["one", "two"];
 
-		var reverse = new Reverse(model, elements, properties);
+		const reverse = new Reverse(model, elements, properties);
 
 		reverse.unbind();
 
@@ -177,7 +177,7 @@
 		assert.strictEqual(properties[0], "one");
 		assert.strictEqual(properties[1], "two");
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(children.length, 2);
 		assert.strictEqual(children[0].id, "unbind-child_0");

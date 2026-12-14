@@ -22,19 +22,19 @@ class ArrayElement {
 
 		(function createChildElements(self) {
 
-			var childCount = self.element.children.length;
+			const childCount = self.element.children.length;
 
 			if (childCount == 1) {
 
-				var childElement = self.element.children[0];
+				const childElement = self.element.children[0];
 
 				self.element.removeChild(childElement);
 
 				self.child = new ArrayItemElement(childElement);
 
-				for (var i = 0; i < initialLength; i++) {
+				for (let i = 0; i < initialLength; i++) {
 
-					var child = self.child.clone();
+					const child = self.child.clone();
 
 					self.children[i] = child;
 
@@ -45,7 +45,7 @@ class ArrayElement {
 
 				self.child = new ArrayItemElement(self.element.children[0]);
 
-				for (var j = 0; j < initialLength; j++) {
+				for (let j = 0; j < initialLength; j++) {
 
 					self.children[j] = self.child.clone();
 					self.element.children[j].__DATUM__REBIND = function() {};
@@ -53,7 +53,7 @@ class ArrayElement {
 			}
 			else {
 
-				var message =
+				const message =
 					"Cannot bind array of length " + initialLength +
 					" to " + childCount + " elements.";
 				throw new Error(message);
@@ -63,7 +63,7 @@ class ArrayElement {
 
 	append() {
 
-		var child = this.child.clone();
+		const child = this.child.clone();
 
 		this.children.push(child);
 
@@ -74,7 +74,7 @@ class ArrayElement {
 
 	prepend() {
 
-		var child = this.child.clone();
+		const child = this.child.clone();
 
 		this.children.unshift(child);
 
@@ -85,7 +85,7 @@ class ArrayElement {
 
 	insertAtIndex(index) {
 
-		var child = this.child.clone();
+		const child = this.child.clone();
 
 		this.element.insertBefore(child, this.children[index]);
 
@@ -116,14 +116,14 @@ class ArrayElement {
 
 	removeAtIndex(index) {
 
-		var removed = this.children.splice(index, 1);
+		const removed = this.children.splice(index, 1);
 
 		this.element.removeChild(removed[0]);
 	}
 
 	removeChildren() {
 
-		var children = this.children;
+		const children = this.children;
 
 		this.children = [];
 
@@ -137,9 +137,9 @@ class ArrayElement {
 
 	appendChildren(children) {
 
-		for (var i = 0; i < children.length; i++) {
+		for (let i = 0; i < children.length; i++) {
 
-			var child = children[i];
+			const child = children[i];
 
 			this.children.push(child);
 

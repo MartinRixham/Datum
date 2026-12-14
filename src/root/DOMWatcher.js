@@ -9,14 +9,14 @@ class DOMWatcher {
 
 	#callback(mutations) {
 
-		for (var i = 0; i < mutations.length; i++) {
+		for (let i = 0; i < mutations.length; i++) {
 
-			var mutation = mutations[i];
-			var notTextMutation = mutation.target.children.length;
+			const mutation = mutations[i];
+			const notTextMutation = mutation.target.children.length;
 
 			if (notTextMutation) {
 
-				var element = mutation.target;
+				const element = mutation.target;
 
 				this.#rebindElement(element);
 			}

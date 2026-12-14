@@ -25,7 +25,7 @@ class ArrayBinding {
 
 		(function createProperties(self) {
 
-			for (var i = 0; i < model.length; i++) {
+			for (let i = 0; i < model.length; i++) {
 
 				self.properties[i] = new TransientProperty(model[i], propertyType);
 			}
@@ -38,7 +38,7 @@ class ArrayBinding {
 				return;
 			}
 
-			var length = new Datum(model.length);
+			const length = new Datum(model.length);
 
 			Object.defineProperty(model, "subscribableLength", {
 
@@ -55,8 +55,8 @@ class ArrayBinding {
 
 		(function createIndexOf() {
 
-			var flag = new Datum();
-			var original = model.indexOf;
+			const flag = new Datum();
+			const original = model.indexOf;
 
 			model.indexOf = function() {
 
@@ -76,7 +76,7 @@ class ArrayBinding {
 
 	applyBinding(element, parentModel, name) {
 
-		var removed = this.boundElements.removeOld();
+		const removed = this.boundElements.removeOld();
 		this.#resetElements(removed);
 
 		if (!this.methods.length) {
@@ -92,7 +92,7 @@ class ArrayBinding {
 
 	#createArrayMethods() {
 
-		var elements = this.boundElements.get();
+		const elements = this.boundElements.get();
 
 		return [
 			new Push(this.model, elements, this.properties, this.propertyType),
@@ -112,10 +112,10 @@ class ArrayBinding {
 			this.boundElements.add(element.toArrayElement(this.model.length));
 		}
 
-		var arrayElement = this.boundElements.getElementEqualTo(element);
-		var value = parentModel[name];
+		const arrayElement = this.boundElements.getElementEqualTo(element);
+		const value = parentModel[name];
 
-		for (var i = 0; i < this.properties.length; i++) {
+		for (let i = 0; i < this.properties.length; i++) {
 
 			this.properties[i].applyBinding(arrayElement.getChildAtIndex(i), value);
 		}
@@ -123,21 +123,21 @@ class ArrayBinding {
 
 	removeBinding() {
 
-		for (var i = 0; i < this.methods.length; i++) {
+		for (let i = 0; i < this.methods.length; i++) {
 
 			this.methods[i].unbind();
 		}
 
 		this.methods = [];
 
-		var elements = this.boundElements.empty();
+		const elements = this.boundElements.empty();
 
 		this.#resetElements(elements);
 	}
 
 	#resetElements(elements) {
 
-		for (var i = 0; i < elements.length; i++) {
+		for (let i = 0; i < elements.length; i++) {
 
 			elements[i].reset();
 		}

@@ -6,11 +6,11 @@ class Pop {
 
 		this.originalPop = model.pop;
 
-		var self = this;
+		const self = this;
 
 		model.pop = function() {
 
-			var popped = self.originalPop.apply(this, arguments);
+			const popped = self.originalPop.apply(this, arguments);
 
 			pop(model, elements, properties);
 
@@ -26,14 +26,14 @@ class Pop {
 
 function pop(model, elements, properties) {
 
-	var property = properties.pop();
+	const property = properties.pop();
 
 	if (property) {
 
 		property.removeBinding();
 	}
 
-	for (var i = 0; i < elements.length; i++) {
+	for (let i = 0; i < elements.length; i++) {
 
 		elements[i].removeLast();
 	}

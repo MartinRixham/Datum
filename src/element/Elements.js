@@ -12,11 +12,11 @@ class Elements {
 
 	removeOld() {
 
-		var removed = [];
+		const removed = [];
 
-		for (var i = this.elements.length - 1; i >= 0; i--) {
+		for (let i = this.elements.length - 1; i >= 0; i--) {
 
-			var element = this.elements[i];
+			const element = this.elements[i];
 
 			if (element.removedFromDocument()) {
 
@@ -30,7 +30,7 @@ class Elements {
 
 	getElementEqualTo(element) {
 
-		for (var i = 0; i < this.elements.length; i++) {
+		for (let i = 0; i < this.elements.length; i++) {
 
 			if (this.elements[i].equals(element)) {
 
@@ -41,7 +41,7 @@ class Elements {
 
 	contains(element) {
 
-		for (var i = 0; i < this.elements.length; i++) {
+		for (let i = 0; i < this.elements.length; i++) {
 
 			if (this.elements[i].equals(element)) {
 
@@ -54,7 +54,7 @@ class Elements {
 
 	empty() {
 
-		var elements = this.elements;
+		const elements = this.elements;
 
 		this.elements = [];
 

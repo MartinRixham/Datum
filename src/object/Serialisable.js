@@ -8,16 +8,16 @@ function Serialisable(model) {
 
 function toJSON(model) {
 
-	var json = {};
+	let json = {};
 
 	if (model instanceof Array) {
 
 		json = [];
 	}
 
-	for (var key in model) {
+	for (const key in model) {
 
-		var property = model[key];
+		const property = model[key];
 
 		if (property &&
 			property.toJSON &&

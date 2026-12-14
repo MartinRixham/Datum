@@ -8,15 +8,15 @@ class Push {
 
 		this.originalPush = model.push;
 
-		var self = this;
+		const self = this;
 
 		model.push = function() {
 
 			self.originalPush.apply(this, arguments);
 
-			for (var i = 0; i < arguments.length; i++) {
+			for (let i = 0; i < arguments.length; i++) {
 
-				var property = new TransientProperty(arguments[i], propertyType);
+				const property = new TransientProperty(arguments[i], propertyType);
 
 				push(model, properties, elements, property);
 			}
@@ -36,10 +36,10 @@ function push(model, properties, elements, property) {
 
 	properties.push(property);
 
-	for (var j = 0; j < elements.length; j++) {
+	for (let j = 0; j < elements.length; j++) {
 
-		var element = elements[j];
-		var child = element.append();
+		const element = elements[j];
+		const child = element.append();
 
 		property.applyBinding(child, model);
 	}

@@ -9,7 +9,7 @@ Datum.js is agnostic about how you do this.
 (If you&#39;re having trouble jQuery&#39;s <a href="https://api.jquery.com/load/">load</a> method is a good option.)</p>
 <p>The view model is a single JavaScript object that contains all of the data that will be displayed on the web page and all of the logic for interacting with the web page.
 You tell Datum.js what object this is by passing it to a constructor called <code>BindingRoot</code>.</p>
-<pre><code>var viewModel = {};
+<pre><code>const viewModel = {};
 
 new BindingRoot(viewModel);
 </code></pre>
@@ -19,7 +19,7 @@ new BindingRoot(viewModel);
 The data properties contain the data that define the state of the view model.
 The bindings are special objects that define how that data is displayed on the page.
 You can create a binding using the <code>Binding</code> constructor.</p>
-<pre><code>var viewModel = {
+<pre><code>const viewModel = {
 
     myDatum: &quot;Hello world.&quot;,
     myBinding: new Binding()
@@ -40,7 +40,7 @@ A binding attribute is always called <code>data-bind</code> and its value is the
 To make something happen you need to construct the binding with a callback.
 There are a few different callbacks you can use.
 The one called <code>text</code> is used to put text on the page.</p>
-<pre><code>var viewModel = {
+<pre><code>const viewModel = {
 
     myDatum: &quot;Hello world.&quot;,
     myBinding: new Binding({
@@ -60,7 +60,7 @@ In the example above you can change the text on the page by assigning to the <co
 </code></pre>
 <p>The text callback has a parameter which is the element to which it is bound.
 You can also create a text binding using the <code>Text</code> constructor, but generally it is more useful to use the <code>Binding</code> constructor so you can also pass it some of the callbacks described below.</p>
-<pre><code>var viewModel = {
+<pre><code>const viewModel = {
 
     myDatum: &quot;Hello world.&quot;,
     myBinding: new Text(function(element) { return this.myDatum; })
@@ -78,7 +78,7 @@ The second parameter is always the element to which it is bound.</p>
   &lt;input type=&quot;text&quot; data-bind=&quot;myBinding&quot; /&gt;
 &lt;/body&gt;
 </code></pre>
-<pre><code>var viewModel = {
+<pre><code>const viewModel = {
 
     myDatum: &quot;Hello world.&quot;,
     myBinding: new Binding({
@@ -106,7 +106,7 @@ Again the element is passed as the first parameter and there is also a <code>Cli
   &lt;button id=&quot;button-id&quot; data-bind=&quot;myBinding&quot;&gt;&lt;/button&gt;
 &lt;/body&gt;
 </code></pre>
-<pre><code>var viewModel = {
+<pre><code>const viewModel = {
 
     myDatum: &quot;The text on the button&quot;,
     myBinding: new Binding({
@@ -136,7 +136,7 @@ Objects are bound to elements in the same way as bindings by putting a <code>dat
   &lt;/div&gt;
 &lt;/body&gt;
 </code></pre>
-<pre><code>var viewModel = {
+<pre><code>const viewModel = {
 
     mySubobject: {
 
@@ -166,7 +166,7 @@ So although Datum.js only allows one view model and one template on a page it is
 This way the template can be placed straight inside the element to which the view model was just bound.
 To facilitate this when applying the object binding Datum.js will look for and call a method called <code>onBind</code> if it exists on the object being bound.
 The element to which the object was just bound is passed as the first parameter to <code>onBind</code> so a new template can be easily placed inside the element.</p>
-<pre><code>var viewModel = {
+<pre><code>const viewModel = {
 
     onBind: function(element) {
 
@@ -184,14 +184,14 @@ This will happen automatically.</p>
 <p>It is common to want to be able to turn objects into JSON to send to the server.
 For this reason Datum.js attaches a <code>toJSON</code> method to each object in the view model.
 This method returns an object containing only data properties that can be easily stringified and sent to the server.</p>
-<pre><code>var viewModel = {
+<pre><code>const viewModel = {
 
     datum: &quot;Hello world.&quot;
 };
 
 new BindingRoot(viewModel);
 
-var jsonString = JSON.stringify(viewModel);
+const jsonString = JSON.stringify(viewModel);
 </code></pre>
 <p>If an object contains data that should not be serialised then it can implement its own <code>toJSON</code> method.
 This method should return an object that contains just its serialisable data.
@@ -206,7 +206,7 @@ Beginners are encouraged to use the default implementation of <code>toJSON</code
   &lt;/div&gt;
 &lt;/body&gt;
 </code></pre>
-<pre><code>var viewModel = {
+<pre><code>const viewModel = {
 
     array: [
 
@@ -237,7 +237,7 @@ new BindingRoot(viewModel);
 <h3>Classes</h3>
 <p>The <em>classes binding</em> allows you to add and remove CSS classes from elements.
 It requires an object containing callbacks named for the classes to be added or removed.</p>
-<pre><code>var viewModel = {
+<pre><code>const viewModel = {
 
     myBinding: new Binding({
     
@@ -253,7 +253,7 @@ new BindingRoot(viewModel);
 </code></pre>
 <h3>Events</h3>
 <p>The <em>events binding</em> registers event handlers on an element.</p>
-<pre><code>var viewModel = {
+<pre><code>const viewModel = {
 
     myBinding: new Binding({
     
@@ -278,15 +278,15 @@ The <em>destroy callback</em> is called when the binding is removed from an elem
 <h3>Testing</h3>
 <p>In order to simulate user interaction Datum.js provides test handles that can be called programmatically.
 To retrieve a test handle simply call a binding as a function.</p>
-<pre><code>var binding = new Click(function() { alert(&quot;clicked!&quot;); });
+<pre><code>const binding = new Click(function() { alert(&quot;clicked!&quot;); });
 
-var testHandle = binding();
+const testHandle = binding();
 </code></pre>
 <p>The test handle gives you access to the callbacks you used to construct the binding.</p>
 <pre><code>testHandle.click();
 </code></pre>
 <p>A typical test might look like the following.</p>
-<pre><code>var viewModel = {
+<pre><code>const viewModel = {
 
     label: &quot;click me&quot;,
     button: new Binding({
@@ -296,11 +296,11 @@ var testHandle = binding();
     })
 };
 
-var testHandle = viewModel.button();
+const testHandle = viewModel.button();
 
 testHandle.click();
 
-var buttonLabel = testHandle.text();
+const buttonLabel = testHandle.text();
 
 assertEqual(buttonLabel, &quot;clicked!&quot;);
 </code></pre>

@@ -33,7 +33,7 @@
 			});
 		}
 
-		var root = new BindingRoot(new TextObject());
+		const root = new BindingRoot(new TextObject());
 
 		assert.strictEqual(document.querySelector("#test-div").innerHTML, "Hello world.");
 
@@ -53,7 +53,7 @@
 			});
 		}
 
-		var root = new BindingRoot(new InputObject());
+		const root = new BindingRoot(new InputObject());
 
 		assert.strictEqual(document.querySelector("#test-input").value, "Hello world.");
 
@@ -62,9 +62,9 @@
 
 	QUnit.test("Constructor can only be called once", function(assert) {
 
-		var exception = null;
+		let exception = null;
 
-		var root;
+		let root;
 
 		try {
 
@@ -86,7 +86,7 @@
 
 	QUnit.test("Constructor can be recalled after disconnect", function(assert) {
 
-		var root = new BindingRoot({});
+		let root = new BindingRoot({});
 
 		root.disconnect();
 		root = new BindingRoot({});
@@ -97,7 +97,7 @@
 
 	QUnit.test("Binding root cannot be an array", function(assert) {
 
-		var exception = null;
+		let exception = null;
 
 		try {
 
@@ -115,7 +115,7 @@
 
 	QUnit.test("Binding root cannot be a string", function(assert) {
 
-		var exception = null;
+		let exception = null;
 
 		try {
 
@@ -133,7 +133,7 @@
 
 	QUnit.test("Binding root cannot be a number", function(assert) {
 
-		var exception = null;
+		let exception = null;
 
 		try {
 
@@ -151,7 +151,7 @@
 
 	QUnit.test("Binding root cannot be a boolean", function(assert) {
 
-		var exception = null;
+		let exception = null;
 
 		try {
 
@@ -169,7 +169,7 @@
 
 	QUnit.test("Binding root cannot be a function", function(assert) {
 
-		var exception = null;
+		let exception = null;
 
 		try {
 

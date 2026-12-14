@@ -2247,27 +2247,27 @@ function Matrix() {
 
 new BindingRoot(new Matrix());
 
-var div = document.createElement("DIV");
-var row = document.createElement("SPAN");
+const div = document.createElement("DIV");
+const row = document.createElement("SPAN");
 
-var character = document.createElement("SPAN");
+const character = document.createElement("SPAN");
 character.className = "character";
 
-var waterfall = document.querySelector("#waterfall");
+const waterfall = document.querySelector("#waterfall");
 
 function animate() {
 
-	var lastChild = waterfall.lastElementChild;
+	const lastChild = waterfall.lastElementChild;
 
 	waterfall.removeChild(lastChild);
 
-	var rowNumber = lastChild.firstElementChild.getAttribute("data-bind");
+	const rowNumber = lastChild.firstElementChild.getAttribute("data-bind");
 
 	row.setAttribute("data-bind", rowNumber);
 
-	var newDiv = div.cloneNode(true);
-	var newRow = row.cloneNode(true);
-	var newCharacter = character.cloneNode(true);
+	const newDiv = div.cloneNode(true);
+	const newRow = row.cloneNode(true);
+	const newCharacter = character.cloneNode(true);
 
 	newRow.appendChild(document.createTextNode(" "));
 	newRow.appendChild(newCharacter);

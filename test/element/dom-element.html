@@ -31,11 +31,11 @@
 
 	QUnit.test("Subelement is in scope", function(assert) {
 
-		var sup = document.querySelector("#super");
-		var sub = document.querySelector("#sub");
+		const sup = document.querySelector("#super");
+		const sub = document.querySelector("#sub");
 
-		var element = new DOMElement(sup);
-		var subelement = new DOMElement(sub);
+		const element = new DOMElement(sup);
+		const subelement = new DOMElement(sub);
 
 		assert.ok(subelement.isInScope(sup));
 		assert.ok(!element.isInScope(sub));
@@ -43,11 +43,11 @@
 
 	QUnit.test("Fail to bind subobject outside of scope", function(assert) {
 
-		var nonSuper = document.querySelector("#non-super");
-		var nonSub = document.querySelector("#non-sub");
+		const nonSuper = document.querySelector("#non-super");
+		const nonSub = document.querySelector("#non-sub");
 
-		var element = new DOMElement(nonSuper);
-		var subelement = new DOMElement(nonSub);
+		const element = new DOMElement(nonSuper);
+		const subelement = new DOMElement(nonSub);
 
 		assert.ok(!subelement.isInScope(nonSuper));
 		assert.ok(!element.isInScope(nonSub));
@@ -55,22 +55,22 @@
 
 	QUnit.test("Fail to bind object out of scope", function(assert) {
 
-		var failSuper = document.querySelector("#fail-super");
-		var failSub = document.querySelector("#fail-sub");
-		var fail = document.querySelector("#fail");
+		const failSuper = document.querySelector("#fail-super");
+		const failSub = document.querySelector("#fail-sub");
+		const fail = document.querySelector("#fail");
 
 		failSub.__DATUM__REBIND = function() {};
 
-		var element = new DOMElement(fail);
+		const element = new DOMElement(fail);
 
 		assert.ok(!element.isInScope(failSuper));
 	});
 
 	QUnit.test("Element can match key with itself", function(assert) {
 
-		var self = document.querySelector("#self");
-		var element = new DOMElement(self);
-		var matching = element.getMatchingElements("self");
+		const self = document.querySelector("#self");
+		const element = new DOMElement(self);
+		const matching = element.getMatchingElements("self");
 
 		assert.strictEqual(matching.length, 1);
 	});

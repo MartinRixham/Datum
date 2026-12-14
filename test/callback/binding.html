@@ -24,7 +24,7 @@
 
 	QUnit.test("Bind text", function(assert) {
 
-		var test =
+		const test =
 			new Binding({
 
 				text: function() {
@@ -33,7 +33,7 @@
 				}
 			});
 
-		var element = document.querySelector("#test-div");
+		const element = document.querySelector("#test-div");
 
 		test.applyBinding(new DOMElement(element), "test");
 
@@ -42,7 +42,7 @@
 
 	QUnit.test("Bind value", function(assert) {
 
-		var input =
+		const input =
 			new Binding({
 
 				value: function() {
@@ -51,7 +51,7 @@
 				}
 			});
 
-		var element = document.querySelector("#test-input");
+		const element = document.querySelector("#test-input");
 
 		input.applyBinding(new DOMElement(element), "input");
 
@@ -60,15 +60,15 @@
 
 	QUnit.test("Update data from input", function(assert) {
 
-		var datum = new Datum();
+		const datum = new Datum();
 
-		var valueInput =
+		const valueInput =
 			new Binding({
 
 				value: function(value) { datum(value); }
 			});
 
-		var element = document.querySelector("#value-input");
+		const element = document.querySelector("#value-input");
 
 		valueInput.applyBinding(new DOMElement(element), "valueInput");
 
@@ -80,12 +80,12 @@
 
 	QUnit.test("Callback called from test handle.", function(assert) {
 
-		var callCount = 0;
-		var model = {};
-		var argument = {};
+		let callCount = 0;
+		const model = {};
+		const argument = {};
 
-		var passedModel;
-		var passedArgument;
+		let passedModel;
+		let passedArgument;
 
 		model.binding = new Binding({
 

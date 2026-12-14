@@ -30,7 +30,7 @@
 			this.injectPropertyWasCalled = true;
 		};
 
-		var self = this;
+		const self = this;
 
 		this.createObjectBinding = function() {
 
@@ -46,9 +46,9 @@
 
 	QUnit.test("A string is a datum", function(assert) {
 
-		var propertyType = new FakePropertyType();
-		var property = new PermanentProperty("thingy", propertyType);
-		var element = new DOMElement(document.body);
+		const propertyType = new FakePropertyType();
+		const property = new PermanentProperty("thingy", propertyType);
+		const element = new DOMElement(document.body);
 
 		property.applyBinding(element, "key", { key: "thingy" });
 
@@ -58,9 +58,9 @@
 
 	QUnit.test("An empty object is a datum", function(assert) {
 
-		var propertyType = new FakePropertyType();
-		var property = new PermanentProperty({}, propertyType);
-		var element = new DOMElement(document.body);
+		const propertyType = new FakePropertyType();
+		const property = new PermanentProperty({}, propertyType);
+		const element = new DOMElement(document.body);
 
 		property.applyBinding(element, "key", { key: {} });
 
@@ -70,10 +70,10 @@
 
 	QUnit.test("A binding is not a datum", function(assert) {
 
-		var propertyType = new FakePropertyType();
-		var text = new Text(function() { return ""; });
-		var property = new PermanentProperty(text, propertyType);
-		var element = new DOMElement(document.body);
+		const propertyType = new FakePropertyType();
+		const text = new Text(function() { return ""; });
+		const property = new PermanentProperty(text, propertyType);
+		const element = new DOMElement(document.body);
 
 		property.applyBinding(element, "key", { key: text });
 
@@ -83,9 +83,9 @@
 
 	QUnit.test("A function is not anything", function(assert) {
 
-		var propertyType = new FakePropertyType();
-		var property = new PermanentProperty(function() {}, propertyType);
-		var element = new DOMElement(document.body);
+		const propertyType = new FakePropertyType();
+		const property = new PermanentProperty(function() {}, propertyType);
+		const element = new DOMElement(document.body);
 
 		property.applyBinding(element, "key", { key: function() {} });
 
@@ -95,9 +95,9 @@
 
 	QUnit.test("null is a datum", function(assert) {
 
-		var propertyType = new FakePropertyType();
-		var property = new PermanentProperty(null, propertyType);
-		var element = new DOMElement(document.body);
+		const propertyType = new FakePropertyType();
+		const property = new PermanentProperty(null, propertyType);
+		const element = new DOMElement(document.body);
 
 		property.applyBinding(element, "key", { key: null });
 
@@ -107,9 +107,9 @@
 
 	QUnit.test("An array is a datum", function(assert) {
 
-		var propertyType = new FakePropertyType();
-		var property = new PermanentProperty([], propertyType);
-		var element = new DOMElement(document.body);
+		const propertyType = new FakePropertyType();
+		const property = new PermanentProperty([], propertyType);
+		const element = new DOMElement(document.body);
 
 		property.applyBinding(element, "key", { key: [] });
 

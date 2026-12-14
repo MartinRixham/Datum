@@ -47,9 +47,9 @@
 
 	QUnit.test("Bind text", function(assert) {
 
-		var datum = new Datum();
-		var element = document.querySelector("#function");
-		var binding =
+		const datum = new Datum();
+		const element = document.querySelector("#function");
+		const binding =
 			new CallbackBinder(new TextBinding(function() {
 
 				return datum();
@@ -63,9 +63,9 @@
 
 	QUnit.test("Bind text to top level element", function(assert) {
 
-		var datum = new Datum();
-		var element = document.querySelector("#top");
-		var binding =
+		const datum = new Datum();
+		const element = document.querySelector("#top");
+		const binding =
 			new CallbackBinder(new TextBinding(function() {
 
 				return datum();
@@ -79,9 +79,9 @@
 
 	QUnit.test("Bind text with datum", function(assert) {
 
-		var datum = new Datum();
-		var binding = new CallbackBinder(new TextBinding(datum));
-		var element = document.querySelector("#datum");
+		const datum = new Datum();
+		const binding = new CallbackBinder(new TextBinding(datum));
+		const element = document.querySelector("#datum");
 
 		binding.applyBinding(new DOMElement(element), {});
 		datum("Hello world.");
@@ -91,8 +91,8 @@
 
 	QUnit.test("Access element from callback", function(assert) {
 
-		var element = document.querySelector("#element");
-		var binding =
+		const element = document.querySelector("#element");
+		const binding =
 			new CallbackBinder(new TextBinding(function(element) {
 
 				return element.id;
@@ -104,9 +104,9 @@
 
 	QUnit.test("Callback called from test handle", function(assert) {
 
-		var passedModel;
-		var passedElement;
-		var model = {};
+		let passedModel;
+		let passedElement;
+		const model = {};
 
 		model.binding =
 			new CallbackBinder(new TextBinding(function(element) {
@@ -117,8 +117,8 @@
 				return "Hello world.";
 			}));
 
-		var element = document.createElement("DIV");
-		var text = model.binding().text(element);
+		const element = document.createElement("DIV");
+		const text = model.binding().text(element);
 
 		assert.strictEqual(passedModel, model);
 		assert.strictEqual(passedElement, element);
@@ -129,7 +129,7 @@
 
 		function ViewModel() {
 
-			var count = new Datum(0);
+			const count = new Datum(0);
 
 			this.countLabel = new Text(count);
 
@@ -139,19 +139,19 @@
 			});
 		}
 
-		var model = new ViewModel();
+		const model = new ViewModel();
 
 		model.increment().click();
 
-		var count = model.countLabel().text();
+		const count = model.countLabel().text();
 
 		assert.strictEqual(count, 1);
 	});
 
 	QUnit.test("Unbind callback", function(assert) {
 
-		var element = document.querySelector("#unbind");
-		var binding =
+		const element = document.querySelector("#unbind");
+		const binding =
 			new CallbackBinder(new TextBinding(function() {
 
 				return "Hello world.";
@@ -165,7 +165,7 @@
 
 	QUnit.test("Unbind null element", function(assert) {
 
-		var binding =
+		const binding =
 			new CallbackBinder(new TextBinding(function() {
 
 				return "Hello world.";
@@ -180,13 +180,13 @@
 
 	QUnit.test("Bind to new scope", function(assert) {
 
-		var binding =
+		const binding =
 			new CallbackBinder(new TextBinding(function() {
 
 				return "Hello world.";
 			}));
 
-		var firstScope = new DOMElement(document.querySelector("#first-scope"));
+		const firstScope = new DOMElement(document.querySelector("#first-scope"));
 		binding.applyBinding(firstScope, {});
 
 		assert.strictEqual(
@@ -194,7 +194,7 @@
 			"Hello world.");
 
 		document.body.removeChild(firstScope.get());
-		var secondScope = new DOMElement(document.querySelector("#second-scope"));
+		const secondScope = new DOMElement(document.querySelector("#second-scope"));
 		binding.applyBinding(secondScope, {});
 
 		assert.strictEqual(firstScope.get().innerHTML, "");
@@ -203,11 +203,11 @@
 
 	QUnit.test("Bind on init", function(assert) {
 
-		var datum = new Datum();
+		const datum = new Datum();
 		datum("Hello world.");
 
-		var element = document.querySelector("#init");
-		var binding =
+		const element = document.querySelector("#init");
+		const binding =
 			new CallbackBinder(new InitBinding(function(element) {
 
 				element.textContent = datum();
@@ -220,10 +220,10 @@
 
 	QUnit.test("Init not called on update", function(assert) {
 
-		var count = 0;
-		var datum = new Datum();
+		let count = 0;
+		const datum = new Datum();
 
-		var binding =
+		const binding =
 			new CallbackBinder(new InitBinding(function() {
 
 				count += 1;
@@ -240,10 +240,10 @@
 
 	QUnit.test("Update data from input", function(assert) {
 
-		var datum = new Datum();
-		var element = document.querySelector("#value-input");
+		const datum = new Datum();
+		const element = document.querySelector("#value-input");
 
-		var binding =
+		const binding =
 			new CallbackBinder(new ValueBinding(function(value) {
 
 				if (value) {
@@ -264,10 +264,10 @@
 
 	QUnit.test("Change value after binding", function(assert) {
 
-		var datum = new Datum();
-		var element = document.querySelector("#input-value");
+		const datum = new Datum();
+		const element = document.querySelector("#input-value");
 
-		var binding =
+		const binding =
 			new CallbackBinder(new ValueBinding(function() {
 
 				return datum();
@@ -282,10 +282,10 @@
 
 	QUnit.test("Bind to two elements", function(assert) {
 
-		var datum = new Datum();
-		var first = document.querySelector("#one");
-		var second = document.querySelector("#two");
-		var binding =
+		const datum = new Datum();
+		const first = document.querySelector("#one");
+		const second = document.querySelector("#two");
+		const binding =
 			new CallbackBinder(new TextBinding(function() {
 
 				return datum();
@@ -301,11 +301,11 @@
 
 	QUnit.test("Synchronise inputs", function(assert) {
 
-		var datum = new Datum();
-		var sender = document.querySelector("#send");
-		var receiver = document.querySelector("#receive");
+		const datum = new Datum();
+		const sender = document.querySelector("#send");
+		const receiver = document.querySelector("#receive");
 
-		var binding =
+		const binding =
 			new CallbackBinder(new ValueBinding(function(value) {
 
 				if (value) {
@@ -327,15 +327,15 @@
 
 	QUnit.test("Get parameters from callbacks", function(assert) {
 
-		var model = { name: "thingy" };
-		var initialisedModel;
-		var initialisedElement;
-		var updatedModel;
-		var updatedElement;
-		var resetElement;
-		var element = document.querySelector("#name");
+		const model = { name: "thingy" };
+		let initialisedModel;
+		let initialisedElement;
+		let updatedModel;
+		let updatedElement;
+		let resetElement;
+		const element = document.querySelector("#name");
 
-		var binding =
+		const binding =
 			new CallbackBinder({
 
 				setUpElement: function(model, element) {
@@ -388,7 +388,7 @@
 				});
 		}
 
-		var texts = new Texts();
+		const texts = new Texts();
 		new BindingRoot(texts);
 
 		assert.ok(texts);

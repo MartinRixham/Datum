@@ -9,9 +9,9 @@ class ObjectElement {
 
 	removeChildren() {
 
-		var children = this.element.childNodes;
+		const children = this.element.childNodes;
 
-		for (var i = children.length - 1; i >= 0; i--) {
+		for (let i = children.length - 1; i >= 0; i--) {
 
 			this.element.removeChild(children[i]);
 		}
@@ -19,7 +19,7 @@ class ObjectElement {
 
 	replaceChildren() {
 
-		for (var i = 0; i < this.children.length; i++) {
+		for (let i = 0; i < this.children.length; i++) {
 
 			this.element.appendChild(this.children[i]);
 		}

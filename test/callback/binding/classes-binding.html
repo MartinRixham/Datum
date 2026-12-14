@@ -27,10 +27,10 @@
 
 	QUnit.test("Model and element passed on update", function(assert) {
 
-		var receivedModel;
-		var receivedElement;
+		let receivedModel;
+		let receivedElement;
 
-		var css =
+		const css =
 			new ClassesBinding({
 
 				thingy: function(element) {
@@ -40,8 +40,8 @@
 				}
 			});
 
-		var element = document.querySelector("#update");
-		var model = {};
+		const element = document.querySelector("#update");
+		const model = {};
 		css.updateElement(model, element);
 
 		assert.strictEqual(receivedElement, element);
@@ -50,7 +50,7 @@
 
 	QUnit.test("Class added when true", function(assert) {
 
-		var css =
+		const css =
 			new ClassesBinding({
 
 				thingy: function() {
@@ -59,8 +59,8 @@
 				}
 			});
 
-		var element = document.querySelector("#true");
-		var model = {};
+		const element = document.querySelector("#true");
+		const model = {};
 		css.updateElement(model, element);
 
 		assert.strictEqual(element.className, "thingy");
@@ -68,7 +68,7 @@
 
 	QUnit.test("Class removed when false", function(assert) {
 
-		var css =
+		const css =
 			new ClassesBinding({
 
 				thingy: function() {
@@ -77,8 +77,8 @@
 				}
 			});
 
-		var element = document.querySelector("#false");
-		var model = {};
+		const element = document.querySelector("#false");
+		const model = {};
 		css.updateElement(model, element);
 
 		assert.strictEqual(element.className, "");
@@ -86,7 +86,7 @@
 
 	QUnit.test("New class after existing class", function(assert) {
 
-		var css =
+		const css =
 			new ClassesBinding({
 
 				thingy: function() {
@@ -95,8 +95,8 @@
 				}
 			});
 
-		var element = document.querySelector("#after");
-		var model = {};
+		const element = document.querySelector("#after");
+		const model = {};
 		css.updateElement(model, element);
 
 		assert.strictEqual(element.className, "sumpt thingy");
@@ -104,7 +104,7 @@
 
 	QUnit.test("Remove class from before other class", function(assert) {
 
-		var css =
+		const css =
 			new ClassesBinding({
 
 				thingy: function() {
@@ -113,8 +113,8 @@
 				}
 			});
 
-		var element = document.querySelector("#before");
-		var model = {};
+		const element = document.querySelector("#before");
+		const model = {};
 		css.updateElement(model, element);
 
 		assert.strictEqual(element.className, "sumpt");
@@ -122,7 +122,7 @@
 
 	QUnit.test("Remove class that is already missing", function(assert) {
 
-		var css =
+		const css =
 			new ClassesBinding({
 
 				thingy: function() {
@@ -131,8 +131,8 @@
 				}
 			});
 
-		var element = document.querySelector("#missing");
-		var model = {};
+		const element = document.querySelector("#missing");
+		const model = {};
 		css.updateElement(model, element);
 
 		assert.strictEqual(element.className, "sumpt");
@@ -140,7 +140,7 @@
 
 	QUnit.test("Add class that is already present", function(assert) {
 
-		var css =
+		const css =
 			new ClassesBinding({
 
 				thingy: function() {
@@ -149,8 +149,8 @@
 				}
 			});
 
-		var element = document.querySelector("#present");
-		var model = {};
+		const element = document.querySelector("#present");
+		const model = {};
 		css.updateElement(model, element);
 
 		assert.strictEqual(element.className, "thingy");
@@ -158,10 +158,10 @@
 
 	QUnit.test("Call test handle", function(assert) {
 
-		var passedModel;
-		var passedElement;
+		let passedModel;
+		let passedElement;
 
-		var binding =
+		const binding =
 			new ClassesBinding({
 
 				danger: function(element) {
@@ -173,9 +173,9 @@
 				}
 			});
 
-		var model = {};
-		var element = document.querySelector("#test");
-		var result = binding.test(model).classes.danger(element);
+		const model = {};
+		const element = document.querySelector("#test");
+		const result = binding.test(model).classes.danger(element);
 
 		assert.strictEqual(result, "Hello world.");
 		assert.strictEqual(passedModel, model);

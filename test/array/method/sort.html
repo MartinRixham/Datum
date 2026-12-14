@@ -63,10 +63,10 @@
 
 	QUnit.test("Sort empty array", function(assert) {
 
-		var model = [];
-		var element = new DOMElement(document.querySelector("#none"));
-		var elements = [element.toArrayElement(0)];
-		var properties = [];
+		const model = [];
+		const element = new DOMElement(document.querySelector("#none"));
+		const elements = [element.toArrayElement(0)];
+		const properties = [];
 
 		new Sort(model, elements, properties);
 
@@ -79,10 +79,10 @@
 
 	QUnit.test("Sort array length one", function(assert) {
 
-		var model = [{}];
-		var element = new DOMElement(document.querySelector("#one"));
-		var elements = [element.toArrayElement(1)];
-		var properties = [{}];
+		const model = [{}];
+		const element = new DOMElement(document.querySelector("#one"));
+		const elements = [element.toArrayElement(1)];
+		const properties = [{}];
 
 		new Sort(model, elements, properties);
 
@@ -95,10 +95,10 @@
 
 	QUnit.test("Sort array length two", function(assert) {
 
-		var model = ["two", "one"];
-		var element = new DOMElement(document.querySelector("#two"));
-		var elements = [element.toArrayElement(2)];
-		var properties = ["two", "one"];
+		const model = ["two", "one"];
+		const element = new DOMElement(document.querySelector("#two"));
+		const elements = [element.toArrayElement(2)];
+		const properties = ["two", "one"];
 
 		new Sort(model, elements, properties);
 
@@ -112,7 +112,7 @@
 		assert.strictEqual(properties[0], "one");
 		assert.strictEqual(properties[1], "two");
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(children.length, 2);
 		assert.strictEqual(children[0].id, "two-child_1");
@@ -121,10 +121,10 @@
 
 	QUnit.test("Sort array length three", function(assert) {
 
-		var model = ["one", "two", "three"];
-		var element = new DOMElement(document.querySelector("#three"));
-		var elements = [element.toArrayElement(3)];
-		var properties = ["one", "two", "three"];
+		const model = ["one", "two", "three"];
+		const element = new DOMElement(document.querySelector("#three"));
+		const elements = [element.toArrayElement(3)];
+		const properties = ["one", "two", "three"];
 
 		new Sort(model, elements, properties);
 
@@ -140,7 +140,7 @@
 		assert.strictEqual(properties[1], "three");
 		assert.strictEqual(properties[2], "two");
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(children.length, 3);
 		assert.strictEqual(children[0].id, "three-child_0");
@@ -150,12 +150,12 @@
 
 	QUnit.test("Sort array bound to two elements", function(assert) {
 
-		var firstElement = new DOMElement(document.querySelector("#first"));
-		var secondElement = new DOMElement(document.querySelector("#second"));
+		const firstElement = new DOMElement(document.querySelector("#first"));
+		const secondElement = new DOMElement(document.querySelector("#second"));
 
-		var model = ["one", "two", "three"];
-		var properties = ["one", "two", "three"];
-		var elements =
+		const model = ["one", "two", "three"];
+		const properties = ["one", "two", "three"];
+		const elements =
 			[
 				firstElement.toArrayElement(3),
 				secondElement.toArrayElement(3)
@@ -165,14 +165,14 @@
 
 		model.sort(comparison);
 
-		var firstChildren = firstElement.get().children;
+		const firstChildren = firstElement.get().children;
 
 		assert.strictEqual(firstChildren.length, 3);
 		assert.strictEqual(firstChildren[0].id, "first-child_0");
 		assert.strictEqual(firstChildren[1].id, "first-child_2");
 		assert.strictEqual(firstChildren[2].id, "first-child_1");
 
-		var secondChildren = secondElement.get().children;
+		const secondChildren = secondElement.get().children;
 
 		assert.strictEqual(secondChildren.length, 3);
 		assert.strictEqual(secondChildren[0].id, "second-child_0");
@@ -182,8 +182,8 @@
 
 	QUnit.test("Depend on index of method", function(assert) {
 
-		var index = 0;
-		var model = {
+		let index = 0;
+		const model = {
 
 			index: [2, 1],
 			updateIndex: new Update(function() {
@@ -192,7 +192,7 @@
 			})
 		};
 
-		var viewModel = new ViewModel(model);
+		const viewModel = new ViewModel(model);
 		viewModel.applyBinding(new DOMElement(document.body));
 
 		assert.strictEqual(index, 1);
@@ -204,12 +204,12 @@
 
 	QUnit.test("Sort array when unbound", function(assert) {
 
-		var model = ["two", "one"];
-		var element = new DOMElement(document.querySelector("#unbind"));
-		var elements = [element.toArrayElement(2)];
-		var properties = ["two", "one"];
+		const model = ["two", "one"];
+		const element = new DOMElement(document.querySelector("#unbind"));
+		const elements = [element.toArrayElement(2)];
+		const properties = ["two", "one"];
 
-		var sort = new Sort(model, elements, properties);
+		const sort = new Sort(model, elements, properties);
 
 		sort.unbind();
 
@@ -223,7 +223,7 @@
 		assert.strictEqual(properties[0], "two");
 		assert.strictEqual(properties[1], "one");
 
-		var children = element.get().children;
+		const children = element.get().children;
 
 		assert.strictEqual(children.length, 2);
 		assert.strictEqual(children[0].id, "unbind-child_0");
