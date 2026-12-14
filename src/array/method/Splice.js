@@ -6,9 +6,9 @@ class Splice {
 
 		this.model = model;
 
-		this.originalSplice = model.splice;
+		const originalSplice = model.splice;
 
-		const self = this;
+		this.originalSplice = originalSplice;
 
 		model.splice = function(start, deleteCount) {
 
@@ -18,7 +18,7 @@ class Splice {
 			removeObjects(model, elements, properties, start, deleteCount);
 			insertObjects(model, elements, properties, propertyType, start, newObjects);
 
-			const spliced = self.originalSplice.apply(this, arguments);
+			const spliced = originalSplice.apply(this, arguments);
 			model.subscribableLength = model.length;
 			model.indexOf();
 

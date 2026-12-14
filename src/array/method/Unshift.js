@@ -6,13 +6,13 @@ class Unshift {
 
 		this.model = model;
 
-		this.originalUnshift = model.unshift;
+		const originalUnshift = model.unshift;
 
-		const self = this;
+		this.originalUnshift = originalUnshift;
 
 		model.unshift = function() {
 
-			self.originalUnshift.apply(this, arguments);
+			originalUnshift.apply(this, arguments);
 
 			for (let i = arguments.length - 1; i >= 0; i--) {
 

@@ -6,13 +6,13 @@ class Push {
 
 		this.model = model;
 
-		this.originalPush = model.push;
+		const originalPush = model.push;
 
-		const self = this;
+		this.originalPush = originalPush;
 
 		model.push = function() {
 
-			self.originalPush.apply(this, arguments);
+			originalPush.apply(this, arguments);
 
 			for (let i = 0; i < arguments.length; i++) {
 

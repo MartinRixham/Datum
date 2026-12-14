@@ -4,13 +4,13 @@ class Shift {
 
 		this.model = model;
 
-		this.originalShift = model.shift;
+		const originalShift = model.shift;
 
-		const self = this;
+		this.originalShift = originalShift;
 
 		model.shift = function() {
 
-			const shifted = self.originalShift.apply(this, arguments);
+			const shifted = originalShift.apply(this, arguments);
 
 			shift(model, elements, properties);
 

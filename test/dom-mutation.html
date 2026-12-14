@@ -65,13 +65,11 @@
 
 			this.datum = null;
 
-			const self = this;
-
 			this.test = new Binding({
 
-				text: function() {
+				text: () => {
 
-					return self.datum;
+					return this.datum;
 				}
 			});
 		}

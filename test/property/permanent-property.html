@@ -30,15 +30,13 @@
 			this.injectPropertyWasCalled = true;
 		};
 
-		const self = this;
-
-		this.createObjectBinding = function() {
+		this.createObjectBinding = () => {
 
 			return {
 
-				applyBinding: function() {
+				applyBinding: () => {
 
-					self.objectBindingWasApplied = true;
+					this.objectBindingWasApplied = true;
 				}
 			};
 		};

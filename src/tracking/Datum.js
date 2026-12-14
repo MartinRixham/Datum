@@ -40,11 +40,9 @@ function isNode(value) {
 
 function get() {
 
-	const self = this;
+	this.registry.registerUpdaterAssigner((dependant) => {
 
-	this.registry.registerUpdaterAssigner(function(dependant) {
-
-		self.dependants.add(dependant);
+		this.dependants.add(dependant);
 	});
 
 	return this.datum;

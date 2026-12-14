@@ -35,16 +35,14 @@
 
 		this.removeBindingWasCalled = false;
 
-		const self = this;
-
-		this.createViewModel = function() {
+		this.createViewModel = () => {
 
 			return {
 
 				applyBinding: function() {},
-				removeBinding: function() {
+				removeBinding: () => {
 
-					self.removeBindingWasCalled = true;
+					this.removeBindingWasCalled = true;
 				}
 			};
 		};

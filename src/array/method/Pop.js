@@ -4,13 +4,13 @@ class Pop {
 
 		this.model = model;
 
-		this.originalPop = model.pop;
+		const originalPop = model.pop;
 
-		const self = this;
+		this.originalPop = originalPop;
 
 		model.pop = function() {
 
-			const popped = self.originalPop.apply(this, arguments);
+			const popped = originalPop.apply(this, arguments);
 
 			pop(model, elements, properties);
 

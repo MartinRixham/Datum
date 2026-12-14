@@ -9,12 +9,10 @@ class ValueBinding {
 
 	setUpElement(parentModel, element) {
 
-		const self = this;
+		const listener = (event) => {
 
-		function listener(event) {
-
-			self.value.call(parentModel, event.target.value, element);
-		}
+			this.value.call(parentModel, event.target.value, element);
+		};
 
 		this.listeners.push({ element: element, listener: listener });
 		element.addEventListener("change", listener);

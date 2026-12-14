@@ -4,13 +4,13 @@ class Reverse {
 
 		this.model = model;
 
-		this.originalReverse = model.reverse;
+		const originalReverse = model.reverse;
 
-		const self = this;
+		this.originalReverse = originalReverse;
 
 		model.reverse = function() {
 
-			self.originalReverse.apply(this, arguments);
+			originalReverse.apply(this, arguments);
 
 			reverse(elements, properties);
 

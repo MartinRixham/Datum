@@ -127,12 +127,10 @@
 
 			this.datum = null;
 
-			const self = this;
-
 			this.plain =
-				new Text(function() {
+				new Text(() => {
 
-					return self.datum;
+					return this.datum;
 				});
 		}
 
@@ -152,12 +150,10 @@
 
 			this.datum = null;
 
-			const self = this;
-
 			this.plainValue =
-				new Value(function() {
+				new Value(() => {
 
-					return self.datum;
+					return this.datum;
 				});
 		}
 
@@ -177,13 +173,11 @@
 
 			this.datum = null;
 
-			const self = this;
-
 			this.two = {
 
-				input: new Value(function() {
+				input: new Value(() => {
 
-					return self.datum;
+					return this.datum;
 				})
 			};
 		}

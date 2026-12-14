@@ -26,26 +26,24 @@
 
 		this.arrayBindingWasApplied = false;
 
-		const self = this;
-
-		this.createViewModel = function() {
+		this.createViewModel = () => {
 
 			return {
 
-				applyBinding: function() {
+				applyBinding: () => {
 
-					self.viewModelBindingWasApplied = true;
+					this.viewModelBindingWasApplied = true;
 				}
 			};
 		};
 
-		this.createArrayBinding = function() {
+		this.createArrayBinding = () => {
 
 			return {
 
-				applyBinding: function() {
+				applyBinding: () => {
 
-					self.arrayBindingWasApplied = true;
+					this.arrayBindingWasApplied = true;
 				}
 			};
 		};
