@@ -44,6 +44,9 @@
     <div id="too-negative">
       <div></div>
     </div>
+    <div id="no-delete-count">
+      <div></div>
+    </div>
     <div id="remove">
       <div></div>
     </div>
@@ -272,6 +275,26 @@
 
 		assert.strictEqual(properties.length, 3);
 		assert.ok(properties[0] instanceof TransientProperty);
+	});
+
+	QUnit.test("Splice without delete count removes to end", function(assert) {
+
+		const model = ["a", "b", "c", "d"];
+		const element = new DOMElement(document.querySelector("#no-delete-count"));
+		const elements = [element.toArrayElement(4)];
+		const properties =
+			model.map(function(item) { return new TransientProperty(item); });
+		const first = properties[0];
+
+		new Splice(model, elements, properties, new FakePropertyType());
+
+		const spliced = model.splice(1);
+
+		assert.deepEqual(model, ["a"]);
+		assert.deepEqual(spliced, ["b", "c", "d"]);
+		assert.strictEqual(element.get().children.length, 1);
+		assert.strictEqual(properties.length, 1);
+		assert.strictEqual(properties[0], first);
 	});
 
 	QUnit.test("Remove element from array", function(assert) {

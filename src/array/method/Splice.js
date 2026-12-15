@@ -19,6 +19,11 @@ class Splice {
 			start = normaliseStart(model.length, start);
 			const newObjects = [].slice.call(arguments, 2);
 
+			if (arguments.length === 1) {
+
+				deleteCount = model.length - start;
+			}
+
 			removeObjects(model, elements, properties, start, deleteCount);
 			insertObjects(model, elements, properties, propertyType, start, newObjects);
 
