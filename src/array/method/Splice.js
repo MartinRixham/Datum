@@ -56,6 +56,13 @@ function normaliseStart(length, start) {
 
 function removeObjects(model, elements, properties, start, deleteCount) {
 
+	const removedEnd = Math.min(start + deleteCount, properties.length);
+
+	for (let i = start; i < removedEnd; i++) {
+
+		properties[i].removeBinding();
+	}
+
 	for (let i = 0; i < elements.length; i++) {
 
 		const element = elements[i];
