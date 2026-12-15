@@ -27,6 +27,7 @@
 	 <div></div>
 	 <div></div>
     </div>
+    <div id="no-children"></div>
     <div id="child-per-element" data-bind="sameLength">
 	 <div></div>
 	 <div></div>
@@ -165,6 +166,17 @@
 		assert.strictEqual(
 			exception.message,
 			"Cannot bind array of length 0 to 2 elements.");
+	});
+
+	QUnit.test("Exception when no child elements", function(assert) {
+
+		const model = { children: [] };
+		const binding = new ArrayBinding(model.children, new FakePropertyType());
+		const element = new DOMElement(document.querySelector("#no-children"));
+
+		assert.throws(
+			function() { binding.applyBinding(element, model, "children"); },
+			new Error("Cannot bind array of length 0 to 0 elements."));
 	});
 
 	QUnit.test("Bind array length two to two elements", function(assert) {

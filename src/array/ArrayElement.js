@@ -47,7 +47,7 @@ class ArrayElement {
 				this.#element.appendChild(child);
 			}
 		}
-		else if (childCount == initialLength) {
+		else if (childCount && childCount == initialLength) {
 
 			this.#child = new ArrayItemElement(this.#element.children[0]);
 
