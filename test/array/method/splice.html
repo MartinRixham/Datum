@@ -29,6 +29,12 @@
     <div id="bind">
       <div></div>
     </div>
+    <div id="first-of-two">
+      <div></div>
+    </div>
+    <div id="second-of-two">
+      <div></div>
+    </div>
     <div id="beyond">
       <div></div>
     </div>
@@ -171,6 +177,29 @@
 
 		assert.strictEqual(properties.length, 2);
 		assert.strictEqual(element.get().children[0].innerHTML, "Hello world.");
+	});
+
+	QUnit.test("Splice array bound to two elements", function(assert) {
+
+		const model = ["a", "b", "c", "d"];
+		const first = new DOMElement(document.querySelector("#first-of-two"));
+		const second = new DOMElement(document.querySelector("#second-of-two"));
+		const elements = [first.toArrayElement(4), second.toArrayElement(4)];
+		const properties =
+			model.map(function(item) { return new TransientProperty(item); });
+		const remaining = properties.slice(1);
+
+		new Splice(model, elements, properties, new FakePropertyType());
+
+		model.splice(0, 1);
+
+		assert.deepEqual(model, ["b", "c", "d"]);
+		assert.strictEqual(first.get().children.length, 3);
+		assert.strictEqual(second.get().children.length, 3);
+		assert.strictEqual(properties.length, 3);
+		assert.strictEqual(properties[0], remaining[0]);
+		assert.strictEqual(properties[1], remaining[1]);
+		assert.strictEqual(properties[2], remaining[2]);
 	});
 
 	QUnit.test("Splice element beyond end of array", function(assert) {

@@ -60,9 +60,9 @@ function removeObjects(model, elements, properties, start, deleteCount) {
 
 			element.removeAtIndex(j);
 		}
-
-		properties.splice(start, deleteCount);
 	}
+
+	properties.splice(start, deleteCount);
 }
 
 function insertObjects(model, elements, properties, propertyType, start, newObjects) {
