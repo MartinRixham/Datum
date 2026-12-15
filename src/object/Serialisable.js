@@ -26,6 +26,10 @@ function toJSON(model) {
 
 			json[key] = property.toJSON();
 		}
+		else if (property instanceof Array) {
+
+			json[key] = toJSON(property);
+		}
 
 		if (!property ||
 			(typeof(property) !== "object" &&

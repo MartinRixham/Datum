@@ -81,6 +81,21 @@
 		assert.ok(!toJSONObject.toJSON()._scope);
 	});
 
+	QUnit.test("toJSON returns an object with array property", function(assert) {
+
+		const child = { name: "child" };
+
+		new Serialisable(child);
+
+		const toJSONObject = { list: [1, "two", null, [3, 4], child] };
+
+		new Serialisable(toJSONObject);
+
+		assert.deepEqual(
+			JSON.parse(JSON.stringify(toJSONObject)),
+			{ list: [1, "two", null, [3, 4], { name: "child" }] });
+	});
+
 	QUnit.test("toJSON uses custom toJSON method", function(assert) {
 
 		const json = { thingy: "thingy" };
