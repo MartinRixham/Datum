@@ -49,7 +49,6 @@ const umdFooter = [
 const common = {
 	entryPoints: [entryPoint],
 	bundle: true,
-	target: "es2015",
 	logLevel: "warning"
 };
 
@@ -58,6 +57,7 @@ function umd(outfile, minify) {
 	return esbuild.build(Object.assign({}, common, {
 		outfile: path.join(target, outfile),
 		format: "iife",
+		target: "es2015",
 		globalName: "datum",
 		minify: minify,
 		banner: { js: umdBanner },
@@ -70,6 +70,7 @@ function esm(outfile, minify) {
 	return esbuild.build(Object.assign({}, common, {
 		outfile: path.join(target, outfile),
 		format: "esm",
+		target: "es2022",
 		minify: minify
 	}));
 }

@@ -18,10 +18,8 @@ class ArrayElement {
 
 		this.#element = domElement.get();
 
-		// There is a performance advantage
-		// to keeping the children in an array
-		// instead of retrieving children from
-		// the element's children property
+		// There is a performance advantage to keeping the children in an array
+		// instead of retrieving children from the element's children property
 		// which is not an array
 		this.#children = new Array(initialLength);
 
