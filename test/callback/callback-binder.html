@@ -33,6 +33,7 @@
     <div id="name" data-bind="name">Hello world.</div>
     <div data-bind="firstText"></div>
     <div data-bind="secondText"></div>
+    <div id="throw"></div>
     <script type="module">
 	import Datum from "../../src/tracking/Datum.js";
 	import TextBinding from "../../src/callback/binding/TextBinding.js";
@@ -362,6 +363,30 @@
 		assert.strictEqual(updatedModel, model);
 		assert.strictEqual(updatedElement.innerHTML, "Hello world.");
 		assert.strictEqual(resetElement.innerHTML, "Hello world.");
+	});
+
+	QUnit.test("Callback still updates after throwing", function(assert) {
+
+		const datum = new Datum("first");
+		const element = document.querySelector("#throw");
+		const binding =
+			new CallbackBinder(new TextBinding(function() {
+
+				if (datum() === "bad") {
+
+					throw new Error("Bad datum.");
+				}
+
+				return datum();
+			}));
+
+		binding.applyBinding(new DOMElement(element), {});
+
+		assert.throws(function() { datum("bad"); }, /Bad datum/);
+
+		datum("second");
+
+		assert.strictEqual(element.textContent, "second");
 	});
 
 	QUnit.test("Dependencies don't cause infinite recursion", function(assert) {

@@ -43,6 +43,7 @@
     </div>
     <div data-bind="obj"></div>
     <div data-bind="visible"></div>
+    <div id="throw"></div>
     <div id="reset" data-bind="reset">
       <div></div>
       <div></div>
@@ -53,6 +54,7 @@
 	import Text from "../../src/callback/Text.js";
 	import BindingRoot from "../../src/root/BindingRoot.js";
 	import Visible from "../../src/callback/Visible.js";
+	import Datum from "../../src/tracking/Datum.js";
 
 	QUnit.test("Bind to two elements", function(assert) {
 
@@ -185,6 +187,37 @@
 		assert.expect(0);
 
 		root.disconnect();
+	});
+
+	QUnit.test("Scope still rebinds after throwing", function(assert) {
+
+		let rebinds = 0;
+
+		const scope = {
+
+			rebind: function() {
+
+				rebinds++;
+
+				if (rebinds === 1) {
+
+					throw new Error("Bad rebind.");
+				}
+			}
+		};
+
+		const datum = new Datum({});
+		const model = { get child() { return datum(); } };
+		const binding = new ObjectBinding(scope);
+		const element = new DOMElement(document.querySelector("#throw"));
+
+		binding.applyBinding(element, model, "child");
+
+		assert.throws(function() { datum({}); }, /Bad rebind/);
+
+		datum({});
+
+		assert.strictEqual(rebinds, 2);
 	});
 
 	QUnit.test("Reset element", function(assert) {

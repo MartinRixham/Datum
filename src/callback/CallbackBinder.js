@@ -61,8 +61,15 @@ function createCallback(model, element, binding) {
 		if (!running) {
 
 			running = true;
-			binding.updateElement(model, element.get(), value);
-			running = false;
+
+			try {
+
+				binding.updateElement(model, element.get(), value);
+			}
+			finally {
+
+				running = false;
+			}
 		}
 	}
 

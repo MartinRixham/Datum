@@ -77,8 +77,15 @@ class ObjectBinding {
 			if (!running) {
 
 				running = true;
-				scope.rebind();
-				running = false;
+
+				try {
+
+					scope.rebind();
+				}
+				finally {
+
+					running = false;
+				}
 			}
 		}
 
