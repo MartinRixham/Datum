@@ -15,7 +15,8 @@
     <div id="qunit"></div>
     <div id="qunit-fixture"></div>
     <div id="invisible"></div>
-    <div id="visible"></div>
+    <div id="visible" hidden></div>
+    <div id="inline-display" style="display: flex"></div>
     <div id="callback"></div>
     <div id="reset"></div>
     <div id="test"></div>
@@ -32,9 +33,9 @@
 
 		const element = document.querySelector("#invisible");
 		visible.updateElement(null, element);
-		const display = document.querySelector("#invisible").style.display;
+		const hidden = document.querySelector("#invisible").hidden;
 
-		assert.strictEqual(display, "none");
+		assert.strictEqual(hidden, true);
 	});
 
 	QUnit.test("Set visible", function(assert) {
@@ -47,9 +48,26 @@
 
 		const element = document.querySelector("#visible");
 		visible.updateElement(null, element);
-		const display = document.querySelector("#visible").style.display;
+		const hidden = document.querySelector("#visible").hidden;
 
-		assert.strictEqual(display, "");
+		assert.strictEqual(hidden, false);
+	});
+
+	QUnit.test("Inline display not changed", function(assert) {
+
+		let isVisible = false;
+
+		const visible = new VisibleBinding(function() { return isVisible; });
+		const element = document.querySelector("#inline-display");
+
+		visible.updateElement(null, element);
+
+		assert.strictEqual(element.style.display, "flex");
+
+		isVisible = true;
+		visible.updateElement(null, element);
+
+		assert.strictEqual(element.style.display, "flex");
 	});
 
 	QUnit.test("Model and element passed on update", function(assert) {
@@ -83,9 +101,9 @@
 		const element = document.querySelector("#reset");
 		visible.updateElement(null, element);
 		visible.resetElement(element);
-		const display = document.querySelector("#reset").style.display;
+		const hidden = document.querySelector("#reset").hidden;
 
-		assert.strictEqual(display, "");
+		assert.strictEqual(hidden, false);
 	});
 
 	QUnit.test("Call test handle", function(assert) {

@@ -11,19 +11,12 @@ class VisibleBinding {
 
 	updateElement(parentModel, element) {
 
-		if (this.#visible.call(parentModel, element)) {
-
-			element.style.display = null;
-		}
-		else {
-
-			element.style.display = "none";
-		}
+		element.hidden = !this.#visible.call(parentModel, element);
 	}
 
 	resetElement(element) {
 
-		element.style.display = null;
+		element.hidden = false;
 	}
 
 	test(parentModel) {
