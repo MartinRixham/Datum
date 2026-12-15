@@ -2,13 +2,17 @@ import TransientProperty from "../../property/TransientProperty.js";
 
 class Unshift {
 
+	#model;
+
+	#originalUnshift;
+
 	constructor(model, elements, properties, propertyType) {
 
-		this.model = model;
+		this.#model = model;
 
 		const originalUnshift = model.unshift;
 
-		this.originalUnshift = originalUnshift;
+		this.#originalUnshift = originalUnshift;
 
 		model.unshift = function() {
 
@@ -28,7 +32,7 @@ class Unshift {
 
 	unbind() {
 
-		this.model.unshift = this.originalUnshift;
+		this.#model.unshift = this.#originalUnshift;
 	}
 }
 

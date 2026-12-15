@@ -1,15 +1,17 @@
 class TextBinding {
 
+	#text;
+
 	constructor(text) {
 
-		this.text = text;
+		this.#text = text;
 	}
 
 	setUpElement() {}
 
 	updateElement(parentModel, element) {
 
-		element.textContent = this.text.call(parentModel, element);
+		element.textContent = this.#text.call(parentModel, element);
 	}
 
 	resetElement(element) {
@@ -21,7 +23,7 @@ class TextBinding {
 
 		return {
 
-			text: this.text.bind(parentModel)
+			text: this.#text.bind(parentModel)
 		};
 	}
 }

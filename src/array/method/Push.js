@@ -2,13 +2,17 @@ import TransientProperty from "../../property/TransientProperty.js";
 
 class Push {
 
+	#model;
+
+	#originalPush;
+
 	constructor(model, elements, properties, propertyType) {
 
-		this.model = model;
+		this.#model = model;
 
 		const originalPush = model.push;
 
-		this.originalPush = originalPush;
+		this.#originalPush = originalPush;
 
 		model.push = function() {
 
@@ -28,7 +32,7 @@ class Push {
 
 	unbind() {
 
-		this.model.push = this.originalPush;
+		this.#model.push = this.#originalPush;
 	}
 }
 

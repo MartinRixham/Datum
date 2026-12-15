@@ -1,26 +1,28 @@
 class Elements {
 
+	#elements;
+
 	constructor() {
 
-		this.elements = [];
+		this.#elements = [];
 	}
 
 	add(element) {
 
-		this.elements.push(element);
+		this.#elements.push(element);
 	}
 
 	removeOld() {
 
 		const removed = [];
 
-		for (let i = this.elements.length - 1; i >= 0; i--) {
+		for (let i = this.#elements.length - 1; i >= 0; i--) {
 
-			const element = this.elements[i];
+			const element = this.#elements[i];
 
 			if (element.removedFromDocument()) {
 
-				this.elements.splice(i, 1);
+				this.#elements.splice(i, 1);
 				removed.push(element);
 			}
 		}
@@ -30,20 +32,20 @@ class Elements {
 
 	getElementEqualTo(element) {
 
-		for (let i = 0; i < this.elements.length; i++) {
+		for (let i = 0; i < this.#elements.length; i++) {
 
-			if (this.elements[i].equals(element)) {
+			if (this.#elements[i].equals(element)) {
 
-				return this.elements[i];
+				return this.#elements[i];
 			}
 		}
 	}
 
 	contains(element) {
 
-		for (let i = 0; i < this.elements.length; i++) {
+		for (let i = 0; i < this.#elements.length; i++) {
 
-			if (this.elements[i].equals(element)) {
+			if (this.#elements[i].equals(element)) {
 
 				return true;
 			}
@@ -54,16 +56,16 @@ class Elements {
 
 	empty() {
 
-		const elements = this.elements;
+		const elements = this.#elements;
 
-		this.elements = [];
+		this.#elements = [];
 
 		return elements;
 	}
 
 	get() {
 
-		return this.elements;
+		return this.#elements;
 	}
 }
 

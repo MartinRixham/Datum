@@ -1,53 +1,63 @@
 class PermanentProperty {
 
+	#scope;
+
+	#property;
+
+	#propertyType;
+
+	#propertyInjected;
+
+	#objectBinding;
+
 	constructor(property, propertyType, scope) {
 
-		this.scope = scope;
+		this.#scope = scope;
 
-		this.property = property;
+		this.#property = property;
 
-		this.propertyType = propertyType;
+		this.#propertyType = propertyType;
 
-		this.propertyInjected = false;
+		this.#propertyInjected = false;
 
-		if (typeof(property) === "object" && !this.isBinding(property)) {
+		if (typeof(property) === "object" && !this.#isBinding(property)) {
 
-			this.objectBinding = propertyType.createObjectBinding(scope);
+			this.#objectBinding = propertyType.createObjectBinding(scope);
 		}
 	}
 
 	applyBinding(element, model, key) {
 
-		if (typeof(this.property) !== "function" &&
-			!this.isBinding(this.property) &&
-			!this.propertyInjected) {
+		if (typeof(this.#property) !== "function" &&
+			!this.#isBinding(this.#property) &&
+			!this.#propertyInjected) {
 
-			this.propertyType.injectProperty(this.property, model, key);
-			this.propertyInjected = true;
+			this.#propertyType.injectProperty(this.#property, model, key);
+			this.#propertyInjected = true;
 		}
 
-		if (this.objectBinding) {
+		if (this.#objectBinding) {
 
-			this.objectBinding.applyBinding(element, model, key);
+			this.#objectBinding.applyBinding(element, model, key);
 		}
 	}
 
-	isBinding(object) {
+	#isBinding(object) {
 
 		return object && object.applyBinding && object.removeBinding;
 	}
 
 	removeBinding() {
 
-		if (this.objectBinding) {
+		if (this.#objectBinding) {
 
-			this.objectBinding.removeBinding();
+			this.#objectBinding.removeBinding();
 		}
 	}
 
 	hasScope(element) {
 
-		return this.scope.equals(element);
+		return this.#scope.equals(element);
 	}
 }
 

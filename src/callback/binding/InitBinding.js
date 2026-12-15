@@ -1,13 +1,15 @@
 class InitBinding {
 
+	#init;
+
 	constructor(init) {
 
-		this.init = init;
+		this.#init = init;
 	}
 
 	setUpElement(model, element) {
 
-		this.init.call(model, element);
+		this.#init.call(model, element);
 	}
 
 	updateElement() {}
@@ -18,7 +20,7 @@ class InitBinding {
 
 		return {
 
-			init: this.init.bind(parentModel)
+			init: this.#init.bind(parentModel)
 		};
 	}
 }

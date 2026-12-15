@@ -1,8 +1,10 @@
 class ClassesBinding {
 
+	#callbacks;
+
 	constructor(callbacks) {
 
-		this.callbacks = callbacks;
+		this.#callbacks = callbacks;
 	}
 
 	setUpElement() {}
@@ -11,11 +13,11 @@ class ClassesBinding {
 
 		const classes = this.#splitClasses(element);
 
-		for (const key in this.callbacks) {
+		for (const key in this.#callbacks) {
 
 			const index = classes.indexOf(key);
 
-			if (this.callbacks[key].call(parentModel, element)) {
+			if (this.#callbacks[key].call(parentModel, element)) {
 
 				if (index < 0) {
 
@@ -56,9 +58,9 @@ class ClassesBinding {
 			classes: {}
 		};
 
-		for (const key in this.callbacks) {
+		for (const key in this.#callbacks) {
 
-			classes.classes[key] = this.callbacks[key].bind(parentModel);
+			classes.classes[key] = this.#callbacks[key].bind(parentModel);
 		}
 
 		return classes;

@@ -1,15 +1,17 @@
 class VisibleBinding {
 
+	#visible;
+
 	constructor(visible) {
 
-		this.visible = visible;
+		this.#visible = visible;
 	}
 
 	setUpElement() {}
 
 	updateElement(parentModel, element) {
 
-		if (this.visible.call(parentModel, element)) {
+		if (this.#visible.call(parentModel, element)) {
 
 			element.style.display = null;
 		}
@@ -28,7 +30,7 @@ class VisibleBinding {
 
 		return {
 
-			visible: this.visible.bind(parentModel)
+			visible: this.#visible.bind(parentModel)
 		};
 	}
 }

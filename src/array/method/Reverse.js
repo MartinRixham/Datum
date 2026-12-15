@@ -1,12 +1,16 @@
 class Reverse {
 
+	#model;
+
+	#originalReverse;
+
 	constructor(model, elements, properties) {
 
-		this.model = model;
+		this.#model = model;
 
 		const originalReverse = model.reverse;
 
-		this.originalReverse = originalReverse;
+		this.#originalReverse = originalReverse;
 
 		model.reverse = function() {
 
@@ -20,7 +24,7 @@ class Reverse {
 
 	unbind() {
 
-		this.model.reverse = this.originalReverse;
+		this.#model.reverse = this.#originalReverse;
 	}
 }
 

@@ -1,15 +1,17 @@
 class UpdateBinding {
 
+	#update;
+
 	constructor(update) {
 
-		this.update = update;
+		this.#update = update;
 	}
 
 	setUpElement() {}
 
 	updateElement(parentModel, element) {
 
-		this.update.call(parentModel, element);
+		this.#update.call(parentModel, element);
 	}
 
 	resetElement() {}
@@ -18,7 +20,7 @@ class UpdateBinding {
 
 		return {
 
-			update: this.update.bind(parentModel)
+			update: this.#update.bind(parentModel)
 		};
 	}
 }

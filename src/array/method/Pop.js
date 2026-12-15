@@ -1,12 +1,16 @@
 class Pop {
 
+	#model;
+
+	#originalPop;
+
 	constructor(model, elements, properties) {
 
-		this.model = model;
+		this.#model = model;
 
 		const originalPop = model.pop;
 
-		this.originalPop = originalPop;
+		this.#originalPop = originalPop;
 
 		model.pop = function() {
 
@@ -20,7 +24,7 @@ class Pop {
 
 	unbind() {
 
-		this.model.pop = this.originalPop;
+		this.#model.pop = this.#originalPop;
 	}
 }
 

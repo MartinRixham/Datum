@@ -1,22 +1,26 @@
 class ArrayItemElement {
 
+	#element;
+
+	#index;
+
 	constructor(element) {
 
-		this.element = element;
+		this.#element = element;
 
-		this.index = 0;
+		this.#index = 0;
 	}
 
 	clone() {
 
-		const clone = this.element.cloneNode(true);
+		const clone = this.#element.cloneNode(true);
 
-		this.number(clone, this.index++);
+		this.#number(clone, this.#index++);
 
 		return clone;
 	}
 
-	number(element, index) {
+	#number(element, index) {
 
 		if (element.id) {
 
@@ -32,13 +36,13 @@ class ArrayItemElement {
 
 		for (let i = 0; i < element.children.length; i++) {
 
-			this.number(element.children[i], index);
+			this.#number(element.children[i], index);
 		}
 	}
 
 	get() {
 
-		return this.element;
+		return this.#element;
 	}
 }
 

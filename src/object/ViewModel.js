@@ -7,29 +7,37 @@ import NullDOMElement from "../element/NullDOMElement.js";
 
 class ViewModel {
 
+	#model;
+
+	#boundElements;
+
+	#transientProperties;
+
+	#permanentProperties;
+
 	constructor(model) {
 
-		this.model = model;
+		this.#model = model;
 
-		this.boundElements = new Elements();
+		this.#boundElements = new Elements();
 
-		this.transientProperties = {};
+		this.#transientProperties = {};
 
-		this.permanentProperties = {};
+		this.#permanentProperties = {};
 
 		new Serialisable(model);
 	}
 
 	applyBinding(element) {
 
-		this.boundElements.removeOld();
+		this.#boundElements.removeOld();
 		this.#unbindOldProperties();
 
-		if (!this.boundElements.contains(element)) {
+		if (!this.#boundElements.contains(element)) {
 
-			this.boundElements.add(element);
+			this.#boundElements.add(element);
 			this.#createRebinder(element);
-			element.callBindingCallback(this.model);
+			element.callBindingCallback(this.#model);
 		}
 
 		this.#createPermanentProperties(element);
@@ -44,26 +52,26 @@ class ViewModel {
 
 	#unbindOldProperties() {
 
-		for (const key in this.transientProperties) {
+		for (const key in this.#transientProperties) {
 
-			if (!this.model[key]) {
+			if (!this.#model[key]) {
 
-				this.transientProperties[key].removeBinding();
-				delete this.transientProperties[key];
+				this.#transientProperties[key].removeBinding();
+				delete this.#transientProperties[key];
 			}
 		}
 	}
 
 	#createPermanentProperties(element) {
 
-		for (const key in this.model) {
+		for (const key in this.#model) {
 
-			if (!this.permanentProperties[key] ||
-				!this.permanentProperties[key].hasScope(element)) {
+			if (!this.#permanentProperties[key] ||
+				!this.#permanentProperties[key].hasScope(element)) {
 
-				this.permanentProperties[key] =
+				this.#permanentProperties[key] =
 					new PermanentProperty(
-						this.model[key],
+						this.#model[key],
 						this.#createPropertyType(),
 						element);
 			}
@@ -72,26 +80,26 @@ class ViewModel {
 
 	#createTransientProperties() {
 
-		for (const key in this.model) {
+		for (const key in this.#model) {
 
 			if (this.#isNew(key)) {
 
-				if (this.transientProperties[key]) {
+				if (this.#transientProperties[key]) {
 
-					this.transientProperties[key].removeBinding();
+					this.#transientProperties[key].removeBinding();
 				}
 
-				this.transientProperties[key] =
-					new TransientProperty(this.model[key], this.#createPropertyType());
+				this.#transientProperties[key] =
+					new TransientProperty(this.#model[key], this.#createPropertyType());
 			}
 		}
 	}
 
 	#isNew(key) {
 
-		const property = this.transientProperties[key];
+		const property = this.#transientProperties[key];
 
-		return !property || property.isOlderThan(this.model[key]);
+		return !property || property.isOlderThan(this.#model[key]);
 	}
 
 	#createPropertyType() {
@@ -101,7 +109,7 @@ class ViewModel {
 
 	#bindProperties(scope) {
 
-		for (const key in this.permanentProperties) {
+		for (const key in this.#permanentProperties) {
 
 			const elements = this.#getElements(scope, key);
 
@@ -109,8 +117,8 @@ class ViewModel {
 
 				const element = elements[i];
 
-				this.permanentProperties[key].applyBinding(element, this.model, key);
-				this.transientProperties[key].applyBinding(element, this.model, key);
+				this.#permanentProperties[key].applyBinding(element, this.#model, key);
+				this.#transientProperties[key].applyBinding(element, this.#model, key);
 			}
 		}
 	}
@@ -124,10 +132,10 @@ class ViewModel {
 
 	removeBinding() {
 
-		for (const key in this.permanentProperties) {
+		for (const key in this.#permanentProperties) {
 
-			this.permanentProperties[key].removeBinding();
-			this.transientProperties[key].removeBinding();
+			this.#permanentProperties[key].removeBinding();
+			this.#transientProperties[key].removeBinding();
 		}
 	}
 }

@@ -3,39 +3,41 @@ import ArrayElement from "../array/ArrayElement.js";
 
 class DOMElement {
 
+	#element;
+
 	constructor(element) {
 
-		this.element = element;
+		this.#element = element;
 	}
 
 	isInScope(scope) {
 
-		return isInScope(this.element, scope);
+		return isInScope(this.#element, scope);
 	}
 
 	removedFromDocument() {
 
-		return !document.body.contains(this.element);
+		return !document.body.contains(this.#element);
 	}
 
 	getMatchingElements(key) {
 
-		const elements = this.element.querySelectorAll("[data-bind=" + key + "]");
+		const elements = this.#element.querySelectorAll("[data-bind=" + key + "]");
 		const elementsArray = [];
 
 		for (let i = 0; i < elements.length; i++) {
 
 			const newElement = new DOMElement(elements[i]);
 
-			if (newElement.isInScope(this.element)) {
+			if (newElement.isInScope(this.#element)) {
 
 				elementsArray.push(newElement);
 			}
 		}
 
-		if (this.element.dataset.bind === key) {
+		if (this.#element.dataset.bind === key) {
 
-			elementsArray.push(new DOMElement(this.element));
+			elementsArray.push(new DOMElement(this.#element));
 		}
 
 		return elementsArray;
@@ -43,35 +45,35 @@ class DOMElement {
 
 	createRebinder(rebinder) {
 
-		this.element.__DATUM__REBIND = rebinder;
+		this.#element.__DATUM__REBIND = rebinder;
 	}
 
 	rebind() {
 
-		this.element.__DATUM__REBIND();
+		this.#element.__DATUM__REBIND();
 	}
 
 	callBindingCallback(model) {
 
 		if (model.onBind) {
 
-			model.onBind(this.element);
+			model.onBind(this.#element);
 		}
 	}
 
 	equals(other) {
 
-		return other.hasEqual(this.element);
+		return other.hasEqual(this.#element);
 	}
 
 	hasEqual(otherElement) {
 
-		return this.element === otherElement;
+		return this.#element === otherElement;
 	}
 
 	toObjectElement() {
 
-		return new ObjectElement(this.element);
+		return new ObjectElement(this.#element);
 	}
 
 	toArrayElement(initialLength) {
@@ -81,7 +83,7 @@ class DOMElement {
 
 	get() {
 
-		return this.element;
+		return this.#element;
 	}
 
 	createElement(element) {

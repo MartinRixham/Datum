@@ -1,21 +1,25 @@
 class EventsBinding {
 
+	#callbacks;
+
+	#listeners;
+
 	constructor(callbacks) {
 
-		this.callbacks = callbacks;
+		this.#callbacks = callbacks;
 
-		this.listeners = [];
+		this.#listeners = [];
 	}
 
 	setUpElement(model, element) {
 
-		for (const key in this.callbacks) {
+		for (const key in this.#callbacks) {
 
-			const callback = this.callbacks[key];
+			const callback = this.#callbacks[key];
 
 			const listener = this.#createListener(model, element, callback);
 
-			this.listeners.push({ key: key, element: element, listener: listener });
+			this.#listeners.push({ key: key, element: element, listener: listener });
 			element.addEventListener(key, listener);
 		}
 	}
@@ -32,7 +36,7 @@ class EventsBinding {
 
 	resetElement(element) {
 
-		this.listeners = this.listeners.filter(function(listener) {
+		this.#listeners = this.#listeners.filter(function(listener) {
 
 			if (listener.element !== element) {
 
@@ -52,14 +56,14 @@ class EventsBinding {
 			events: {}
 		};
 
-		for (const key in this.callbacks) {
+		for (const key in this.#callbacks) {
 
-			events.events[key] = this.callbacks[key].bind(parentModel);
+			events.events[key] = this.#callbacks[key].bind(parentModel);
 		}
 
-		if (this.callbacks.click) {
+		if (this.#callbacks.click) {
 
-			events.click = this.callbacks.click.bind(parentModel);
+			events.click = this.#callbacks.click.bind(parentModel);
 		}
 
 		return events;

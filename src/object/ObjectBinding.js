@@ -4,18 +4,24 @@ import Dependant from "../tracking/Dependant.js";
 
 class ObjectBinding {
 
+	#scope;
+
+	#removed;
+
+	#boundElements;
+
 	constructor(scope) {
 
-		this.scope = scope;
+		this.#scope = scope;
 
-		this.removed = false;
+		this.#removed = false;
 
-		this.boundElements = new Elements();
+		this.#boundElements = new Elements();
 	}
 
 	applyBinding(element, model, name) {
 
-		const removed = this.boundElements.removeOld();
+		const removed = this.#boundElements.removeOld();
 
 		for (let i = 0; i < removed.length; i++) {
 
@@ -30,34 +36,34 @@ class ObjectBinding {
 
 	#bindElements(element, model, name) {
 
-		if (this.boundElements.contains(element)) {
+		if (this.#boundElements.contains(element)) {
 
 			this.#updateElement(element, model && model[name]);
 		}
 		else {
 
-			this.boundElements.add(element.toObjectElement());
+			this.#boundElements.add(element.toObjectElement());
 			new Registry().requestRegistrations();
 			this.#updateElement(element, model && model[name]);
-			this.#createCallback(this.scope, element);
+			this.#createCallback(this.#scope, element);
 		}
 	}
 
 	#updateElement(element, model) {
 
-		const objectElement = this.boundElements.getElementEqualTo(element);
+		const objectElement = this.#boundElements.getElementEqualTo(element);
 
 		if (model) {
 
-			if (this.removed) {
+			if (this.#removed) {
 
-				this.removed = false;
+				this.#removed = false;
 				objectElement.replaceChildren();
 			}
 		}
 		else {
 
-			this.removed = true;
+			this.#removed = true;
 			objectElement.removeChildren();
 		}
 	}
@@ -81,7 +87,7 @@ class ObjectBinding {
 
 	removeBinding() {
 
-		const elements = this.boundElements.empty();
+		const elements = this.#boundElements.empty();
 
 		for (let i = 0; i < elements.length; i++) {
 

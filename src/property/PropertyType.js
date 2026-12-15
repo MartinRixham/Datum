@@ -4,9 +4,11 @@ import ArrayBinding from "../array/ArrayBinding.js";
 
 class PropertyType {
 
+	#createViewModelCallback;
+
 	constructor(createViewModel) {
 
-		this.createViewModelCallback = createViewModel;
+		this.#createViewModelCallback = createViewModel;
 	}
 
 	injectProperty(property, model, key) {
@@ -28,7 +30,7 @@ class PropertyType {
 
 	createViewModel(model) {
 
-		return this.createViewModelCallback(model);
+		return this.#createViewModelCallback(model);
 	}
 
 	createObjectBinding(scope) {

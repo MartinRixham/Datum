@@ -11,21 +11,31 @@ import Splice from "./method/Splice.js";
 
 class ArrayBinding {
 
+	#properties;
+
+	#model;
+
+	#propertyType;
+
+	#boundElements;
+
+	#methods;
+
 	constructor(model, propertyType) {
 
-		this.properties = new Array(model.length);
+		this.#properties = new Array(model.length);
 
-		this.model = model;
+		this.#model = model;
 
-		this.propertyType = propertyType;
+		this.#propertyType = propertyType;
 
-		this.boundElements = new Elements();
+		this.#boundElements = new Elements();
 
-		this.methods = [];
+		this.#methods = [];
 
 		for (let i = 0; i < model.length; i++) {
 
-			this.properties[i] = new TransientProperty(model[i], propertyType);
+			this.#properties[i] = new TransientProperty(model[i], propertyType);
 		}
 
 		this.#createSubscribableLength();
@@ -34,7 +44,7 @@ class ArrayBinding {
 
 	#createSubscribableLength() {
 
-		const model = this.model;
+		const model = this.#model;
 
 		if (typeof model.subscribableLength !== "undefined") {
 
@@ -58,7 +68,7 @@ class ArrayBinding {
 
 	#createIndexOf() {
 
-		const model = this.model;
+		const model = this.#model;
 		const flag = new Datum();
 		const original = model.indexOf;
 
@@ -79,12 +89,12 @@ class ArrayBinding {
 
 	applyBinding(element, parentModel, name) {
 
-		const removed = this.boundElements.removeOld();
+		const removed = this.#boundElements.removeOld();
 		this.#resetElements(removed);
 
-		if (!this.methods.length) {
+		if (!this.#methods.length) {
 
-			this.methods = this.#createArrayMethods();
+			this.#methods = this.#createArrayMethods();
 		}
 
 		if (element.get()) {
@@ -95,45 +105,45 @@ class ArrayBinding {
 
 	#createArrayMethods() {
 
-		const elements = this.boundElements.get();
+		const elements = this.#boundElements.get();
 
 		return [
-			new Push(this.model, elements, this.properties, this.propertyType),
-			new Pop(this.model, elements, this.properties),
-			new Shift(this.model, elements, this.properties),
-			new Unshift(this.model, elements, this.properties, this.propertyType),
-			new Reverse(this.model, elements, this.properties),
-			new Sort(this.model, elements, this.properties),
-			new Splice(this.model, elements, this.properties, this.propertyType)
+			new Push(this.#model, elements, this.#properties, this.#propertyType),
+			new Pop(this.#model, elements, this.#properties),
+			new Shift(this.#model, elements, this.#properties),
+			new Unshift(this.#model, elements, this.#properties, this.#propertyType),
+			new Reverse(this.#model, elements, this.#properties),
+			new Sort(this.#model, elements, this.#properties),
+			new Splice(this.#model, elements, this.#properties, this.#propertyType)
 		];
 	}
 
 	#bindElements(element, parentModel, name) {
 
-		if (!this.boundElements.contains(element)) {
+		if (!this.#boundElements.contains(element)) {
 
-			this.boundElements.add(element.toArrayElement(this.model.length));
+			this.#boundElements.add(element.toArrayElement(this.#model.length));
 		}
 
-		const arrayElement = this.boundElements.getElementEqualTo(element);
+		const arrayElement = this.#boundElements.getElementEqualTo(element);
 		const value = parentModel[name];
 
-		for (let i = 0; i < this.properties.length; i++) {
+		for (let i = 0; i < this.#properties.length; i++) {
 
-			this.properties[i].applyBinding(arrayElement.getChildAtIndex(i), value);
+			this.#properties[i].applyBinding(arrayElement.getChildAtIndex(i), value);
 		}
 	}
 
 	removeBinding() {
 
-		for (let i = 0; i < this.methods.length; i++) {
+		for (let i = 0; i < this.#methods.length; i++) {
 
-			this.methods[i].unbind();
+			this.#methods[i].unbind();
 		}
 
-		this.methods = [];
+		this.#methods = [];
 
-		const elements = this.boundElements.empty();
+		const elements = this.#boundElements.empty();
 
 		this.#resetElements(elements);
 	}

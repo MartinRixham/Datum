@@ -1,26 +1,29 @@
 class ValueBinding {
 
+	#value;
+	#listeners;
+
 	constructor(value) {
 
-		this.value = value;
+		this.#value = value;
 
-		this.listeners = [];
+		this.#listeners = [];
 	}
 
 	setUpElement(parentModel, element) {
 
 		const listener = (event) => {
 
-			this.value.call(parentModel, event.target.value, element);
+			this.#value.call(parentModel, event.target.value, element);
 		};
 
-		this.listeners.push({ element: element, listener: listener });
+		this.#listeners.push({ element: element, listener: listener });
 		element.addEventListener("change", listener);
 	}
 
 	updateElement(parentModel, element) {
 
-		const value = this.value.call(parentModel, undefined, element);
+		const value = this.#value.call(parentModel, undefined, element);
 
 		if (value !== undefined) {
 
@@ -30,7 +33,7 @@ class ValueBinding {
 
 	resetElement(element) {
 
-		this.listeners = this.listeners.filter(function(listener) {
+		this.#listeners = this.#listeners.filter(function(listener) {
 
 			if (listener.element !== element) {
 
@@ -48,7 +51,7 @@ class ValueBinding {
 
 		return {
 
-			value: this.value.bind(parentModel)
+			value: this.#value.bind(parentModel)
 		};
 	}
 }

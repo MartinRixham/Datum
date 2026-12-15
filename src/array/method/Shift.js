@@ -1,12 +1,16 @@
 class Shift {
 
+	#model;
+
+	#originalShift;
+
 	constructor(model, elements, properties) {
 
-		this.model = model;
+		this.#model = model;
 
 		const originalShift = model.shift;
 
-		this.originalShift = originalShift;
+		this.#originalShift = originalShift;
 
 		model.shift = function() {
 
@@ -20,7 +24,7 @@ class Shift {
 
 	unbind() {
 
-		this.model.shift = this.originalShift;
+		this.#model.shift = this.#originalShift;
 	}
 }
 

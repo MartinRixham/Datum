@@ -2,13 +2,17 @@ import TransientProperty from "../../property/TransientProperty.js";
 
 class Splice {
 
+	#model;
+
+	#originalSplice;
+
 	constructor(model, elements, properties, propertyType) {
 
-		this.model = model;
+		this.#model = model;
 
 		const originalSplice = model.splice;
 
-		this.originalSplice = originalSplice;
+		this.#originalSplice = originalSplice;
 
 		model.splice = function(start, deleteCount) {
 
@@ -28,7 +32,7 @@ class Splice {
 
 	unbind() {
 
-		this.model.splice = this.originalSplice;
+		this.#model.splice = this.#originalSplice;
 	}
 }
 

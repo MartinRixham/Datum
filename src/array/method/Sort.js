@@ -1,10 +1,14 @@
 class Sort {
 
+	#model;
+
+	#originalSort;
+
 	constructor(model, elements, properties) {
 
-		this.model = model;
+		this.#model = model;
 
-		this.originalSort = model.sort;
+		this.#originalSort = model.sort;
 
 		model.sort = function(comparison) {
 
@@ -23,7 +27,7 @@ class Sort {
 
 	unbind() {
 
-		this.model.sort = this.originalSort;
+		this.#model.sort = this.#originalSort;
 	}
 }
 

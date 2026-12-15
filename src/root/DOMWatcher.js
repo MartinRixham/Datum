@@ -1,10 +1,12 @@
 class DOMWatcher {
 
+	#observer;
+
 	constructor(scope) {
 
-		this.observer = new MutationObserver((mutations) => this.#callback(mutations));
+		this.#observer = new MutationObserver((mutations) => this.#callback(mutations));
 
-		this.observer.observe(scope, { childList: true, subtree: true });
+		this.#observer.observe(scope, { childList: true, subtree: true });
 	}
 
 	#callback(mutations) {
@@ -37,7 +39,7 @@ class DOMWatcher {
 
 	disconnect() {
 
-		this.observer.disconnect();
+		this.#observer.disconnect();
 	}
 }
 
